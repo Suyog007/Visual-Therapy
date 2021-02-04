@@ -1,0 +1,9 @@
+.title {
+    text-align: center;
+    
+}
+.title .headTitle{
+    font-size: 30px;
+    font-family: Comic Sans MS;
+    color: red;
+}
