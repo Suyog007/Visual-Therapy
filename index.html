@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Visual Therapy</title>
+    <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline';" />
+</head>
+<link rel="stylesheet" href="./css/index.css"></link>
+<link rel="stylesheet" href="./css/button.css"></link>
+<body style="background: white;">
+    <div class="canvas-container" >
+        <canvas id="canvas">
+             
+        </canvas>
+        <div>
+            <a class="btn-liquid" id='button'>
+                <span class="inner">Login|Start</span>
+            </a>
+        </div>
+            <!-- <p>
+                We are using node <script>document.write(process.versions.node)</script>,
+                Chrome <script>document.write(process.versions.chrome)</script>,
+                and Electron <script>document.write(process.versions.electron)</script>.
+            </p>  -->
+    </div>
+    
+</body>
+<script>window.$ = window.jQuery = require('jquery');</script>
+<script type="text/javascript" src="./js/index.js"></script>
+<script type="text/javascript" src="./js/button.js"></script>
+</html>

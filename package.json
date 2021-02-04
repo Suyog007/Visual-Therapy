@@ -1,0 +1,16 @@
+{
+  "name": "visualapp",
+  "version": "1.0.0",
+  "description": "Visual App for Eye",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "author": "FivePandav",
+  "license": "MIT",
+  "dependencies": {
+    "electron": "^11.2.2",
+    "electron-reload": "^1.5.0",
+    "jquery": "^3.5.1"
+  }
+}

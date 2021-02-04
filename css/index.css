@@ -1,0 +1,17 @@
+.canvas-container{
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+  }
+/* button {
+    position:absolute;
+    left:45%;
+    top:70%
+} */
+canvas{
+    background-color: rgb(39, 39, 37);
+    position: absolute;
+}
+body{
+    margin: 0%;
+}
