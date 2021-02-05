@@ -4,17 +4,86 @@
     <meta charset="UTF-8">
     <title>Visual Therapy</title>
     <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline';" />
+    <style>
+        .wrapper {
+    text-align: center;
+}
+.button0 {
+    position: absolute;
+    top: 30%;
+    left: 45%;
+    font-size: 20px;
+    background-color:#008CBA;
+    padding: 14px 40px;
+    width: 10%;
+    border-radius: 18px;
+}
+
+.button {
+    position: absolute;
+    top: 40%;
+    left: 45%;
+    font-size: 20px;
+    background-color:#008CBA;
+    padding: 14px 40px;
+    width: 10%;
+    border-radius: 18px;
+}
+.button2 {
+    position: absolute;
+    top: 50%;
+    left: 45%;
+    font-size: 20px;
+    background-color:#008CBA;
+    padding: 14px 40px;
+    width: 10%;
+    border-radius: 18px;
+}
+.button3 {
+    position: absolute;
+    top: 60%;
+    left: 45%;
+    font-size: 20px;
+    background-color:#008CBA;
+    padding: 14px 40px;
+    width: 10%;
+    border-radius: 18px;
+    }
+.headTitle{
+    position: absolute;
+    left: 45%;
+}
+    </style>
 </head>
 <link rel="stylesheet" href="../css/themePage.css"></link>
 <body style="background: rgb(39, 39, 37);">
     <div class="title">
         <span class="headTitle">Visual Therapy</span>
     </div>
-    <div class="container">
+    <!-- <div class="container">
         <button type="button" class="button1">White Theme</button>
         <button type="button" class="button2">Dark Theme</button>
-        <button type="button" class="button3">Blue Theme</button>
+        <button type="button" class="button3">Blue Theme</button> -->
+    <div class="wrapper">
+        <button id="btn0" class="button0">CHART </button>
+        <button id="btn1" class="button">MONOCULAR </button>
+        <button id="btn2" class = "button2">MFBF</button>
+        <button id="btn3" class = "button3">Anti Suppression</button>
     </div>
 </body>
-<script>window.$ = window.jQuery = require('jquery');</script>
+<script>window.$ = window.jQuery = require('jquery');
+document.getElementById("btn1").onclick = function () {
+        location.href = "./monocular.html";
+    };
+    document.getElementById("btn0").onclick = function () {
+        location.href = "./chart.html";
+    };
+    document.getElementById("btn2").onclick = function () {
+        location.href = "./mfbf.html";
+    };
+    document.getElementById("btn3").onclick = function () {
+        location.href = "./anti_suppression.html";
+    };
+</script>
 </html>
+
