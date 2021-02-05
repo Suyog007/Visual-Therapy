@@ -10,3 +10,9 @@ document.getElementById("btn2").onclick = function () {
 document.getElementById("btn3").onclick = function () {
     location.href = "./anti_suppression.html";
 };
+
+
+
+$(function(){
+    $("#includedContent").load("../html/BackButtonGeneric.html"); 
+  });
