@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Visual Therapy</title>
+    <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline';" />
+</head>
+<link rel="stylesheet" href="../../css/themePage.css"></link>
+<body style="background: rgb(39, 39, 37);">
+    <div id="includedContent"></div>
+    <div class="title">
+        <span class="headTitle">Visual Therapy</span>
+    </div>
+    <div class="container">
+        <button id="btn0" type="button" class="button1">Flappy Bird</button>
+        <button id="btn1" type="button" class="button2">Ping Pong</button>
+        <!-- <button id="btn2" type="button" class="button3">MFBF</button>
+        <button id="btn3" type="button" class="button2">Anti Suppression</button>
+        <button id="btn4" type="button" class="button1">Games</button> -->
+    </div>
+</body>
+<script>window.$ = window.jQuery = require('jquery');</script>
+<script type="text/javascript">
+    document.getElementById("btn0").onclick = function () {
+    location.href = "./flappyBird.html";
+    };
+    document.getElementById("btn1").onclick = function () {
+        location.href = "./pingPong.html";
+    };
+document.getElementById("btn2").onclick = function () {
+    location.href = "";
+};
+document.getElementById("btn3").onclick = function () {
+    location.href = "";
+};
+
+document.getElementById("btn4").onclick = function () {
+    location.href = "";
+};
+
+
+$(function(){
+    $("#includedContent").load("../../html/BackButtonGeneric.html"); 
+  });
+</script>
+</html>

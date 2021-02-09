@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Invaders</title>
+    <style>
+        body{
+            margin: 0px;
+        }
+        canvas{
+            background-color: black;
+        }
+        p{
+            margin: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <canvas id="canvas"></canvas>
+        <p id="msg"></p>
+    </div>
+
+    <script type="module">
+        class Canvas2dGraphics {
+    constructor(canvas) {
+        this.canvas = canvas;
+        this.context = canvas.getContext("2d");        
+    }
+
+    Init = function (canvas) {
+        if (canvas != null && canvas != undefined) {
+            this.context = canvas.getContext("2d");
+        }
+    };
+
+    SetContext = function (ctx) {
+        this.context = ctx;
+    };
+
+    Background = function (backgroundColor) {
+        //this.Init(canvas);
+        this.context.beginPath();
+        this.context.fillStyle = backgroundColor;
+        this.context.fillRect(0, 0, this.canvas.width, this.canvas.height);
+        this.context.closePath();
+    };
+    Background = function () {
+        this.context.beginPath();
+        this.context.fillStyle = "#000";
+        this.context.fillRect(0, 0, this.canvas.width, this.canvas.height);
+        this.context.closePath();
+    };
+    //Clear function
+    ClearCanvas = function (x, y, w, h) {
+        this.context.beginPath();
+        this.context.clearRect(x, y, w, h);
+        this.context.closePath();
+    };
+
+    //Translate canvas
+    Translate = function (x, y) {
+        this.context.translate(x, y);
+    }
+
+    //Rotate canvas
+    Rotate = function (angel) {
+        this.context.rotate(angel);
+    }
+
+    //Save canvas
+    Save = function () {
+        this.context.save();
+    }
+
+    //Restore canvas
+    Restore = function () {
+        this.context.restore();
+    }
+
+    //Stroke graphs
+    //Stroke Text
+    StrokeText = function (text, x, y, strokeColor, lineWidth, fontSizeAndfontStyle) {
+        {
+            try {
+                this.context.beginPath();
+                if (fontSizeAndfontStyle != undefined || fontSizeAndfontStyle != null || fontSizeAndfontStyle.length != 0) {
+                    this.context.font = fontSizeAndfontStyle;
+                }
+                if (strokeColor != undefined || strokeColor != null || strokeColor.length != 0) {
+                    this.context.strokeStyle = strokeColor;
+                }
+                if (lineWidth != undefined || lineWidth != null || lineWidth.length != 0) {
+                    this.context.lineWith = lineWidth;
+                }
+
+                this.context.strokeText(text, x, y);
+                this.context.closePath();
+            } catch (err) {
+                console.error('Stroke Text - ' + new Error(err));
+            }
+        }
+    };
+
+    // Draw Line on canvas
+    StrokeLine = function (x0, y0, x1, y1, strokeColor, lineWidth) {
+        try {
+            if (strokeColor != null && strokeColor.length != 0) {
+                this.context.strokeStyle = strokeColor;
+            } else {
+                this.context.strokeStyle = "#fff";
+            }
+
+            if (lineWidth != null && lineWidth.length != 0) {
+                this.context.lineWidth = lineWidth;
+            }
+            this.context.beginPath();
+            this.context.moveTo(x0, y0);
+            this.context.lineTo(x1, y1);
+            this.context.stroke();
+            this.context.closePath();
+        } catch (err) {
+            console.error("StrokeTriangle - " + new Error(err));
+        }
+    };
+
+    //Draw stroke triangle
+    StrokeTriangle = function (x0, y0, x1, y1, x2, y2, strokeColor, lineWidth) {
+        try {
+            if (strokeColor != null && strokeColor.length != 0) {
+                this.context.strokeStyle = strokeColor;
+            } else {
+                this.context.strokeStyle = "#fff";
+            }
+
+            if (lineWidth != null && lineWidth.length != 0) {
+                this.context.lineWidth = lineWidth;
+            }
+            this.context.beginPath();
+            this.context.moveTo(x0, y0);
+            this.context.lineTo(x1, y1);
+            this.context.lineTo(x2, y2);
+            this.context.lineTo(x0, y0);
+            this.context.stroke();
+            this.context.closePath();
+        } catch (err) {
+            console.error("StrokeTriangle - " + new Error(err));
+        }
+    };
+
+    //Draw stroke rectangle
+    StrokeRectangle = function (x, y, width, height, strokeColor, lineWidth) {
+        try {
+            this.context.save();
+            if (strokeColor != null && strokeColor.length != 0) {
+                this.context.strokeStyle = strokeColor;
+            } else {
+                this.context.strokeStyle = "#fff";
+            }
+
+            if (lineWidth != null && lineWidth.length != 0) {
+                this.context.lineWidth = lineWidth;
+            }
+            this.context.beginPath();
+            this.context.strokeRect(x, y, width, height);
+            this.context.closePath();
+            this.context.restore();
+        } catch (err) {
+            console.error("StrokeRectangle - " + new Error(err));
+        }
+    };
+
+    //Draw stroke Polygon
+    StrokePolygon = function (x, y, n, radius, strokeColor, lineWidth) {
+        try {
+            if (n < 3) {
+                return;
+            }
+            let angleBetween = 360 / n;
+            this.context.save();
+
+            for (let i = 0; i < n + 1; i++) {
+                let x0 = x + radius * Math.cos((i * angleBetween * Math.PI) / 180);
+                let y0 = y + radius * Math.sin((i * angleBetween * Math.PI) / 180);
+
+                let x1 =
+                    x + radius * Math.cos(((i + 1) * angleBetween * Math.PI) / 180);
+                let y1 =
+                    y + radius * Math.sin(((i + 1) * angleBetween * Math.PI) / 180);
+                this.StrokeLine(
+                    x0,
+                    y0,
+                    x1,
+                    y1,
+                    strokeColor != null ? strokeColor : "#fff",
+                    lineWidth != null ? lineWidth : 3
+                );
+            }
+            this.context.restore();
+        } catch (err) {
+            console.error("StrokePolygon - " + new Error(err));
+        }
+    };
+
+    //Draw stroke circle
+    StrokeCircle = function (
+        x,
+        y,
+        radius,
+        startAngle,
+        endAngle,
+        direction,
+        strokeColor,
+        lineWidth
+    ) {
+        try {
+            this.context.save();
+            if (strokeColor != null && strokeColor.length != 0) {
+                this.context.strokeStyle = strokeColor;
+            } else {
+                this.context.strokeStyle = "#fff";
+            }
+
+            if (lineWidth != null && lineWidth.length != 0) {
+                this.context.lineWidth = lineWidth;
+            }
+
+            this.context.beginPath();
+            this.context.arc(x, y, radius, startAngle, endAngle, direction);
+            this.context.stroke();
+            this.context.closePath();
+            this.context.restore();
+        } catch (err) {
+            console.error("StrokeCircle - " + new Error(err));
+        }
+    };
+
+    //Draw stroke Ellipse
+    StrokeEllipse = function (
+        x,
+        y,
+        radiusX,
+        radiusY,
+        rotation,
+        startAngle,
+        endAngle,
+        direction,
+        strokeColor,
+        lineWidth
+    ) {
+        try {
+            this.context.save();
+            if (strokeColor != null && strokeColor.length != 0) {
+                this.context.strokeStyle = strokeColor;
+            } else {
+                this.context.strokeStyle = "#fff";
+            }
+
+            if (lineWidth != null && lineWidth.length != 0) {
+                this.context.lineWidth = lineWidth;
+            }
+
+            this.context.beginPath();
+            this.context.ellipse(
+                x,
+                y,
+                radiusX,
+                radiusY,
+                rotation,
+                startAngle,
+                endAngle,
+                direction
+            );
+            this.context.stroke();
+            this.context.closePath();
+            this.context.restore();
+        } catch (err) {
+            console.error("StrokeEllipse - " + new Error(err));
+        }
+    };
+
+    //Fill graphs
+    //Fill Text
+    FillText = function (text, x, y, fillColor, fontSizeAndfontStyle) {
+        {
+            try {
+                this.context.beginPath();
+                if (fontSizeAndfontStyle != undefined || fontSizeAndfontStyle != null || fontSizeAndfontStyle.length != 0) {
+                    this.context.font = fontSizeAndfontStyle;
+                }
+                if (fillColor != undefined || fillColor != null || fillColor.length != 0) {
+                    this.context.fillStyle = fillColor;
+                }
+
+                this.context.fillText(text, x, y);
+                this.context.closePath();
+            } catch (err) {
+                console.error('Stroke Text - ' + new Error(err));
+            }
+        }
+    };
+
+    //Fill Triangle
+    FillTriangle = function (x0, y0, x1, y1, x2, y2, fillColor) {
+        try {
+            this.context.save();
+            if (fillColor != null && fillColor.length != 0) {
+                this.context.fillStyle = fillColor;
+            } else {
+                this.context.strokeStyle = "#fff";
+            }
+
+            this.context.beginPath();
+            this.context.moveTo(x0, y0);
+            this.context.lineTo(x1, y1);
+            this.context.lineTo(x2, y2);
+            this.context.lineTo(x0, y0);
+            this.context.fill();
+            this.context.closePath();
+            this.context.restore();
+        } catch (err) {
+            console.error("StrokeTriangle - " + new Error(err));
+        }
+    };
+
+    //Fill Polygon
+    FillPolygon = function (x, y, n, radius, fillColor) {
+        try {
+            if (n < 3) {
+                return;
+            }
+            let angleBetween = 360 / n;
+            this.context.save();
+            if (fillColor != null && fillColor.length != 0) {
+                this.context.strokeStyle = fillColor;
+            } else {
+                this.context.strokeStyle = "#fff";
+            }
+            if (fillColor != null && fillColor.length != 0) {
+                this.context.fillStyle = fillColor;
+            } else {
+                this.context.fillStyle = "#fff";
+            }
+
+            let x0 = x + radius * Math.cos((0 * angleBetween * Math.PI) / 180);
+            let y0 = y + radius * Math.sin((0 * angleBetween * Math.PI) / 180);
+            this.context.moveTo(x0, y0);
+            for (let i = 0; i < n + 1; i++) {
+                if (i != 0) {
+                    x0 = x + radius * Math.cos((i * angleBetween * Math.PI) / 180);
+                    y0 = y + radius * Math.sin((i * angleBetween * Math.PI) / 180);
+                }
+
+                let x1 =
+                    x + radius * Math.cos(((i + 1) * angleBetween * Math.PI) / 180);
+                let y1 =
+                    y + radius * Math.sin(((i + 1) * angleBetween * Math.PI) / 180);
+                this.context.lineTo(x0, y0);
+                this.context.lineTo(x1, y1);
+                //this.context.stroke();
+                if (i == n - 1) {
+                    this.context.closePath();
+                    this.context.fill();
+                }
+
+                //this.StrokeLine(x0,y0,x1,y1,fillColor!=null?fillColor:"#fff");
+            }
+            this.context.restore();
+        } catch (err) {
+            console.error("StrokePolygon - " + new Error(err));
+        }
+    };
+
+    //Fill rectangle
+    FillRectangle = function (x, y, width, height, fillColor) {
+        try {
+            if (fillColor != null && fillColor.length != 0) {
+                this.context.fillStyle = fillColor;
+            } else {
+                this.context.fillStyle = "#fff";
+            }
+            this.context.beginPath();
+            this.context.fillRect(x, y, width, height);
+            this.context.closePath();
+        } catch (err) {
+            console.error("StrokeTriangle - " + new Error(err));
+        }
+    };
+
+    //Fill Ellipse
+    FillEllipse = function (
+        x,
+        y,
+        radiusX,
+        radiusY,
+        rotation,
+        startAngle,
+        endAngle,
+        direction,
+        fillColor
+    ) {
+        try {
+            this.context.save();
+            if (fillColor != null && fillColor.length != 0) {
+                this.context.fillStyle = fillColor;
+            } else {
+                this.context.fillStyle = "#fff";
+            }
+
+            this.context.beginPath();
+            this.context.ellipse(
+                x,
+                y,
+                radiusX,
+                radiusY,
+                rotation,
+                startAngle,
+                endAngle,
+                direction
+            );
+            this.context.closePath();
+            this.context.fill();
+            this.context.restore();
+        } catch (err) {
+            console.error("StrokeEllipse - " + new Error(err));
+        }
+    };
+
+    //Fill Circle
+    FillCircle = function (
+        x,
+        y,
+        radius,
+        startAngle,
+        endAngle,
+        direction,
+        fillColor
+    ) {
+        try {
+            this.context.save();
+            if (fillColor != null && fillColor.length != 0) {
+                this.context.fillStyle = fillColor;
+            } else {
+                this.context.fillStyle = "#fff";
+            }
+
+            this.context.beginPath();
+            this.context.arc(x, y, radius, startAngle, endAngle, direction);
+            this.context.fill();
+            this.context.closePath();
+            this.context.restore();
+        } catch (err) {
+            console.error("StrokeCircle - " + new Error(err));
+        }
+    };
+
+    //Image draw
+    DrawImage(Image, x, y) {
+        try {
+            if (Image != undefined && Image.length != 0) {
+                this.context.beginPath();
+                this.context.drawImage(Image, x, y);
+                this.context.closePath();
+            }
+        } catch (err) {
+            console.error('Draw Image - ' + new Error(err));
+        }
+    };
+    //Draw Image with x, y position and with & height
+    DrawImageWH(Image, x, y, width, height) {
+        try {
+            if (Image != undefined && Image.length != 0) {
+                this.context.beginPath();
+                this.context.drawImage(Image, x, y, width, height);
+                this.context.closePath();
+            }
+        } catch (err) {
+            console.error('Draw Image - ' + new Error(err));
+        }
+    };
+    //Draw Image with clipped sx, sy, s-width, s-height
+    DrawImageClipped(Image, sx, sy, sWidth, sHeight, x, y, width, height) {
+        try {
+            if (Image != undefined && Image.length != 0) {
+                this.context.beginPath();
+                this.context.drawImage(Image, sx, sy, sWidth, sHeight, x, y, width, height);
+                this.context.closePath();
+            }
+        } catch (err) {
+            console.error('Draw Image - ' + new Error(err));
+        }
+    };
+}
+
+/*#############################Animation############################*/
+//Animation loop module
+var animations={};
+(function loop() {       
+    for(var id in animations) {
+        animations[id]();
+    }
+    requestAnimationFrame(loop);
+}());
+
+function start(loop_function/*Loop function*/) {
+    var id = new Date();
+    animations[id] = loop_function;
+    return id;
+}
+function stop(id) {
+    if (animations.hasOwnProperty(id)) {
+        delete animations[id];
+    }
+}
+
+//Export the Canvas2dGraphics class
+export {
+    Canvas2dGraphics,
+    start,
+    stop
+};
+
+        // import { Canvas2dGraphics, start } from './sandy-canvas-module.js';
+const canvas = document.getElementById('canvas'),
+    canvasGraphicsObj = new Canvas2dGraphics(canvas),
+    WIDTH = window.innerWidth,
+    HEIGHT = window.innerHeight - 30,
+    pixelSize = 3,
+    col = 8, row = 4;
+canvas.width = WIDTH;
+canvas.height = HEIGHT;
+
+//Game variables
+var starArr = [],
+    alienArr = [],
+    dir = 1, alienMoved = 0,
+    isLeft = false,
+    isRight = false,
+    bulletSpaceshipArr = [],
+    bulletAlienArr = [],
+    isGameOver = false, numAlienHit = 0,
+    message = "";
+
+var spaceship = new Spaceship(WIDTH / 2, HEIGHT - 10 * pixelSize, pixelSize);
+
+//for loop for stars
+for (let i = 0; i < 100; i++) {
+    starArr.push(new Star(Math.random() * WIDTH, Math.random() * HEIGHT, Math.random() * 2));
+}
+
+for (let i = 0; i < col; i++) {
+    alienArr[i] = [];
+    for (let j = 0; j < row; j++) {
+        let color = (j % row == 0) ? 'red' : (j % row == 1 ? 'navy' : (j % row == 2 ? 'lightpink' : 'wheat'));
+        alienArr[i][j] = new Alien(i * 50 + 50, j * 50 + 50, pixelSize, color);
+    }
+}
+
+//function Star
+function Star(x, y, size) {
+    this.x = x;
+    this.y = y;
+    this.size = size;
+
+    this.drawStars = function () {
+        canvasGraphicsObj.FillCircle(this.x, this.y, this.size, 0, 2 * Math.PI, false, 'white');
+    }
+}
+
+//function to draw the stars
+function drawStars() {
+    starArr.forEach((s) => {
+        s.drawStars();
+    })
+}
+
+//function to draw the Aliens
+function drawAliens() {
+    alienArr.forEach((alienRow) => {
+        alienRow.forEach((alien) => {
+            if (alien.isLive) {
+                alien.drawAlien();
+            }
+        })
+    })
+}
+
+//function to update the aliens
+function updateAliens() {
+    alienArr.forEach((alienRow) => {
+        alienRow.forEach((alien) => {
+            alien.updateAlien(6,spaceship);
+        });
+    });
+}
+
+//function update Spaceship
+function updateSpaceship() {
+    if (isLeft) {
+        spaceship.updateSpaceship(-4);
+    } else if (isRight) {
+        spaceship.updateSpaceship(4);
+    }
+}
+
+//function draw bullets
+function drawBullets() {
+    bulletSpaceshipArr.forEach((b) => {
+        b.drawBullet();
+    });
+
+    bulletAlienArr.forEach((b) => {
+        b.drawBullet();
+    })
+}
+
+//update Bullets
+function updateBullets() {
+    bulletSpaceshipArr.forEach((b) => {
+        b.updateBullet(-3, alienArr, spaceship);
+    });
+
+    bulletAlienArr.forEach((b) => {
+        b.updateBullet(3,alienArr,spaceship);
+    })
+}
+
+//fire Bullets from aliens
+function fireBulletsFromAlien() {
+    for (let i = 0; i < col; i++) {
+        for (let j = 0; j < row; j++) {
+            let random_i = Math.floor(Math.random() * col);
+            let random_j = Math.floor(Math.random() * row);
+            if (alienArr[random_i][random_j].isLive) {
+                alienArr[random_i][random_j].fireBullet();
+            }
+        }
+    }
+}
+
+//Function Alien
+function Alien(x, y, size, color) {
+    this.x = x;
+    this.y = y;
+    this.size = size;
+    this.color = color;
+    this.isLive = true;
+}
+Alien.prototype.drawAlien = function () {
+    //row 1
+    canvasGraphicsObj.FillRectangle(this.x + 3 * this.size, this.y, this.size, this.size, this.color);
+    canvasGraphicsObj.FillRectangle(this.x + 8 * this.size, this.y, this.size, this.size, this.color);
+    //row 2
+    canvasGraphicsObj.FillRectangle(this.x + 4 * this.size, this.y + this.size, this.size, this.size, this.color);
+    canvasGraphicsObj.FillRectangle(this.x + 7 * this.size, this.y + this.size, this.size, this.size, this.color);
+    //row 3
+    canvasGraphicsObj.FillRectangle(this.x + 3 * this.size, this.y + 2 * this.size, 6 * this.size, this.size, this.color);
+    //row 4
+    canvasGraphicsObj.FillRectangle(this.x + 2 * this.size, this.y + 3 * this.size, 2 * this.size, this.size, this.color);
+    canvasGraphicsObj.FillRectangle(this.x + 5 * this.size, this.y + 3 * this.size, 2 * this.size, this.size, this.color);
+    canvasGraphicsObj.FillRectangle(this.x + 8 * this.size, this.y + 3 * this.size, 2 * this.size, this.size, this.color);
+    //row 5
+    canvasGraphicsObj.FillRectangle(this.x + 1 * this.size, this.y + 4 * this.size, 10 * this.size, this.size, this.color);
+    //row 6
+    canvasGraphicsObj.FillRectangle(this.x + 1 * this.size, this.y + 5 * this.size, 1 * this.size, this.size, this.color);
+    canvasGraphicsObj.FillRectangle(this.x + 3 * this.size, this.y + 5 * this.size, 6 * this.size, this.size, this.color);
+    canvasGraphicsObj.FillRectangle(this.x + 10 * this.size, this.y + 5 * this.size, 1 * this.size, this.size, this.color);
+    //row 7
+    canvasGraphicsObj.FillRectangle(this.x + 1 * this.size, this.y + 6 * this.size, 1 * this.size, this.size, this.color);
+    canvasGraphicsObj.FillRectangle(this.x + 3 * this.size, this.y + 6 * this.size, 1 * this.size, this.size, this.color);
+    canvasGraphicsObj.FillRectangle(this.x + 8 * this.size, this.y + 6 * this.size, 1 * this.size, this.size, this.color);
+    canvasGraphicsObj.FillRectangle(this.x + 10 * this.size, this.y + 6 * this.size, 1 * this.size, this.size, this.color);
+    //row 8
+    canvasGraphicsObj.FillRectangle(this.x + 4 * this.size, this.y + 7 * this.size, 1 * this.size, this.size, this.color);
+    canvasGraphicsObj.FillRectangle(this.x + 7 * this.size, this.y + 7 * this.size, 1 * this.size, this.size, this.color);
+}
+Alien.prototype.updateAlien = function (speed,spaceship) {
+    if (alienMoved >= 4) {
+        dir *= -1;
+        alienArr.forEach((alienRow) => {
+            alienRow.forEach((alien) => {
+                alien.y += 10;
+            });
+        });
+        alienMoved = 0;
+    }
+    if (alienMoved < 4) {
+        this.x += speed * dir;
+    }
+    alienArr.forEach((alienRow)=>{
+        alienRow.forEach((alien)=>{
+            if(alien.isLive){
+                if(alien.y+8*alien.size>spaceship.y){
+                    isGameOver=true;
+                    message="Alien : ha ha ! we got you.";
+                }
+            }
+        })
+    })
+}
+Alien.prototype.fireBullet = function () {
+    if (bulletAlienArr.length == 0) {
+        bulletAlienArr.push(new Bullet(this.x + 5 * this.size, this.y + 8 * this.size, false));
+    }
+}
+
+//function Spaceship
+function Spaceship(x, y, size) {
+    this.x = x;
+    this.y = y;
+    this.size = size;
+}
+Spaceship.prototype.drawSpaceship = function () {
+    canvasGraphicsObj.FillRectangle(this.x, this.y, this.size, this.size, 'red');
+    canvasGraphicsObj.FillRectangle(this.x - 2 * this.size, this.y + this.size, 5 * this.size, 2 * this.size, 'white');
+    canvasGraphicsObj.FillRectangle(this.x - 4 * this.size, this.y + 3 * this.size, 9 * this.size, 3 * this.size, 'white');
+}
+Spaceship.prototype.updateSpaceship = function (speed) {
+    this.x += speed;
+    if (this.x - 4 * this.size < 0) {
+        this.x = 4 * this.size;
+    } else if (this.x + 5 * this.size > WIDTH) {
+        this.x = WIDTH - 5 * this.size;
+    }
+}
+Spaceship.prototype.fireBullet = function () {
+    if (bulletSpaceshipArr.length == 0) {
+        bulletSpaceshipArr.push(new Bullet(this.x, this.y, true));
+    }
+}
+
+//function Bullet
+function Bullet(x, y, isSpaceship) {
+    this.x = x;
+    this.y = y;
+    this.isSpaceship = isSpaceship;
+}
+Bullet.prototype.drawBullet = function () {
+    canvasGraphicsObj.FillRectangle(this.x, this.y, pixelSize, 2 * pixelSize, 'white');
+}
+Bullet.prototype.updateBullet = function (speed, alienArr, spaceship) {
+    this.y += speed;
+    if (this.isSpaceship) {
+        alienArr.forEach((alienRow) => {
+            alienRow.forEach((alien) => {
+                if (this.x + pixelSize > alien.x && this.x < alien.x + 10 * alien.size && this.y < alien.y + 7 * alien.size && alien.isLive) {
+                    alien.isLive = false;
+                    bulletSpaceshipArr.splice(this, 1);
+                    numAlienHit++;
+                    if (numAlienHit == col * row) {
+                        isGameOver = true;
+                        message = "ha ha ! Dare to challenge again.";
+                    }
+                }
+            });
+        });
+        //check if bullet missed
+        if (this.y < 0) {
+            bulletSpaceshipArr.splice(this, 1);
+        }
+    } else if (!this.isSpaceship) {
+        if (this.x + pixelSize > spaceship.x - 4 * spaceship.size && this.x < spaceship.x + 5 * spaceship.size && this.y > spaceship.y) {
+            isGameOver = true;
+            message = "Alien : ha ha ! we got you.";
+        }
+        //check if bullet missed
+        if (this.y + 2 * pixelSize > HEIGHT) {
+            bulletAlienArr.splice(this, 1);
+        }
+    }
+}
+
+//events
+document.addEventListener('keydown', function (e) {
+    if (e.keyCode == 37) {
+        isLeft = true; isRight = false;
+    } else if (e.keyCode == 39) {
+        isLeft = false; isRight = true;
+    } else if (e.keyCode == 32) {
+        if (bulletSpaceshipArr.length == 0) {
+            spaceship.fireBullet();
+        }
+    }else if(e.keyCode==13){
+        window.location.reload();
+    }
+});
+document.addEventListener('keyup', () => {
+    isLeft = false; isRight = false;
+})
+
+setInterval(function () {
+    if (!isGameOver) {
+        updateAliens();
+        fireBulletsFromAlien();
+        alienMoved++;
+    }
+
+}, 1000);
+
+//function to draw the game
+function drawGame() {
+    drawStars();
+    spaceship.drawSpaceship();
+    drawAliens();
+    drawBullets();
+}
+
+//function game loop
+function gameLoop() {
+    canvasGraphicsObj.ClearCanvas(0, 0, WIDTH, HEIGHT);
+    if(isGameOver){
+        document.getElementById('msg').innerHTML=message+" Please press enter to restart the game.";
+    }
+    
+    drawGame();
+    if (!isGameOver) {
+        updateSpaceship();
+        updateBullets();
+    }
+}
+
+start(gameLoop);
+
+    </script>
+</body>
+</html>

@@ -10,7 +10,9 @@ document.getElementById("btn2").onclick = function () {
 document.getElementById("btn3").onclick = function () {
     location.href = "./anti_suppression.html";
 };
-
+document.getElementById("btn4").onclick = function () {
+    location.href = "../html/games/gamelist.html";
+};
 
 
 $(function(){
