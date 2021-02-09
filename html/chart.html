@@ -69,16 +69,20 @@
 </body>
 <script>window.$ = window.jQuery = require('jquery');
 document.getElementById("btn1").onclick = function () {
-        location.href = "./chart/saccadic_chart/saccadic_chart.html";
+        sessionStorage.setItem('chart', 'saccadic_chart');
+        location.href = "./chart/letter_chart/letter_chart.html";
     };
     document.getElementById("btn0").onclick = function () {
+        sessionStorage.setItem('chart', 'letter_chart');
         location.href = "./chart/letter_chart/letter_chart.html";
     };
     document.getElementById("btn2").onclick = function () {
-        location.href = "./chart/bar_reader_chart/bar_reader_chart.html";
+        sessionStorage.setItem('chart', 'bar_reader');
+        location.href = "./chart/letter_chart/letter_chart.html";
     };
     document.getElementById("btn3").onclick = function () {
-        location.href = "./chart/peripheral_chart/peripheral_chart.html";
+        sessionStorage.setItem('chart', 'peripheral_chart');
+        location.href = "./chart/letter_chart/letter_chart.html";
     };
 </script>
 </html>

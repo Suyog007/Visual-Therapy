@@ -5,14 +5,41 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+
+<style>
+
+
+    div#letter {
+    position: static;
+}
+
+div {
+        position: absolute;
+}
+div#one {
+    top: 0;
+    left: 0;
+}
+div#two {
+    top: 0;
+    right: 0;
+}
+div#three {
+    bottom: 0;
+    left: 0;
+}
+div#four {
+    bottom: 0;
+    right: 0;
+}
+</style>
 </head>
 <body>
 
     <div id = "letter" class="letter_chart">
 
     <script>
-        console.log(sessionStorage.getItem('key'))
-        console.log(sessionStorage.getItem('font'))
+        
         var el = document.getElementById('letter');
         font = sessionStorage.getItem('font')
         el.style.fontSize = font;
@@ -30,8 +57,55 @@
         var letter = letters[Math.floor(Math.random() * letters.length)];
         return letter
     }
-    
 
+    function randcolors()
+    {
+        var colors = ["red","blue"]
+        var colors = colors[Math.floor(Math.random() * colors.length)];
+        return colors
+    }
+
+
+    if (sessionStorage.getItem('chart') == 'bar_reader')
+    {
+        var redcolor = 0
+        var bluecolor = 0
+        document.body.style.background= 'black';
+        for (i = 1; i<=100;i++)
+                {
+                    var random_colors = randcolors()
+                    if (random_colors == 'red')
+                    {
+                        redcolor +=1
+                    }
+                    else
+                    {
+                        bluecolor +=1
+                    }
+                    if (bluecolor >50)
+                    {
+                        random_colors = 'red'
+                    }
+                    if (redcolor > 50)
+                    {
+                        random_colors = 'blue'
+                    }
+                    var remainder = (i%10);
+                    if (remainder == 0)
+                    {
+                        document.write(randLetter().fontcolor(random_colors))
+                        document.write("<br>")
+                    }
+                    else
+                    {
+                        document.write(randLetter().fontcolor(random_colors)+"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;")
+                    }
+                }
+
+    }
+    
+    if (sessionStorage.getItem('chart') == 'letter_chart')
+        {
     
                 for (i = 1; i<=100;i++)
                 {
@@ -45,8 +119,87 @@
                     {
                         document.write(randLetter()+"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;")
                     }
-            }
+                }
+        }
         
+        if (sessionStorage.getItem('chart') == 'saccadic_chart')
+        {
+            document.write("<div id = 'one'>")
+            for (i = 1; i<=25;i++)
+                {
+                    var remainder = (i%5);
+                    if (remainder == 0)
+                    {
+                        document.write(randLetter())
+                        document.write("<br>")
+                    }
+                    else
+                    {
+                        document.write(randLetter()+"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;")
+                    }
+
+
+                 }
+    document.write("</div>")
+    document.write("<br>")
+
+    document.write("<div id = 'two'>")
+            for (i = 1; i<=25;i++)
+                {
+                    var remainder = (i%5);
+                    if (remainder == 0)
+                    {
+                        document.write(randLetter())
+                        document.write("<br>")
+                    }
+                    else
+                    {
+                        document.write(randLetter()+"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;")
+                    }
+
+
+                 }
+    document.write("</div>")
+    document.write("<br>")
+
+    document.write("<div id = 'three'>")
+            for (i = 1; i<=25;i++)
+                {
+                    var remainder = (i%5);
+                    if (remainder == 0)
+                    {
+                        document.write(randLetter())
+                        document.write("<br>")
+                    }
+                    else
+                    {
+                        document.write(randLetter()+"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;")
+                    }
+
+
+                 }
+    document.write("</div>")
+    document.write("<br>")
+
+    document.write("<div id = 'four'>")
+            for (i = 1; i<=25;i++)
+                {
+                    var remainder = (i%5);
+                    if (remainder == 0)
+                    {
+                        document.write(randLetter())
+                        document.write("<br>")
+                    }
+                    else
+                    {
+                        document.write(randLetter()+"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;")
+                    }
+
+
+                 }
+    document.write("</div>")
+
+    }
             </script>
     
         </div>
