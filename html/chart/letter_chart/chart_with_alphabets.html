@@ -7,7 +7,16 @@
     <title>Document</title>
 
 <style>
+	.letter_chart {
+		display: grid;
+		grid-template-columns: repeat(10, 1.6em);
+		grid-template-rows: repeat(10, 1.5em);
+		grid-gap: 0em
+	}
 
+	button {
+		margin: 0
+	}
 
     div#letter {
     position: static;
@@ -103,104 +112,27 @@ div#four {
                 }
 
     }
-    
     if (sessionStorage.getItem('chart') == 'letter_chart')
         {
-    
-                for (i = 1; i<=100;i++)
+            for (i = 1; i<=100;i++)
                 {
-                    var remainder = (i%10);
-                    if (remainder == 0)
-                    {
-                        document.write(randLetter())
-                        document.write("<br>")
-                    }
-                    else
-                    {
-                        document.write(randLetter()+"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;")
-                    }
+            document.write("<p>")
+                document.write(randLetter())
+    document.write("</p>")
                 }
         }
-        
-        if (sessionStorage.getItem('chart') == 'saccadic_chart')
+        //dsfdsfsdfsdf 
+         if (sessionStorage.getItem('chart') == 'saccadic_chart')
         {
-            document.write("<div id = 'one'>")
-            for (i = 1; i<=25;i++)
+            for (i = 1; i<=100;i++)
                 {
-                    var remainder = (i%5);
-                    if (remainder == 0)
-                    {
-                        document.write(randLetter())
-                        document.write("<br>")
-                    }
-                    else
-                    {
-                        document.write(randLetter()+"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;")
-                    }
-
-
-                 }
-    document.write("</div>")
-    document.write("<br>")
-
-    document.write("<div id = 'two'>")
-            for (i = 1; i<=25;i++)
-                {
-                    var remainder = (i%5);
-                    if (remainder == 0)
-                    {
-                        document.write(randLetter())
-                        document.write("<br>")
-                    }
-                    else
-                    {
-                        document.write(randLetter()+"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;")
-                    }
-
-
-                 }
-    document.write("</div>")
-    document.write("<br>")
-
-    document.write("<div id = 'three'>")
-            for (i = 1; i<=25;i++)
-                {
-                    var remainder = (i%5);
-                    if (remainder == 0)
-                    {
-                        document.write(randLetter())
-                        document.write("<br>")
-                    }
-                    else
-                    {
-                        document.write(randLetter()+"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;")
-                    }
-
-
-                 }
-    document.write("</div>")
-    document.write("<br>")
-
-    document.write("<div id = 'four'>")
-            for (i = 1; i<=25;i++)
-                {
-                    var remainder = (i%5);
-                    if (remainder == 0)
-                    {
-                        document.write(randLetter())
-                        document.write("<br>")
-                    }
-                    else
-                    {
-                        document.write(randLetter()+"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;")
-                    }
-
-
-                 }
-    document.write("</div>")
-
+            document.write("<p>")
+                document.write(randLetter())
+    document.write("</p>")
+                }
     }
-            </script>
+
+     </script>
     
         </div>
 </body>
