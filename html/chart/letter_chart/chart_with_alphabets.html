@@ -9,12 +9,14 @@
 <style>
 	.letter_chart {
 		display: grid;
-		grid-template-columns: repeat(10, 1.6em);
-		grid-template-rows: repeat(10, 1.5em);
-		grid-gap: 0em
+		grid-template-columns: repeat(10, 1fr);
+		grid-template-rows: repeat(10, 1fr);
+		grid-gap: 0em;
+        width: 98w;
+        height: 98vh;
 	}
 
-	button {
+	p {
 		margin: 0
 	}
 
@@ -99,17 +101,11 @@ div#four {
                     {
                         random_colors = 'blue'
                     }
-                    var remainder = (i%10);
-                    if (remainder == 0)
-                    {
+                    document.write("<p>")
                         document.write(randLetter().fontcolor(random_colors))
-                        document.write("<br>")
+                        document.write("</p>")
+                        
                     }
-                    else
-                    {
-                        document.write(randLetter().fontcolor(random_colors)+"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;")
-                    }
-                }
 
     }
     if (sessionStorage.getItem('chart') == 'letter_chart')
