@@ -1,5 +1,5 @@
 document.getElementById("btn1").onclick = function () {
-    location.href = "./monocular.html";
+    location.href = "../html/monocular/monocular.html";
 };
 document.getElementById("btn0").onclick = function () {
     location.href = "./chart.html";
