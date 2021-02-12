@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>peripheral_chart</title>
+
+<style>
+	.letter_chart {
+		display: grid;
+		grid-template-columns: repeat(8, 1fr);
+		grid-template-rows: repeat(6, 1fr);
+		grid-gap: 0em;
+        width: 98w;
+        height: 98vh;
+	}
+
+	p {
+		margin: 0
+	}
+
+    div#letter {
+    position: static;
+}
+
+div {
+        position: absolute;
+}
+div#one {
+    top: 0;
+    left: 0;
+}
+div#two {
+    top: 0;
+    right: 0;
+}
+div#three {
+    bottom: 0;
+    left: 0;
+}
+div#four {
+    bottom: 0;
+    right: 0;
+}
+</style>
+</head>
+<body>
+
+    <div id = "letter" class="letter_chart">
+
+    <script>
+        
+        var el = document.getElementById('letter');
+        font = sessionStorage.getItem('font')
+        el.style.fontSize = font;
+    function randLetter() {
+        if (sessionStorage.getItem('key') == "letter"){
+
+        var letters = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z","1","2",
+    "3","4","5","6","7","8","9"];}
+    if (sessionStorage.getItem('key') == "bdpq"){
+        var letters = ["b","d","p","q"]
+    }
+    if (sessionStorage.getItem('key') == "arrow"){
+        var letters = ["↑","↓","→","←"]
+    }
+        var letter = letters[Math.floor(Math.random() * letters.length)];
+        return letter
+    }
+
+    function decreaseFont(){
+        var el = document.getElementById('letter');
+        var f = el.style.fontSize;
+        var numb = f.match(/\d/g);
+        numb = numb.join("");
+        el.style.fontSize = Math.floor(numb-(0.2*numb))+"px"
+        return el.style.fontSize
+    }
+    function currentFont(){
+        var el = document.getElementById('letter');
+        var f = el.style.fontSize;
+        return f
+    }
+    
+    if (sessionStorage.getItem('chart') == 'peripheral_chart')
+        {
+            for (i = 1; i<=48;i++)
+                {
+                if(i%8 == 0){
+                document.write(`<span style='font-size:`+ decreaseFont()+`'>`)
+                }else{
+                    document.write(`<span style='font-size:`+ currentFont()+`'>`)
+                }
+                document.write(randLetter())
+                document.write(`</span>`)
+                }
+    }
+     </script>
+    
+        </div>
+</body>
+</html>
