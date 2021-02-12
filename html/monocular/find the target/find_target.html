@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        .letter_chart {
+		display: grid;
+		grid-template-columns: repeat(10, 1fr);
+		grid-template-rows: repeat(10, 1fr);
+		grid-gap: 0em;
+        width: 98w;
+        height: 98vh;
+	}
+    .titlebtn{
+        border: none;
+ background:none;
+ outline: none;
+ font-size : ;
+    }
+    </style>
+</head>
+<body>
+    
+
+
+    <div id = "letter" class="letter_chart">
+
+        <script>
+        function randLetter() {    
+            var letters = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z","1","2",
+        "3","4","5","6","7","8","9","↑","↓","→","←"];
+            var letter = letters[Math.floor(Math.random() * letters.length)];
+            return letter
+
+        }
+        var to_click = randLetter();
+        var count =0;
+        alert('Please press the '+to_click);
+        
+            for (i = 1; i<=100;i++)
+                    {
+                        value = randLetter()
+                        if (to_click == value)
+                        {
+                            count = count + 1;
+                        }
+                document.write("<button id = "+('tbtn'+i) +" value="+value+" class = 'titlebtn' onclick='clicked(this)';>")
+                    var el = document.getElementById('tbtn'+i);
+        font = sessionStorage.getItem('font')
+        el.style.fontSize = font;
+                    document.write(value)
+        document.write("</button>")
+                    }
+
+                    function clicked(event)
+                    {
+                        clicked_letter = event.value;
+                        clicked_id = event.id;
+                        if (clicked_letter == to_click)
+                        {
+                        count = count - 1;
+                        var element = document. getElementById(clicked_id).style.visibility = 'hidden';;
+                        if (count == 0){
+                            alert('Game over')
+                            window.location = '../monocular_font_selection.html';
+                        }
+                        // element.parentNode.removeChild(element);
+                        }
+}
+         </script>
+        
+            </div>
+
+</body>
+</html>
