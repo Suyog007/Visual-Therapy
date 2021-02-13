@@ -8,41 +8,20 @@
 
 <style>
 	.letter_chart {
-		display: grid;
+		display: inline-block;
+        /* padding-left:450px; */
+        /* align-content: center; */
+		/* display: grid;
 		grid-template-columns: repeat(8, 1fr);
 		grid-template-rows: repeat(6, 1fr);
 		grid-gap: 0em;
         width: 98w;
-        height: 98vh;
+        height: 98vh; */
 	}
 
 	p {
 		margin: 0
 	}
-
-    div#letter {
-    position: static;
-}
-
-div {
-        position: absolute;
-}
-div#one {
-    top: 0;
-    left: 0;
-}
-div#two {
-    top: 0;
-    right: 0;
-}
-div#three {
-    bottom: 0;
-    left: 0;
-}
-div#four {
-    bottom: 0;
-    right: 0;
-}
 </style>
 </head>
 <body>
@@ -85,15 +64,41 @@ div#four {
     
     if (sessionStorage.getItem('chart') == 'peripheral_chart')
         {
-            for (i = 1; i<=48;i++)
+            var mathi= 70;
+            side= 400;
+            var deg = 360 / 8;
+            origin = 0;
+            radius = 400;
+            for (i = 1; i<=6;i++)
                 {
-                if(i%8 == 0){
-                document.write(`<span style='font-size:`+ decreaseFont()+`'>`)
-                }else{
-                    document.write(`<span style='font-size:`+ currentFont()+`'>`)
-                }
-                document.write(randLetter())
-                document.write(`</span>`)
+                    document.write(`<div id='abc${i}' style='padding-left:450px'>`)
+
+                    if(i != 1){
+                        radius = Math.floor(radius-70);
+                        abc = document.getElementById(`abc${i}`)
+                        abc.style.paddingTop = `${mathi}px`;
+                    }
+                    for (let j = 1; j <=8 ; j++) {
+                            if((j%8) == 0){
+                                document.write(`<p style='font-size:`+ decreaseFont()+`'>`)
+                            }else{
+                                document.write(`<p style='font-size:`+ currentFont()+`'>`)
+                            }
+                            // classIndex = document.getElementsByClassName("letter_chart");
+                            ea = `<span style='height:${radius}px;position:absolute;transform:rotate(${origin}deg);transform-origin:0 100%'>${randLetter()}</span>`;
+                            document.write(ea)
+                            // classIndex.innerHTML += ea;
+                            origin += deg;
+                            if((i*j)%8 == 0){
+                                document.write(`</p>`)
+                            }else{
+                                document.write(`</p>`)
+                            }
+                            
+                    }
+                
+                    document.write(`</div>`)
+                
                 }
     }
      </script>
