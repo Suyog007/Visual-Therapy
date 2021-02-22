@@ -1,0 +1,103 @@
+
+  <!DOCTYPE html>
+  <html lang = "en">
+    <head>
+      <title> Moving text </title>
+      <meta charset = "utf-8" />
+      <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
+      <style type = "text/css">
+       button.a {
+width: 50px;
+height:50px;
+ outline: none;
+position:fixed;
+border: none;
+ background:none;
+}
+      </style>
+   
+    </head>
+    <body>
+      <script>
+        function randLetter() {    
+            var letters = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z","1","2",
+        "3","4","5","6","7","8","9","↑","↓","→","←",'😀',
+'🍎',
+'🍏',
+'🍑',
+'🍒',
+'🍓',
+'🍅',
+'🍆',
+'🌽',
+'🍄',
+'🌰',
+];
+            var letter = letters[Math.floor(Math.random() * letters.length)];
+            return letter
+
+        }
+        document.write("<button id = 'A' class = 'a' onclick='clicked(this)';>")
+          document.write(randLetter())
+          var el = document.getElementById('A');
+        font = sessionStorage.getItem('font')
+        el.style.fontSize = font;
+        document.write("</button>")
+        function clicked(event)
+                    {
+                        
+                        var element = document. getElementById('A').style.visibility = 'hidden';
+                          alert('Game over')
+                          window.location = '../monocular_font_selection.html';
+                        }
+                        // element.parentNode.removeChild(element);
+                        
+
+
+       $(document).ready(function(){
+    animateDiv();
+    
+});
+
+function makeNewPosition(){
+    
+    // Get viewport dimensions (remove the dimension of the div)
+    var nh = $(window).height() - 50;
+    var nw = $(window).width() - 50;
+    
+    var nh = Math.floor(Math.random() * nh);
+    var nw = Math.floor(Math.random() * nw);
+    
+    return [nh,nw];    
+    
+}
+
+function animateDiv(){
+    var newq = makeNewPosition();
+    var oldq = $('.a').offset();
+    var speed = calcSpeed([oldq.top, oldq.left], newq);
+    
+    $('.a').animate({ top: newq[0], left: newq[1] }, speed, function(){
+      animateDiv();        
+    });
+    
+};
+
+function calcSpeed(prev, next) {
+    
+    var x = Math.abs(prev[1] - next[1]);
+    var y = Math.abs(prev[0] - next[0]);
+    
+    var greatest = x > y ? x : y;
+    
+    var speedModifier = 0.2;
+
+    var speed = Math.ceil(greatest/speedModifier);
+
+    return speed;
+
+}
+  
+      </script>
+    </body>
+  </html>

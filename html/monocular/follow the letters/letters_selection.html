@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Letter Chart</title>
+
+    <style>
+        .button0 {
+    position: absolute;
+    top: 30%;
+    left: 45%;
+    font-size: 20px;
+    background-color:#008CBA;
+    padding: 14px 40px;
+    width: 10%;
+    border-radius: 18px;
+}
+
+.button {
+    position: absolute;
+    top: 40%;
+    left: 45%;
+    font-size: 20px;
+    background-color:#008CBA;
+    padding: 14px 40px;
+    width: 10%;
+    border-radius: 18px;
+}
+    </style>
+<link rel="stylesheet" href="../css/themePage.css"></link>
+
+</head>
+<body style="background: rgb(39, 39, 37);">
+    <div class="wrapper">
+        <button id="btn0" class="button0">Letters</button>
+        <button id="btn1" class="button">Characters</button>
+    </div>
+
+        <script>window.$ = window.jQuery = require('jquery');
+                document.getElementById("btn0").onclick = function () {
+                    sessionStorage.setItem('key', 'letter');
+                    location.href = "./level_select.html";
+                };
+
+                document.getElementById("btn1").onclick = function () {
+                    sessionStorage.setItem('key', 'character');
+                    location.href = "./level_select.html";
+                };
+            </script>
+           
+</body>
+</html>

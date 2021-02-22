@@ -49,6 +49,17 @@
     width: 10%;
     border-radius: 18px;
     }
+
+    .button4 {
+    position: absolute;
+    top: 70%;
+    left: 45%;
+    font-size: 20px;
+    background-color:#008CBA;
+    padding: 14px 40px;
+    width: 10%;
+    border-radius: 18px;
+    }
 .headTitle{
     position: absolute;
     left: 45%;
@@ -61,14 +72,26 @@
     </div>
     <div class="wrapper">
         <button id="btn0" class="button0">Find the target </button>
-        <!-- <button id="btn1" class="button">Saccadic Chart </button>
-        <button id="btn2" class = "button2">Bar-Reader Chart</button>
-        <button id="btn3" class = "button3">Peripheral chart</button> -->
+        <!-- <!-- <button id="btn1" class="button">Saccadic Chart </button> -->
+         <button id="btn2" class = "button2">Capture the target</button> 
+        <button id="btn3" class = "button3">Follow the Letters</button> 
+        <button id="btn4" class = "button4">Tachitoscope</button> 
     </div>
 </body>
 <script>window.$ = window.jQuery = require('jquery');
 document.getElementById("btn0").onclick = function () {
+    sessionStorage.setItem('game','find');
         location.href = "./monocular_font_selection.html";
+    };
+    document.getElementById("btn3").onclick = function () {
+        location.href = "./follow the letters/letters_selection.html";
+    };
+    document.getElementById("btn2").onclick = function () {
+        sessionStorage.setItem('game','capture');
+        location.href = "./monocular_font_selection.html";
+    };
+    document.getElementById("btn4").onclick = function () {
+        location.href = "./tachitoscope/game_selection.html";
     };
     // document.getElementById("btn0").onclick = function () {
     //     sessionStorage.setItem('chart', 'letter_chart');

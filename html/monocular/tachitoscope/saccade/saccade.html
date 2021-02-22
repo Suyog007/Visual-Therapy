@@ -1,0 +1,158 @@
+
+  <!DOCTYPE html>
+  <html lang = "en">
+    <head>
+      <title> Moving text </title>
+      <meta charset = "utf-8" />
+      <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
+      <style type = "text/css">
+        button {
+width: 50px;
+height:50px;
+ outline: none;
+position:fixed;
+border: none;
+ background:none; 
+}
+/* button {
+width: 20px;
+height:50px;
+ outline: none;
+position:fixed;
+border: none;
+ background:none;
+} */ */
+      </style>
+   
+    </head>
+    <body>
+      <script>
+        to_click = randLetter();
+        to_click2 = randLetter();
+        to_click3 = randLetter();
+        random_string = [to_click,to_click2,to_click3]
+        alert("please click "+to_click+' '+to_click2+' '+to_click3);
+        function randLetter() {    
+            var letters = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z","1","2",
+        "3","4","5","6","7","8","9","↑","↓","→","←"]
+            var letter = letters[Math.floor(Math.random() * letters.length)];
+            return letter
+
+        }
+        var random_letters = [];
+        var class_id = ["a","b","c"];
+        for (x in class_id)
+        {
+          random = random_string[x]
+              var n = random_letters.includes(random);
+              var check = random_letters.includes(to_click);
+              if (x == 9 && check == false)
+              {
+                random = to_click;
+              }
+              while (n == true)
+              {
+                random = randLetter()
+                n = random_letters.includes(random);
+              }
+              document.write("<button id = "+class_id[x].toUpperCase()+" class = "+class_id[x]+" value ="+random+" onclick='clicked(this)';>")
+              document.write(random)
+              random_letters.push(random)
+              var el = document.getElementById(class_id[x].toUpperCase());
+        font = sessionStorage.getItem('font')
+        el.style.fontSize = font;
+        document.write("</button>")
+        }
+        var click1 = false;
+                      var click2 = false;
+        function clicked(event)
+                    {
+                      console.log(event.value)
+                      
+                        if (event.value == to_click)
+                        {
+                             click1 = true;
+
+                        }
+                        if (event.value == to_click2)
+                        {
+                            if (click1 == true)
+                            {
+                                 click2 = true;
+                            }
+
+                        }
+                        if (event.value == to_click3)
+                        {
+                            if (click2 == true)
+                            {
+                               alert('Game Over')
+                               window.location = '../../monocular_font_selection.html';
+
+                            }
+
+                        }
+
+                      console.log(click1)
+                      console.log(click2)
+                        }
+                        // element.parentNode.removeChild(element);
+                        
+
+
+       $(document).ready(function(){
+    animateDiv();
+    
+});
+
+function makeNewPosition(){
+    
+    // Get viewport dimensions (remove the dimension of the div)
+    var h = $(window).height() - 50;
+    var w = $(window).width() - 50;
+    
+    var nh = Math.floor(Math.random() * h);
+    var nw = Math.floor(Math.random() * w);
+    
+    return [nh,nw];    
+    
+}
+
+function animateDiv(){
+
+  var arr =  ["a","b","c"];
+  for (x in arr)
+  {
+    var newq = makeNewPosition();
+    var oldq = $("."+arr[x]).offset();
+
+    var speed = calcSpeed([oldq.top, oldq.left], newq);
+    
+    $("."+arr[x]).animate({ top: newq[0], left: newq[1]+50 }, speed, function(){
+      animateDiv();        
+    });
+
+  }
+ 
+  
+    
+};
+
+function calcSpeed(prev, next) {
+    
+    var x = Math.abs(prev[1] - next[1]);
+    var y = Math.abs(prev[0] - next[0]);
+    
+    var greatest = x > y ? x : y;
+    
+    var speedModifier = 0.1;
+
+    var speed = Math.ceil(greatest/speedModifier);
+
+    return speed;
+
+}
+  
+      </script>
+    </body>
+  </html>
