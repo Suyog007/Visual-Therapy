@@ -1,52 +1,46 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <title>Visual Therapy</title>
-    <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline';" />
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Document</title>
+  <link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/index.css">
 </head>
-<link rel="stylesheet" href="./css/index.css"></link>
-<link rel="stylesheet" href="./css/button.css"></link>
-<link rel="stylesheet" href="./css/loginModel.css"></link>
-<body style="background: white;">
-    <div class="canvas-container" >
-        <canvas id="canvas">
-             
-        </canvas>
-        <div>
-            <a onclick="document.getElementById('id01').style.display='block'; document.getElementById('button').style.visibility = 'hidden';" class="btn-liquid" id='button'>
-                <span class="inner">Login|Start</span>
-            </a>
-        </div>
-        <div id="id01" class="modal">
+
+<body>
+
+  <div class="wrapper fadeInDown">
+    <div id="formContent">
   
-            <form class="modal-content animate" action="./html/themePage.html" method="post">
-              <div class="imgcontainer">
-                <span onclick="document.getElementById('id01').style.display='none';document.getElementById('button').style.visibility = 'visible';" class="close" title="Close Modal">&times;</span>
-                <img src="./images/img_avatar2.png" alt="Avatar" class="avatar">
-              </div>
-          
-              <div class="container">
-                <label for="uname"><b>Username</b></label>
-                <input type="text" placeholder="Enter Username" name="uname" required>
-                <br/>
-                <label for="psw"><b>Password</b></label>
-                <input type="password" placeholder="Enter Password" name="psw" required>
-                  <br/>
-                <button type="submit">Login</button>
-              </div>
-            </form>
-          </div>          
-            <!-- <p>
-                We are using node <script>document.write(process.versions.node)</script>,
-                Chrome <script>document.write(process.versions.chrome)</script>,
-                and Electron <script>document.write(process.versions.electron)</script>.
-            </p>  -->
+      <p class="text-large">
+        Amblyo Games
+      </p>
+  
+      <!-- Login Form -->
+      <form id="loginForm">
+        <input type="text" id="username" class="fadeIn second" name="username" placeholder="username">
+        <div class="text-danger" id="usernameValidation"></div>
+        <input type="text" id="password" class="fadeIn third" name="password" placeholder="password">
+        <div class="text-danger" id="passwordValidation"></div>
+        <input type="submit" class="fadeIn fourth" value="Log In">
+      </form>
+  
+      <!-- Remind Passowrd -->
+      <div id="formFooter">
+        <a class="underlineHover" href="javascript:void(0)">Forgot Password?</a>
+      </div>
+  
     </div>
-    
+  </div>
+
+  <script>let $ = require('jquery');</script>
+  <script src="js/popper.js"></script>
+  <script>require('bootstrap');</script>
+  <script src="js/authentication.js"></script>
+  <script src="js/index.js"></script>
 </body>
-<script>window.$ = window.jQuery = require('jquery');</script>
-<script type="text/javascript" src="./js/index.js"></script>
-<script type="text/javascript" src="./js/button.js"></script>
-<script type="text/javascript" src="./js/loginModel.js"></script>
+
 </html>
