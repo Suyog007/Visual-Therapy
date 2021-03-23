@@ -8,7 +8,7 @@
         .wrapper {
     text-align: center;
 }
-.button0 {
+/* .button0 {
     position: absolute;
     top: 30%;
     left: 45%;
@@ -59,23 +59,25 @@
     padding: 14px 40px;
     width: 10%;
     border-radius: 18px;
-    }
+    } */
 .headTitle{
     position: absolute;
     left: 45%;
 }
     </style>
+    <link rel="stylesheet" href="../../css/themePage.css"></link>
 </head>
 <body style="background: rgb(39, 39, 37);">
+    <div id="includedContent"></div>
     <div class="title">
         <span class="headTitle">Visual Therapy</span>
     </div>
-    <div class="wrapper">
-        <button id="btn0" class="button0">Find the target </button>
+    <div class="container">
+        <button id="btn0" class="button1">Find the target </button>
         <!-- <!-- <button id="btn1" class="button">Saccadic Chart </button> -->
-         <button id="btn2" class = "button2">Capture the target</button> 
-        <button id="btn3" class = "button3">Follow the Letters</button> 
-        <button id="btn4" class = "button4">Tachitoscope</button> 
+         <button id="btn2" class = "button1">Capture the target</button> 
+        <button id="btn3" class = "button1">Follow the Letters</button> 
+        <button id="btn4" class = "button1">Tachitoscope</button> 
     </div>
 </body>
 <script>window.$ = window.jQuery = require('jquery');
@@ -93,6 +95,9 @@ document.getElementById("btn0").onclick = function () {
     document.getElementById("btn4").onclick = function () {
         location.href = "./tachitoscope/game_selection.html";
     };
+    $(function(){
+                    $("#includedContent").load("../../html/BackButtonGeneric.html"); 
+                });
     // document.getElementById("btn0").onclick = function () {
     //     sessionStorage.setItem('chart', 'letter_chart');
     //     location.href = "./chart/letter_chart/letter_chart.html";
