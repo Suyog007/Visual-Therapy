@@ -5,6 +5,7 @@
     var json = require('../levels.json');
     chart_name = sessionStorage.getItem('chart')
     levels = (json[chart_name].length);
+    top1 = 30;
     console.log(levels)
     for(var i = 0; i < levels; i++){
       var option = document.createElement("button");
@@ -12,6 +13,14 @@
       document.body.appendChild(option);
       option.innerHTML = "level"+String(i+1);
       option.id = "level"+String(i+1);
+      option.style.fontSize = "40px";
+      option.style.padding = "14px 40px";
+      option.style.width =  "10%";
+      option.style.borderRadius =  "18px";
+      option.style.position = "absolute";
+      option.style.left = "45%";
+      option.style.top = String(top1)+"%";
+      top1 = top1 + 10;
     }
 
     function check(event) {
