@@ -82,14 +82,14 @@
 </body>
 <script>window.$ = window.jQuery = require('jquery');
 document.getElementById("btn0").onclick = function () {
-    sessionStorage.setItem('game','find');
+    sessionStorage.setItem('key','find');
         location.href = "./monocular_font_selection.html";
     };
     document.getElementById("btn3").onclick = function () {
         location.href = "./follow the letters/letters_selection.html";
     };
     document.getElementById("btn2").onclick = function () {
-        sessionStorage.setItem('game','capture');
+        sessionStorage.setItem('key','capture');
         location.href = "./monocular_font_selection.html";
     };
     document.getElementById("btn4").onclick = function () {
@@ -98,18 +98,6 @@ document.getElementById("btn0").onclick = function () {
     $(function(){
                     $("#includedContent").load("../../html/BackButtonGeneric.html"); 
                 });
-    // document.getElementById("btn0").onclick = function () {
-    //     sessionStorage.setItem('chart', 'letter_chart');
-    //     location.href = "./chart/letter_chart/letter_chart.html";
-    // };
-    // document.getElementById("btn2").onclick = function () {
-    //     sessionStorage.setItem('chart', 'bar_reader');
-    //     location.href = "./chart/letter_chart/letter_chart.html";
-    // };
-    // document.getElementById("btn3").onclick = function () {
-    //     sessionStorage.setItem('chart', 'peripheral_chart');
-    //     location.href = "./chart/letter_chart/letter_chart.html";
-    // };
 </script>
 </html>
 

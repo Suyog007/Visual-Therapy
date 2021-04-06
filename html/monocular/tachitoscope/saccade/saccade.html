@@ -67,7 +67,7 @@ border: none;
                       var click2 = false;
         function clicked(event)
                     {
-                      console.log(event.value)
+                      document.getElementById(event.id).style.color = 'red';
                       
                         if (event.value == to_click)
                         {
@@ -92,9 +92,6 @@ border: none;
                             }
 
                         }
-
-                      console.log(click1)
-                      console.log(click2)
                         }
                         // element.parentNode.removeChild(element);
                         
@@ -156,3 +153,5 @@ function calcSpeed(prev, next) {
       </script>
     </body>
   </html>
+
+  <!-- 173968637 -->
