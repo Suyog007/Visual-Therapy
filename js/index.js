@@ -1,4 +1,4 @@
-const fs = require('fs');
+
 $("#loginForm").on("submit", function(e){
     e.preventDefault();
     let isError = false;
