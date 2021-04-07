@@ -7,14 +7,14 @@ $(function(){
             //do nothing
         }
         else{
+            console.log(data);
             data = atob(data);
+            console.log(data);
             userinfo = JSON.parse(data);
-            isError = validatePassword($("#username").val(),$("#password").val());
-            if(!isError){
-                window.location = "index.html";
-            }
-            else{
-                localStorage.setItem("userData", userdata);
+            console.log(userinfo);
+            isError = validatePassword(userinfo.username,userinfo.password);
+            if(isError){
+                localStorage.setItem("userData", userinfo);
                 window.location = "html/themePage.html";
             }
         }
