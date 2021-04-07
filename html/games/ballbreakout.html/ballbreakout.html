@@ -10,23 +10,26 @@
             #canvas{                
                 background-color:#123456;                
             }
+            html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0px;
+      border: 0;
+      overflow: hidden; /*  Disable scrollbars */
+      display: block;  /* No floating content on sides */
+    }
         </style>
     </head>
      <body>
         <div class="container">
             <canvas id="canvas"></canvas>
             <div>
-                <h3>Level:<span id="gamelevel"></span></h3>
-                <h4>Life Remaining: <span id="liferemaining"></span></h4>
-                <input type="button" value="Next Level" onclick="nextlevel();">
-                <div>
-                    <h3 id="gameover"></h3>
-                </div>
             </div>
         </div>  
          <script type="text/javascript" >
-const WIDTH=500,
-      HEIGHT=500,
+const WIDTH=window.innerWidth,
+      HEIGHT=window.innerHeight,
+      speed = parseInt(sessionStorage.getItem('speed')),
       canvas=document.getElementById('canvas'),
       context=canvas.getContext('2d');
 canvas.width=WIDTH;
@@ -35,7 +38,7 @@ canvas.height=HEIGHT;
 //Variable
 var blockArr=[],
     blockIndex=0,
-    numBlockCol=7,
+    numBlockCol=parseInt(sessionStorage.getItem('number')),
     numBlockRow=4,
     colWidth=WIDTH/numBlockCol,
     padding=colWidth/4,
@@ -56,7 +59,7 @@ var blockProp={
 var PlayerProp={
     x:(WIDTH/2-colWidth/2),
     y:HEIGHT-(1.5*padding),
-    w:colWidth,
+    w:parseInt(sessionStorage.getItem("width_paddle")),
     h:padding
 }
 
@@ -71,41 +74,6 @@ var ballProp={
 var player=new Player(PlayerProp.x,PlayerProp.y,PlayerProp.w,PlayerProp.h);
 var ball=new Ball(ballProp.x, ballProp.y, ballProp.radius);
 
-//function Next Level
-function nextlevel(){
-    if(isLevelCompleted){
-        if(gameLevel<4){
-            gameLevel++
-            if(gameLevel==4){                
-                document.getElementById('gameover').innerHTML='Hurrah ! You win the game!';
-                isGameOver=true;
-            }
-            numBlockCol=gameLevel=8?numBlockCol++:numBlockCol+=2;
-            colWidth=WIDTH/numBlockCol;
-            padding=colWidth/4;
-            //Initialize block
-            blockProp.w=colWidth;
-            blockProp.h=padding
-            //Initialise Player
-            PlayerProp.x=(WIDTH/2-colWidth/2);
-            PlayerProp.y=HEIGHT-(1.5*padding);
-            PlayerProp.w=colWidth;
-            PlayerProp.h=padding;
-            //Initialize ball
-            ballProp.x=WIDTH/2;
-            ballProp.y=HEIGHT/2;
-            ballProp.radius=padding/3;
-            
-            InitializeBlock();
-            ball=new Ball(ballProp.x, ballProp.y, ballProp.radius);
-            player=new Player(PlayerProp.x, PlayerProp.y, PlayerProp.w, PlayerProp.h,);
-            
-            isGameOver=false;
-            isLevelCompleted=false;
-            gameLoop();
-        }
-    }
-}
 
 InitializeBlock();
 window.addEventListener('keydown',(e)=>{
@@ -152,7 +120,8 @@ function displayBlock(){
             numObBlocksHit++;
             if(numObBlocksHit==(numBlockCol-1)*numBlockRow){
                isLevelCompleted=true; 
-               document.getElementById('gameover').innerHTML='Game Level '+gameLevel+' is completed. Click Next to begin next level';
+               alert('Game over')
+               location.href='../select_level.html'
             }
         }
         if(b.isShow){
@@ -201,8 +170,8 @@ function Ball(x, y, radius){
     this.x=x;
     this.y=y;
     this.radius=radius;
-    this.xDirSpeed=Math.random()<0.5?1:-1;
-    this.yDirSpeed=Math.random()<0.5?2:-3;
+    this.xDirSpeed=speed;
+    this.yDirSpeed=speed;
 }
 
 Ball.prototype.drawBall=function(){
@@ -216,9 +185,6 @@ Ball.prototype.drawBall=function(){
 Ball.prototype.updateBall=function(playerObj){
     this.x+=this.xDirSpeed;
     this.y+=this.yDirSpeed;
-    
-    document.getElementById('liferemaining').innerHTML=playerObj.lifeCount;
-    document.getElementById('gamelevel').innerHTML=gameLevel;
     
     //Check if ball hits the canvas boundary
     if(this.x-this.radius<0){        
@@ -241,15 +207,16 @@ Ball.prototype.updateBall=function(playerObj){
     if((this.x+this.radius< playerObj.x || (this.x+this.radius)>(playerObj.x+playerObj.width)) && this.y+this.radius>HEIGHT){
         playerObj.lifeCount--;
         if(playerObj.lifeCount<=0){
-            document.getElementById('gameover').innerHTML='Game Over!!!';
-            document.getElementById('liferemaining').innerHTML=playerObj.lifeCount;
+            alert('Game Over')
+            location.href='../select_level.html'
+            // document.getElementById('gameover').innerHTML='Game Over!!!';
             isGameOver=true;
         }
         else{
             this.x=WIDTH/2;
             this.y=HEIGHT/2;
-            this.xDirSpeed=Math.random()<0.5?2:-2;
-            this.yDirSpeed=Math.random()<0.5?2:-3;
+            this.xDirSpeed=speed;
+            this.yDirSpeed=speed;
         }
     }
 };
@@ -275,9 +242,9 @@ function updateGame(){
     ball.updateBall(player);
     
     if(isLeft){
-        player.updatePlayer(-4);
+        player.updatePlayer(-20);
     }else if(isRight){
-        player.updatePlayer(4);
+        player.updatePlayer(20);
     }
 }
 

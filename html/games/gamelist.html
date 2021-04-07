@@ -17,16 +17,22 @@
         <button id="btn2" type="button" class="button1">Snake</button>
         
         <button id="btn3" type="button" class="button1">Pac Man</button>
-        <!-- <button id="btn4" type="button" class="button1">Games</button> -->
+        <button id="btn4" type="button" class="button1">BrickBreaker</button>
     </div>
 </body>
 <script>window.$ = window.jQuery = require('jquery');</script>
 <script type="text/javascript">
     document.getElementById("btn0").onclick = function () {
-    location.href = "./flappyBird.html";
+        sessionStorage.setItem('key','flappy');
+    location.href = "./select_level.html";
+    };
+    document.getElementById("btn4").onclick = function () {
+        sessionStorage.setItem('key','brickbreaker');
+    location.href = "./select_level.html";
     };
     document.getElementById("btn1").onclick = function () {
-        location.href = "./pingPong.html";
+        sessionStorage.setItem('key','pingpong');
+        location.href = "./select_level.html";
     };
 document.getElementById("btn2").onclick = function () {
     location.href = "./snakeFrog.html";

@@ -1,53 +1,43 @@
 <!DOCTYPE html>
 <html>
     <head>
+        <style>
+            html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0px;
+      border: 0;
+      overflow: hidden; /*  Disable scrollbars */
+      display: block;  /* No floating content on sides */
+    }
+        </style>
         <title>Ping Pong</title>
     </head>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6" crossorigin="anonymous">
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js" integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf" crossorigin="anonymous"></script>
 <body>
-    <div class="row col-xs-12 col-sm-12 col-md-12 col-lg-12">
     <div class="col-xs-12 col-sm-12 col-md-3 col-lg-3">
 
-    </div>
-    <div id="test" style="text-align: center" class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
         <canvas id="canvas"></canvas>
     </div>
-    <div style="text-align: right;" class="col-xs-12 col-sm-12 col-md-3 col-lg-3">
-        <label>Levels</label>
-        <select id ="ddl" name="ddl" onmousedown="this.value='';" onchange="jsFunction(this.value);">
-            <!-- <option value="" disabled="disabled" selected="selected">Please select a name</option> -->
-            <option value="1" selected="selected">One</option>
-            <option value="2">Two</option>
-            <option value="3">Three</option>
-            <option value="4">Four</option>
-            <option value="5">Five</option>
-            <option value="6">Six</option>
-            <option value="7">Seven</option>
-            <option value="8">Eight</option>
-            <option value="9">Nine</option>
-            <option value="10">Ten</option>
-
-        </select>
-    </div>
-</div>
+    
 <script type="text/javascript">
     const canvas = document.getElementById('canvas');
-    const DisplayWidth = screen.width,
-        DisplayHeight = screen.height;
-    const WIDTH = Math.floor(0.35*DisplayWidth),
-        HEIGHT = Math.floor(0.80*DisplayHeight);
-    canvas.width = WIDTH;
-    canvas.height = HEIGHT;
+    // const DisplayWidth = screen.width,
+    //     DisplayHeight = screen.height;
+    const WIDTH = screen.width-75;
+        HEIGHT = screen.height-75;
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
     canvas.style.background = '#66b3ff';
     const context = canvas.getContext('2d');
 
     var bradius = 12,
-        pwidth = 70,
-        pheight = 15,
-        pspeed = 4,
+        pwidth = parseInt(sessionStorage.getItem('width_paddle')),
+        pheight = 25,
+        pspeed = 8,
         bxspeed = 0,
-        byspeed = 3;
+        byspeed = parseInt(sessionStorage.getItem('speed'));
 
     
 
@@ -100,10 +90,10 @@
         this.ySpeed = y;
         if (this.x < 0) {
             this.x = 0;
-            this.xSpeed = 0;
+            this.xSpeed = 20;
         } else if (this.x + this.width > WIDTH) {
             this.x = WIDTH - this.width;
-            this.xSpeed = 0;
+            this.xSpeed = 20;
         }
     };
 
@@ -176,6 +166,8 @@
             if (this.y < 0) {
                 console.log('Player wins !');
             } else if (this.y + this.radius > HEIGHT) {
+                alert('Game over')
+                location.href = "./select_level.html";
                 console.log('Computer wins !');
             }
             this.xSpeed = bxspeed;

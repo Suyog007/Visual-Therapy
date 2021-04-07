@@ -2,13 +2,23 @@
 <html>
   <head>
     <title>Flappy Bird</title>
+    <style>
+      html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0px;
+      border: 0;
+      overflow: hidden; /*  Disable scrollbars */
+      display: block;  /* No floating content on sides */
+    }
+    </style>
   </head>
   <body>
     <script type="text/javascript">
       var canvas = document.createElement("canvas");
       canvas.id='canvas';
-      canvas.width=400;
-      canvas.height=400;
+      canvas.width=window.innerWidth;
+      canvas.height=window.innerHeight;
       canvas.style.background='#85C1E9';
       document.body.appendChild(canvas);
       var divScore=document.createElement('div');
@@ -16,12 +26,13 @@
       document.body.appendChild(divScore);
         
       var context=canvas.getContext('2d');
+      const speed = parseInt(sessionStorage.getItem('speed'));
       let score=0;
-      let gravity=0.1;
-      let pixelSize=2;
+      let gravity=0.2;
+      let pixelSize=4;
       let intervalCount=0;
       let pillersArr=[];
-      let pillerGap=40;
+      let pillerGap=10;
       var animationFrame=null;
       var bird=new Bird(30,canvas.height/2);
 
@@ -53,7 +64,6 @@
             pillersArr[i].drawPiller("#239B56");
             pillersArr[i].updatePiller();
             score++;
-            document.getElementById('score').innerHTML=score;
           }
         }
         animationFrame = requestAnimationFrame(flappyBird);
@@ -96,13 +106,15 @@
         }
 
         this.updatePiller=function(){
-          this.x-=1;
+          this.x-=speed;
         }
 
         this.isHit=function(bird){
           if(bird.y-1<this.topHeight || bird.y+11*pixelSize>canvas.height-this.bottomHeight){
             if(bird.x+20*pixelSize>this.x && bird.x<this.x+this.width){
               this.highlighted=true;
+              alert('Game Over')
+              location.href = './select_level.html'
               //window.location.reload();
               return true;
             }
@@ -116,7 +128,7 @@
         this.x = x;
         this.y = y;
         this.velocity=0;
-        this.upLift=-8;
+        this.upLift=-20;
 
         this.drawBird=function(){
           context.beginPath();

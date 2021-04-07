@@ -1,0 +1,62 @@
+<html>
+<body>
+  <script>
+    var json = require('../chart/levels.json');
+    chart_name = sessionStorage.getItem('key')
+    levels = (json[chart_name].length);
+    top1 = 30
+    for(var i = 0; i < levels; i++){
+      var option = document.createElement("button");
+      option.addEventListener('click',check)
+      document.body.appendChild(option);
+      option.innerHTML = "level"+String(i+1);
+      option.id = "level"+String(i+1);
+      option.style.fontSize = "40px";
+      option.style.padding = "14px 40px";
+      option.style.width =  "10%";
+      option.style.borderRadius =  "18px";
+      option.style.position = "absolute";
+      option.style.left = "45%";
+      option.style.top = String(top1)+"%";
+      top1 = top1 + 10;
+
+    }
+
+    function check(event) {
+    level = event.target.id;
+    level = parseInt(level.slice(-1)) - 1
+    sessionStorage.setItem('speed',json[chart_name][level]["speed"]);
+    if (sessionStorage.getItem('key') == 'brickbreaker')
+      {
+        sessionStorage.setItem('number',json[chart_name][level]["number"]);
+        sessionStorage.setItem('width_paddle',json[chart_name][level]["width_paddle"])
+        location.href = "./ballbreakout.html/ballbreakout.html";
+      }
+
+      if (sessionStorage.getItem('key') == 'flappy')
+      {
+        location.href = "./flappyBird.html";
+      }
+
+      if (sessionStorage.getItem('key') == 'pingpong')
+      {
+        sessionStorage.setItem('width_paddle',json[chart_name][level]["width_paddle"])
+        location.href = "./pingPong.html";
+      }
+
+      if (sessionStorage.getItem('key') == 'character')
+      {
+        location.href = "./follow the letters/follow_letters.html";
+      }
+
+      if (sessionStorage.getItem('key') == 'letter')
+      {
+        location.href = "./follow the letters/follow_letters.html";
+      }
+
+}
+    
+  
+  </script>
+</body>
+</html>
