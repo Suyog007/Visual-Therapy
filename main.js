@@ -17,7 +17,7 @@ function createWindow () {
     }
   })
 
-  win.loadFile('index.html')
+  win.loadFile('html/calibration.html')
   win.maximize();
   win.show();
 }

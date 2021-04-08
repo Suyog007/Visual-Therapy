@@ -1014,7 +1014,7 @@ var PACMAN = (function () {
 
         if (state === PLAYING) {
             mainDraw();
-        } else if (state === WAITING && stateChanged) {            
+        } else if (state === WAITING && stateChanged) {
             stateChanged = false;
             map.draw(ctx);
             dialog("Press N to start a New game");            

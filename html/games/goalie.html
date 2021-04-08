@@ -18,44 +18,49 @@
 
 window.onload = function ()
 {
+    ballsCount = 10;
     var canvas = document.getElementById("canvas");
-var c = canvas.getContext('2d');
-canvas.width = window.innerWidth - 10;
-    canvas.height = window.innerHeight - 25;
-window.requestAnimationFrame = window.requestAnimationFrame || window.mozRequestAnimationFrame || window.webkitRequestAnimationFrame || window.msRequestAnimationFrame;
+    var c = canvas.getContext('2d');
+    canvas.width = window.innerWidth - 10;
+        canvas.height = window.innerHeight - 25;
+    window.requestAnimationFrame = window.requestAnimationFrame || window.mozRequestAnimationFrame || window.webkitRequestAnimationFrame || window.msRequestAnimationFrame;
 
-var init = requestAnimationFrame(start);
-var player1 = new Player(canvas.width/2,canvas.height-50);
+    var init = requestAnimationFrame(start);
+    var player1 = new Player(canvas.width/2,canvas.height-50);
+    var goalPost = new GoalPost();
+    // var player2 = new Player(600,250);
+    nw = (Math.floor(Math.random() * (window.innerWidth)) + 1  )
+    nh = 10;
+    var ball = new Ball(nw ,nh);
+    var destinationX = Math.floor(Math.random() * (canvas.width/3+600 - canvas.width/3) ) + canvas.width/3;
+    var destinationY = canvas.height;
+    var dxb = (destinationX-ball.x)/300;
+    var dyb = (destinationY-ball.y)/300 ;
 
-// var player2 = new Player(600,250);
-nw = (Math.floor(Math.random() * (window.innerWidth)) + 1  )
-nh = (Math.floor(Math.random() * window.innerHeight) + 1  )
-console.log(nh)
-console.log(nw)
-var ball = new Ball(nw ,nh);
-var wDown = false;
-var sDown = false;
-var aDown = false;
-var dDown = false;
-var upDown = false;
-var downDown = false;
-var leftDown = false;
-var rightDown = false;
-function start(){
-clear();
-renderBackground();
-renderGates();
-checkKeyboardStatus();
-checkPlayersBounds();
-checkBallBounds();
-checkPlayers_BallCollision();
-renderPlayers();
-movePlayers();
-// moveBall();
-renderBall();
-// var ball = new Ball(WIDTH / 2 + 10, HEIGHT / 2);
+    var wDown = false;
+    var sDown = false;
+    var aDown = false;
+    var dDown = false;
+    var upDown = false;
+    var downDown = false;
+    var leftDown = false;
+    var rightDown = false;
+    function start(){
+    clear();
+    renderBackground();
+    renderGates();
+    checkKeyboardStatus();
+    checkPlayersBounds();
+    checkBallBounds();
+    checkPlayers_BallCollision();
+    Ball_PostCollision();
+    renderPlayers();
+    movePlayers();
+    // moveBall();
+    renderBall();
+    // var ball = new Ball(WIDTH / 2 + 10, HEIGHT / 2);
 
-requestAnimationFrame(start);
+    requestAnimationFrame(start);
 }
 
 function Ball(x,y){
@@ -77,6 +82,11 @@ this.score = 0;
 this.accel = 0.55;
 this.decel = 0.55;
 this.maxSpeed = 3;
+}
+function GoalPost(){
+    this.x = canvas.width/3;
+    this.y = canvas.height;
+    this.size = 600;
 }
 
 function reset(){
@@ -101,12 +111,38 @@ function movePlayers(){
 player1.x += player1.xVel;
 player1.y += player1.yVel;
 }
+function Ball_PostCollision(){
+var p1_ball_distance = getDistance(destinationX,destinationY,ball.x,ball.y) - ball.size;
+console.log(p1_ball_distance)
+if(p1_ball_distance <= 0){
+    alert("game over");
+    
+    nw = (Math.floor(Math.random() * (window.innerWidth)) + 1  )
+    nh = 10;
+    ball = new Ball(nw ,nh);
+    destinationX = Math.floor(Math.random() * (canvas.width/3+600 - canvas.width/3) ) + canvas.width/3;
+    destinationY = canvas.height;
+    dxb = (destinationX-ball.x)/300;
+    dyb = (destinationY-ball.y)/300 ;
+}
 
+}
 function checkPlayers_BallCollision(){
 var p1_ball_distance = getDistance(player1.x,player1.y,ball.x,ball.y) - player1.size - ball.size;
 if(p1_ball_distance < 0){
-    alert('Player win')
-
+    ballsCount--;
+    if(ballsCount == 0){
+        alert("You Win");
+        return;
+    }
+    nw = (Math.floor(Math.random() * (window.innerWidth)) + 1  )
+    nh = 10;
+    ball = new Ball(nw ,nh);
+    destinationX = Math.floor(Math.random() * (canvas.width/3+600 - canvas.width/3) ) + canvas.width/3;
+    destinationY = canvas.height;
+    dxb = (destinationX-ball.x)/300;
+    dyb = (destinationY-ball.y)/300 ;
+    //alert('Player win')
 }
 
 }
@@ -170,20 +206,21 @@ ball.yVel *= -1.5;
 }
 
 function checkPlayersBounds(){
-if(player1.x + player1.size > canvas.width){
-player1.x = canvas.width - player1.size;
+if(player1.x + player1.size > (goalPost.x)+goalPost.size+20){
+player1.x = (goalPost.x)+goalPost.size+20 - player1.size;
 player1.xVel *= -0.5;
 }
-if(player1.x - player1.size < 0){
-player1.x = 0 + player1.size;
+if(player1.x - player1.size < goalPost.x - 20){
+player1.x = goalPost.x - 20 + player1.size;
 player1.xVel *= -0.5;
 }
 if(player1.y + player1.size > canvas.height){
 player1.y = canvas.height - player1.size;
 player1.yVel *= -0.5;
 }
-if(player1.y - player1.size < 0){
-player1.y = 0 + player1.size;
+if(player1.y - player1.size < (canvas.height/2 + 5)){
+    
+player1.y = (canvas.height/2 + 5) + player1.size;
 player1.yVel *= -0.5;
 }
 
@@ -305,10 +342,9 @@ c.fill();
 c.closePath();
 c.moveTo(300,400);
 
-var dx = 2;
-var dy = 2  ;
-ball.x += dx;
-    ball.y += dy;
+
+ball.x += dxb;
+    ball.y += dyb;
 c.restore();
 }
 
@@ -331,8 +367,8 @@ c.closePath();
 function renderGates(){
 c.save();
 c.beginPath();
-c.moveTo(canvas.width/3,canvas.height);
-c.lineTo((canvas.width/3)+600,canvas.height);
+c.moveTo(goalPost.x,goalPost.y);
+c.lineTo((goalPost.x)+goalPost.size,goalPost.y);
 c.strokeStyle = "blue";
 c.lineWidth = 10;
 c.stroke();
@@ -343,9 +379,20 @@ function renderBackground(){
 c.save();
 c.fillStyle = "#66aa66";
 c.fillRect(0,0,canvas.width,canvas.height);
-c.strokeStyle = "rgba(255,255,255,0.6)";
+c.font = "30px Arial";
+c.fillStyle = "red";
+c.fillText(`Balls Remaining ${ballsCount}`, 30, 30);
+c.strokeStyle = "rgba(255,255,255,0.3)";
 c.beginPath();
-c.arc(canvas.width/2,canvas.height/2,150,0,Math.PI*2);
+c.moveTo(goalPost.x - 20, canvas.height);
+c.lineTo(goalPost.x - 20, canvas.height/2);
+
+c.moveTo((goalPost.x)+goalPost.size+20, canvas.height);
+c.lineTo((goalPost.x)+goalPost.size+20, canvas.height/2);
+
+c.moveTo(goalPost.x - 20, canvas.height/2 + 5);
+c.lineTo((goalPost.x)+goalPost.size+20, canvas.height/2 + 5);
+// c.arc(canvas.width/2,canvas.height/2,150,0,Math.PI*2);
 c.closePath();
 c.lineWidth = 10;
 c.stroke();
@@ -360,6 +407,6 @@ c.clearRect(0,0,canvas.width,canvas.height);
 </script>
 </head>
 <body>
-<canvas id="canvas">Install gentoo</canvas>
+<canvas id="canvas"></canvas>
 </body>
 </html>

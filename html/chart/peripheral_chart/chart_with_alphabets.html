@@ -85,7 +85,7 @@
                                 document.write(`<p style='font-size:`+ currentFont()+`'>`)
                             }
                             // classIndex = document.getElementsByClassName("letter_chart");
-                            ea = `<span style='height:${radius}px;position:absolute;transform:rotate(${origin}deg);transform-origin:0 100%'>${randLetter()}</span>`;
+                            ea = `<span style='height:${radius}px;position:absolute;transform:rotate(${origin}deg);transform-origin:0 100%'><span style="position:absolute; transform-origin: center;transform: rotate(${-origin}deg)">${randLetter()}</span></span>`;
                             document.write(ea)
                             // classIndex.innerHTML += ea;
                             origin += deg;

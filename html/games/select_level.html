@@ -32,7 +32,11 @@
         sessionStorage.setItem('width_paddle',json[chart_name][level]["width_paddle"])
         location.href = "./ballbreakout.html/ballbreakout.html";
       }
-
+      if (sessionStorage.getItem('key') == 'snakeFrog')
+      {
+        
+        location.href = "./snakeFrog.html";
+      } 
       if (sessionStorage.getItem('key') == 'flappy')
       {
         location.href = "./flappyBird.html";
