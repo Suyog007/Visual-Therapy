@@ -20,30 +20,58 @@
     <div id="listContainer" class="container" style="display: none;">
 
     </div>
+    
+    <div id="eyeContainer" class="container" style="display: none;">
+
+    </div>
 </body>
 <script>window.$ = window.jQuery = require('jquery');</script>
 <script>
 var themeJson = require('../theme.json');
 var themename = "";
+var eye = "";
 $(".theme").on("click", function(){
     $("#themeContainer").hide();
-    $("#listContainer").empty();
-    $("#listContainer").show();
     themename = $(this).data("name");
     if(themename != "MFBF"){
+        $("#listContainer").empty();
+        $("#listContainer").show();
         for(prop in themeJson[themename]){
-            $("#listContainer").append(`<button type="button" data-name="${prop}" class="button1 game">${prop}</button>`);
+            $("#listContainer").append(`<button type="button" data-name="${prop}" class="button1 game1">${prop}</button>`);
+        }
+    }
+    else{
+        $("#eyeContainer").empty();
+        $("#eyeContainer").show();
+        for(prop in themeJson[themename]){
+            $("#eyeContainer").append(`<button type="button" data-name="${prop}" class="button1 eyeSelect">${prop}</button>`);
         }
     }
 });
 
-$("#listContainer").on("click", ".game", function(){
+$("#listContainer").on("click", ".game1", function(){
     let gameName = $(this).data("name");
     sessionStorage.setItem('key',gameName);
     sessionStorage.setItem('themeDetails', JSON.stringify(themeJson[themename][gameName]));
     location.href = "./games/select_level.html";
 });
 
+$("#eyeContainer").on("click", ".eyeSelect", function(){
+    $("#listContainer").empty();
+    $("#listContainer").show();
+    $("#eyeContainer").hide();
+    eye = $(this).data("name");
+    for(prop in themeJson[themename][eye]){
+        $("#listContainer").append(`<button type="button" data-name="${prop}" class="button1 game2">${prop}</button>`);
+    }
+});
+
+$("#listContainer").on("click", ".game2", function(){
+    let gameName = $(this).data("name");
+    sessionStorage.setItem('key',gameName);
+    sessionStorage.setItem('themeDetails', JSON.stringify(themeJson[themename][eye][gameName]));
+    location.href = "./games/select_level.html";
+});
 
 $(function(){
     $("#includedContent").load("../html/BackButtonGeneric.html"); 
