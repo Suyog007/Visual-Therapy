@@ -1,18 +1,18 @@
 .title {
     text-align: center;
-    
 }
 .title .headTitle{
     font-size: 30px;
-    font-family: Comic Sans MS;
-    color: red;
+    font-family: sans-serif;
+    color: white;
 }
 
 .container {
-    display: block;
+    display: flex;
+    flex-wrap: wrap;
     justify-content: space-around;
-    padding-left: 30%;
-    padding-right: 30%;
+    padding-left: 10%;
+    padding-right: 10%;
     padding-top: 50px;
   }
   button,
@@ -30,11 +30,11 @@
     display: block;
     font-size: 1.1em;
     font-weight: bold;
-    margin: 10px auto;
+    margin: 20px;
     padding: 2em 6em;
     position: relative;
     text-transform: uppercase;
-    width: 100%;
+    width: 20em;
   }
   button::before,
   button::after {

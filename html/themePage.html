@@ -11,6 +11,7 @@
     <div class="title">
         <span class="headTitle">Visual Therapy</span>
     </div>
+    <button class="button" id="themeBack" style="width: auto; height: auto;">Back</button>
     <div id="themeContainer" class="container">
         <button type="button" data-name="Monocular" class="button1 theme">MONOCULAR</button>
         <button type="button" data-name="MFBF" class="button1 theme">MFBF</button>
@@ -29,8 +30,11 @@
 var themeJson = require('../theme.json');
 var themename = "";
 var eye = "";
+var themeSelected = false;
+var eyeSelected = false;
 
 $(".theme").on("click", function(){
+    themeSelected = true;
     $("#themeContainer").hide();
     themename = $(this).data("name");
     if(themename != "MFBF"){
@@ -57,6 +61,8 @@ $("#listContainer").on("click", ".game1", function(){
 });
 
 $("#eyeContainer").on("click", ".eyeSelect", function(){
+    themeSelected = false;
+    eyeSelected = true;
     $("#listContainer").empty();
     $("#listContainer").show();
     $("#eyeContainer").hide();
@@ -73,9 +79,23 @@ $("#listContainer").on("click", ".game2", function(){
     location.href = "./select_level.html";
 });
 
-$(function(){
-    $("#includedContent").load("../html/BackButtonGeneric.html"); 
-  });
+$("#themeBack").on("click", function(){
+    if(eyeSelected){
+        $("#eyeContainer").show();
+        $("#listContainer").hide();
+        themeSelected = true;
+        eyeSelected = false;
+    }
+    else if (themeSelected){
+        $("#eyeContainer").hide();
+        $("#listContainer").hide();
+        $("#themeContainer").show();
+        themeSelected = false;
+    }
+    else{
+        //do nothign 
+    }
+});
 </script>
 </html>
 
