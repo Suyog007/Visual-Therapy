@@ -3,7 +3,7 @@
 		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
         <style>
             body{
-	background-color: #dddddd;
+	background-color: #FFFFFF;
 	margin: 10px;
 }
 #canvas{
@@ -15,6 +15,8 @@
 </html>
 
 <script>
+let gameConfig = JSON.parse(sessionStorage.getItem("gameConfig"));
+let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
 
 window.onload = function ()
 {
@@ -336,7 +338,7 @@ rightDown = true;
 function renderBall(){
 c.save();
 c.beginPath();
-c.fillStyle = "black";
+c.fillStyle = themeDetails.Ball;
 c.arc(ball.x,ball.y,ball.size,0,Math.PI*2);
 c.fill();
 c.closePath();
@@ -357,7 +359,7 @@ function draw() {
 
 function renderPlayers(){
 c.save();
-c.fillStyle = "red";
+c.fillStyle = themeDetails.Goalie;
 c.beginPath();
 c.arc(player1.x,player1.y,player1.size,0,Math.PI*2);
 c.fill();
@@ -369,7 +371,7 @@ c.save();
 c.beginPath();
 c.moveTo(goalPost.x,goalPost.y);
 c.lineTo((goalPost.x)+goalPost.size,goalPost.y);
-c.strokeStyle = "blue";
+c.strokeStyle = themeDetails.Post;
 c.lineWidth = 10;
 c.stroke();
 c.closePath();
@@ -377,12 +379,12 @@ c.closePath();
 
 function renderBackground(){
 c.save();
-c.fillStyle = "#66aa66";
+c.fillStyle = themeDetails.BG;
 c.fillRect(0,0,canvas.width,canvas.height);
 c.font = "30px Arial";
-c.fillStyle = "red";
+c.fillStyle = themeDetails.Goalie;
 c.fillText(`Balls Remaining ${ballsCount}`, 30, 30);
-c.strokeStyle = "rgba(255,255,255,0.3)";
+c.strokeStyle = themeDetails.Line;
 c.beginPath();
 c.moveTo(goalPost.x - 20, canvas.height);
 c.lineTo(goalPost.x - 20, canvas.height/2);

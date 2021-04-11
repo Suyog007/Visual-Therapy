@@ -17,18 +17,14 @@
             "Paddle": "#000000",
             "BG": "#FFFFFF"
         },
-        "CommonChart":{
-            "FG": "#000000",
-            "BG": "#FFFFFF"
-        },
         "FlappyBird":{
-            "Bird": "#FF0000",
-            "Obstacle": "#00FF00",
+            "Bird": "#000000",
+            "Obstacle": "#000000",
             "BG": "#FFFFFF"
         },
         "Snake": {
             "Snake": "#000000",
-            "Frog": "#00FF00",
+            "Frog": "#000000",
             "BG": "#FFFFFF"
         },
         "Pacman": {
@@ -39,10 +35,23 @@
             "BG": "#FFFFFF"
         },
         "Goalie": {
-            "Goalie": "#FF0000",
+            "Goalie": "#000000",
             "Ball": "#000000",
             "BG": "#FFFFFF",
-            "Line": "#000000" 
+            "Line": "#000000",
+            "Post": "#AAAAAA" 
+        },
+        "LetterChart":{
+            "FG": "#000000",
+            "BG": "#FFFFFF"
+        },
+        "SaccadicChart":{
+            "FG": "#000000",
+            "BG": "#FFFFFF"
+        },
+        "PeripheralChart":{
+            "FG": "#000000",
+            "BG": "#FFFFFF"
         }
     },
     "MFBF":{
@@ -171,6 +180,10 @@
             "Ball": "#0000FF",
             "BG": "#000000",
             "Line": "#0000FF" 
+        },
+        "BarReaderChart":{
+            "FG": "#000000",
+            "BG": "#FFFFFF"
         }
     }
 }

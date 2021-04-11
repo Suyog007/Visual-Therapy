@@ -18,18 +18,18 @@
     </div>
     
     <div id="listContainer" class="container" style="display: none;">
-
     </div>
     
     <div id="eyeContainer" class="container" style="display: none;">
-
     </div>
 </body>
 <script>window.$ = window.jQuery = require('jquery');</script>
 <script>
+    
 var themeJson = require('../theme.json');
 var themename = "";
 var eye = "";
+
 $(".theme").on("click", function(){
     $("#themeContainer").hide();
     themename = $(this).data("name");
@@ -53,7 +53,7 @@ $("#listContainer").on("click", ".game1", function(){
     let gameName = $(this).data("name");
     sessionStorage.setItem('key',gameName);
     sessionStorage.setItem('themeDetails', JSON.stringify(themeJson[themename][gameName]));
-    location.href = "./games/select_level.html";
+    location.href = "./select_level.html";
 });
 
 $("#eyeContainer").on("click", ".eyeSelect", function(){
@@ -70,7 +70,7 @@ $("#listContainer").on("click", ".game2", function(){
     let gameName = $(this).data("name");
     sessionStorage.setItem('key',gameName);
     sessionStorage.setItem('themeDetails', JSON.stringify(themeJson[themename][eye][gameName]));
-    location.href = "./games/select_level.html";
+    location.href = "./select_level.html";
 });
 
 $(function(){
