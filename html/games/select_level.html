@@ -19,44 +19,17 @@
       option.style.left = "45%";
       option.style.top = String(top1)+"%";
       top1 = top1 + 10;
-
     }
 
     function check(event) {
     level = event.target.id;
     level = parseInt(level.slice(-1)) - 1
     sessionStorage.setItem('speed',json[chart_name][level]["speed"]);
-    if (sessionStorage.getItem('key') == 'brickbreaker')
-      {
-        sessionStorage.setItem('number',json[chart_name][level]["number"]);
-        sessionStorage.setItem('width_paddle',json[chart_name][level]["width_paddle"])
-        location.href = "./ballbreakout.html/ballbreakout.html";
-      }
-      if (sessionStorage.getItem('key') == 'snakeFrog')
-      {
-        
-        location.href = "./snakeFrog.html";
-      } 
-      if (sessionStorage.getItem('key') == 'flappy')
-      {
-        location.href = "./flappyBird.html";
-      }
+    let selectedGame = sessionStorage.getItem('key');
 
-      if (sessionStorage.getItem('key') == 'pingpong')
-      {
-        sessionStorage.setItem('width_paddle',json[chart_name][level]["width_paddle"])
-        location.href = "./pingPong.html";
-      }
-
-      if (sessionStorage.getItem('key') == 'character')
-      {
-        location.href = "./follow the letters/follow_letters.html";
-      }
-
-      if (sessionStorage.getItem('key') == 'letter')
-      {
-        location.href = "./follow the letters/follow_letters.html";
-      }
+    let gameConfig = json[chart_name][level];
+    sessionStorage.setItem("gameConfig", JSON.stringify(gameConfig));
+    location.href = `./${selectedGame}.html`;
 
 }
     

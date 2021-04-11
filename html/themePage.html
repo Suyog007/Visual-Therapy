@@ -11,15 +11,43 @@
     <div class="title">
         <span class="headTitle">Visual Therapy</span>
     </div>
-    <div class="container">
-        <button id="btn0" type="button" class="button1">CHART</button>
-        <button id="btn1" type="button" class="button1">MONOCULAR</button>
-        <button id="btn2" type="button" class="button1">MFBF</button>
-        <button id="btn3" type="button" class="button1">Anti Suppression</button>
-        <button id="btn4" type="button" class="button1">Games</button>
+    <div id="themeContainer" class="container">
+        <button type="button" data-name="Monocular" class="button1 theme">MONOCULAR</button>
+        <button type="button" data-name="MFBF" class="button1 theme">MFBF</button>
+        <button type="button" data-name="AntiSuppression" class="button1 theme">Anti Suppression</button>
+    </div>
+    
+    <div id="listContainer" class="container" style="display: none;">
+
     </div>
 </body>
 <script>window.$ = window.jQuery = require('jquery');</script>
-<script type="text/javascript" src="../js/themePage.js"></script>
+<script>
+var themeJson = require('../theme.json');
+var themename = "";
+$(".theme").on("click", function(){
+    $("#themeContainer").hide();
+    $("#listContainer").empty();
+    $("#listContainer").show();
+    themename = $(this).data("name");
+    if(themename != "MFBF"){
+        for(prop in themeJson[themename]){
+            $("#listContainer").append(`<button type="button" data-name="${prop}" class="button1 game">${prop}</button>`);
+        }
+    }
+});
+
+$("#listContainer").on("click", ".game", function(){
+    let gameName = $(this).data("name");
+    sessionStorage.setItem('key',gameName);
+    sessionStorage.setItem('themeDetails', JSON.stringify(themeJson[themename][gameName]));
+    location.href = "./games/select_level.html";
+});
+
+
+$(function(){
+    $("#includedContent").load("../html/BackButtonGeneric.html"); 
+  });
+</script>
 </html>
 

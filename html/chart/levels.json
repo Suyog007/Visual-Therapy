@@ -11,6 +11,6 @@
     "pursuits":[{"font":"85px","speed":0.2},{"font":"75px","speed":0.5},{"font":"20","speed":0.9}],
     "brickbreaker":[{"width_paddle":250,"number":9,"speed":6},{"width_paddle":"100","number":"12","speed":8},{"width_paddle":50,"number":15,"speed":10}],
     "flappy":[{"speed":6},{"speed":8},{"speed":10}],
-    "pingpong":[{"width_paddle":150,"speed":3},{"width_paddle":100,"speed":8},{"width_paddle":70,"speed":10},{"width_paddle":150,"speed":3}],
+    "PingPong":[{"width_paddle":150,"speed":3},{"width_paddle":100,"speed":8},{"width_paddle":70,"speed":10},{"width_paddle":150,"speed":3}],
     "snakeFrog":[{"speed":100},{"speed":70},{"speed":50}]
 }

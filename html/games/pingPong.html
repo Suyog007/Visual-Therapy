@@ -22,6 +22,8 @@
     </div>
     
 <script type="text/javascript">
+    let gameConfig = JSON.parse(sessionStorage.getItem("gameConfig"));
+    let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
     const canvas = document.getElementById('canvas');
     // const DisplayWidth = screen.width,
     //     DisplayHeight = screen.height;
@@ -29,15 +31,15 @@
         HEIGHT = screen.height-75;
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
-    canvas.style.background = '#66b3ff';
+    canvas.style.background = themeDetails.BG;
     const context = canvas.getContext('2d');
 
     var bradius = 12,
-        pwidth = parseInt(sessionStorage.getItem('width_paddle')),
+        pwidth = parseInt(gameConfig.width_paddle),
         pheight = 25,
         pspeed = 8,
         bxspeed = 0,
-        byspeed = parseInt(sessionStorage.getItem('speed'));
+        byspeed = parseInt(gameConfig.speed);
 
     
 
@@ -78,7 +80,7 @@
 
     Paddle.prototype.render = function() {
         context.beginPath();
-        context.fillStyle = "#ff5050";
+        context.fillStyle = themeDetails.Paddle;
         context.fillRect(this.x, this.y, this.width, this.height);
         context.closePath();
     };
@@ -147,7 +149,7 @@
     }
     Ball.prototype.render = function() {
         context.beginPath();
-        context.fillStyle = "#333300";
+        context.fillStyle = themeDetails.Ball;
         context.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
         context.fill();
         context.closePath();
