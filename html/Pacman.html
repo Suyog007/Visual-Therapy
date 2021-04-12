@@ -47,6 +47,9 @@ a {
 </body>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/modernizr/2.8.3/modernizr.min.js"></script>
 <script>
+let gameConfig = JSON.parse(sessionStorage.getItem("gameConfig"));
+let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
+document.body.style.backgroundColor = themeDetails.BG;
     /*jslint browser: true, undef: true, eqeqeq: true, nomen: true, white: true */
 /*global window: false, document: false */
 
@@ -608,7 +611,7 @@ Pacman.Map = function (size) {
 
         var i, j, p, line;
         
-        ctx.strokeStyle = "#0000FF";
+        ctx.strokeStyle = themeDetails.Maze;
         ctx.lineWidth   = 5;
         ctx.lineCap     = "round";
         
@@ -660,7 +663,7 @@ Pacman.Map = function (size) {
                 if (map[i][j] === Pacman.PILL) {
                     ctx.beginPath();
 
-                    ctx.fillStyle = "#000";
+                    ctx.fillStyle = themeDetails.BG;
 		            ctx.fillRect((j * blockSize), (i * blockSize), 
                                  blockSize, blockSize);
 
@@ -681,7 +684,7 @@ Pacman.Map = function (size) {
         
         var i, j, size = blockSize;
 
-        ctx.fillStyle = "#000";
+        ctx.fillStyle = themeDetails.BG;
 	    ctx.fillRect(0, 0, width * size, height * size);
 
         drawWall(ctx);
@@ -706,7 +709,7 @@ Pacman.Map = function (size) {
         if (layout === Pacman.EMPTY || layout === Pacman.BLOCK || 
             layout === Pacman.BISCUIT) {
             
-            ctx.fillStyle = "#000";
+            ctx.fillStyle = themeDetails.BG;
 		    ctx.fillRect((x * blockSize), (y * blockSize), 
                          blockSize, blockSize);
 
@@ -1096,8 +1099,8 @@ var PACMAN = (function () {
             "eatenPill"      : eatenPill 
         }, map);
 
-        for (i = 0, len = ghostSpecs.length; i < len; i += 1) {
-            ghost = new Pacman.Ghost({"getTick":getTick}, map, ghostSpecs[i]);
+        for (i = 0, len = 4; i < len; i += 1) {
+            ghost = new Pacman.Ghost({"getTick":getTick}, map, themeDetails.Enemy);
             ghosts.push(ghost);
         }
         
