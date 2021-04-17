@@ -21,7 +21,7 @@ function createWindow () {
   win.maximize();
   win.show();
 }
-Menu.setApplicationMenu(false)
+// Menu.setApplicationMenu(false)
 app.whenReady().then(createWindow)
 
 app.on('window-all-closed', () => {
