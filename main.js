@@ -1,4 +1,4 @@
-const {app, ipcMain, BrowserWindow, session, dialog} = require('electron')
+const {app, ipcMain, BrowserWindow, session, dialog , Menu} = require('electron')
 // const path = require('path')
 
 require('electron-reload')(__dirname);
@@ -21,7 +21,7 @@ function createWindow () {
   win.maximize();
   win.show();
 }
-
+Menu.setApplicationMenu(false)
 app.whenReady().then(createWindow)
 
 app.on('window-all-closed', () => {
