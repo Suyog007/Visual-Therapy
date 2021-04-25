@@ -1,215 +1,54 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <title>Moving text</title>
-    <meta charset="utf-8" />
-    <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
-    <style type="text/css">
-              button {
-      width: 50px;
-      height:50px;
-       outline: none;
-      position:fixed;
-      border: none;
-       background:none;
-      }
-      /* button {
-      width: 20px;
-      height:50px;
-       outline: none;
-      position:fixed;
-      border: none;
-       background:none;
-      } */ */
+<html lang="en">
+<head>
+    <title>Letter Chart</title>
+
+    <style>
+        .button0 {
+    position: absolute;
+    top: 30%;
+    left: 45%;
+    font-size: 20px;
+    background-color:#008CBA;
+    padding: 14px 40px;
+    width: 10%;
+    border-radius: 18px;
+}
+
+.button {
+    position: absolute;
+    top: 40%;
+    left: 45%;
+    font-size: 20px;
+    background-color:#008CBA;
+    padding: 14px 40px;
+    width: 10%;
+    border-radius: 18px;
+}
     </style>
-  </head>
-  <body>
-    <script>
-      to_click = randLetter();
-      alert("please click " + to_click);
-      function randLetter() {
-        if (sessionStorage.getItem("key") == "letter") {
-          var letters = [
-            "A",
-            "B",
-            "C",
-            "D",
-            "E",
-            "F",
-            "G",
-            "H",
-            "I",
-            "J",
-            "K",
-            "L",
-            "M",
-            "N",
-            "O",
-            "P",
-            "Q",
-            "R",
-            "S",
-            "T",
-            "U",
-            "V",
-            "W",
-            "X",
-            "Y",
-            "Z",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5",
-            "6",
-            "7",
-            "8",
-            "9",
-            "↑",
-            "↓",
-            "→",
-            "←",
-          ];
-        } else {
-          var letters = [
-            "😀",
-            "🍎",
-            "🐴",
-            "🐒",
-            "🐽",
-            "🐍",
-            "🐐",
-            "🐪",
-            "🍏",
-            "🍑",
-            "🍒",
-            "🍓",
-            "🍅",
-            "🍆",
-            "🌽",
-            "🍄",
-            "🌰",
-          ];
-        }
-        var letter = letters[Math.floor(Math.random() * letters.length)];
-        return letter;
-      }
-      var random_letters = [];
-      var class_id = [
-        "a",
-        "b",
-        "c",
-        "d",
-        "e",
-        "f",
-        "g",
-        "h",
-        "i",
-        "j",
-        "k",
-        "l",
-        "m",
-        "n",
-        "o",
-      ];
-      for (x in class_id) {
-        random = randLetter();
-        var n = random_letters.includes(random);
-        var check = random_letters.includes(to_click);
-        if (x == 9 && check == false) {
-          random = to_click;
-        }
-        while (n == true) {
-          random = randLetter();
-          n = random_letters.includes(random);
-        }
-        document.write(
-          "<button id = " +
-            class_id[x].toUpperCase() +
-            " class = " +
-            class_id[x] +
-            " value =" +
-            random +
-            " onclick='clicked(this)';>"
-        );
-        document.write(random);
-        random_letters.push(random);
-        var el = document.getElementById(class_id[x].toUpperCase());
-        font = sessionStorage.getItem("font");
-        el.style.fontSize = font;
-        document.write("</button>");
-      }
-      function clicked(event) {
-        console.log(event.value);
-        if (event.value == to_click) {
-          // var element = document. getElementById('A').style.visibility = 'hidden';
-          alert("Game over");
-          window.location = "./select_level.html";
-        }
-      }
-      // element.parentNode.removeChild(element);
+<link rel="stylesheet" href="../css/themePage.css"></link>
 
-      $(document).ready(function () {
-        animateDiv();
-      });
+</head>
+<body style="background: rgb(39, 39, 37);">
+    <div class="wrapper">
+        <button id="btn0" class="button0">Letters</button>
+        <button id="btn1" class="button">Characters</button>
+    </div>
 
-      function makeNewPosition() {
-        // Get viewport dimensions (remove the dimension of the div)
-        var h = $(window).height() - 50;
-        var w = $(window).width() - 50;
+        <script>window.$ = window.jQuery = require('jquery');
+                document.getElementById("btn0").onclick = function () {
+                    sessionStorage.setItem('key', 'letter');
+                    // location.href = "./level_select.html";
+                    location.href = "./FollowTheLettersGame.html"
+                };
 
-        var nh = Math.floor(Math.random() * h);
-        var nw = Math.floor(Math.random() * w);
+                document.getElementById("btn1").onclick = function () {
+                    sessionStorage.setItem('key', 'character');
+                    // location.href = "./level_select.html";
+                    location.href = "./FollowTheLettersGame.html"
 
-        return [nh, nw];
-      }
-
-      function animateDiv() {
-        var arr = [
-          "a",
-          "b",
-          "c",
-          "d",
-          "e",
-          "f",
-          "g",
-          "h",
-          "i",
-          "j",
-          "k",
-          "l",
-          "m",
-          "n",
-          "o",
-        ];
-        for (x in arr) {
-          var newq = makeNewPosition();
-          var oldq = $("." + arr[x]).offset();
-
-          var speed = calcSpeed([oldq.top, oldq.left], newq);
-
-          $("." + arr[x]).animate(
-            { top: newq[0], left: newq[1] + 50 },
-            speed,
-            function () {
-              animateDiv();
-            }
-          );
-        }
-      }
-
-      function calcSpeed(prev, next) {
-        var x = Math.abs(prev[1] - next[1]);
-        var y = Math.abs(prev[0] - next[0]);
-
-        var greatest = x > y ? x : y;
-
-        var speedModifier = 0.1;
-
-        var speed = Math.ceil(greatest / speedModifier);
-
-        return speed;
-      }
-    </script>
-  </body>
+                };
+            </script>
+           
+</body>
 </html>
