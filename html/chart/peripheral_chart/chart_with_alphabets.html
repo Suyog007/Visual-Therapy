@@ -29,11 +29,13 @@
     <div id = "letter" class="letter_chart">
 
     <script>
-        
+        let gameConfig = JSON.parse(sessionStorage.getItem("gameConfig"));
+        let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
         var el = document.getElementById('letter');
-        font = sessionStorage.getItem('font')
+        font = gameConfig.font;
         el.style.fontSize = font;
     function randLetter() {
+        console.log(sessionStorage.getItem('key'))
         if (sessionStorage.getItem('key') == "letter"){
 
         var letters = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z","1","2",

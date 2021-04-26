@@ -47,16 +47,21 @@
     </div>
 
         <script>window.$ = window.jQuery = require('jquery');
+                sessionStorage.setItem('chart', 'peripheral_chart');
                 document.getElementById("btn0").onclick = function () {
                     sessionStorage.setItem('key', 'letter');
-                    location.href = "./select_font.html";
+                    location.href = "./chart/peripheral_chart/chart_with_alphabets.html";
                 };
 
                 document.getElementById("btn1").onclick = function () {
-                    sessionStorage.setItem('key', 'numbers');
-                    location.href = "./select_font.html";
+                    sessionStorage.setItem('key', 'arrow');
+                    location.href = "./chart/peripheral_chart/chart_with_alphabets.html";
                 };
-              
+                
+                document.getElementById("btn2").onclick = function () {
+                    sessionStorage.setItem('key', 'bdpq');
+                    location.href = "./chart/peripheral_chart/chart_with_alphabets.html";
+                };
             </script>
            
 </body>
