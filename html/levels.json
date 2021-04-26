@@ -1,6 +1,6 @@
 {
     "FindTheTarget":[{"font":"50px"}],
-    "letter_chart":[{"font":"85px"},{"font":"75px"},{"font":"65px"}],
+    "LetterChart":[{"font":"85px"},{"font":"75px"},{"font":"65px"}],
     "saccadic_chart":[{"font":"85px"},{"font":"75px"},{"font":"65px"}],
     "bar_reader":[{"font":"85px"},{"font":"75px"},{"font":"65px"}],
     "peripheral_chart":[{"font":"85px"},{"font":"75px"},{"font":"65px"}],

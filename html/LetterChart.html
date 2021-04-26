@@ -51,21 +51,22 @@
     </div>
 
         <script>window.$ = window.jQuery = require('jquery');
+                sessionStorage.setItem('chart', 'LetterChart');
                 document.getElementById("btn0").onclick = function () {
                     sessionStorage.setItem('key', 'letter');
-                    location.href = "./select_font.html";
+                    location.href = "./chart/letter_chart/chart_with_alphabets.html";
                 };
 
                 document.getElementById("btn1").onclick = function () {
                     sessionStorage.setItem('key', 'arrow');
-                    location.href = "./select_font.html";
+                    location.href = "./chart/letter_chart/chart_with_alphabets.html";
                 };
                 document.getElementById("btn2").onclick = function () {
                     sessionStorage.setItem('key', 'bdpq');
-                    location.href = "./select_font.html";
+                    location.href = "./chart/letter_chart/chart_with_alphabets.html";
                 };
                 $(function(){
-                    $("#includedContent").load("../html/BackButtonGeneric.html"); 
+                    $("#includedContent").load("./BackButtonGeneric.html"); 
                 });
             </script>
            

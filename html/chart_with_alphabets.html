@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+<style>
+	.letter_chart {
+		display: grid;
+		grid-template-columns: repeat(10, 1fr);
+		grid-template-rows: repeat(10, 1fr);
+		grid-gap: 0em;
+        width: 98w;
+        height: 98vh;
+	}
+
+	p {
+		margin: 0
+	}
+
+    div#letter {
+    position: static;
+}
+
+div {
+        position: absolute;
+}
+div#one {
+    top: 0;
+    left: 0;
+}
+div#two {
+    top: 0;
+    right: 0;
+}
+div#three {
+    bottom: 0;
+    left: 0;
+}
+div#four {
+    bottom: 0;
+    right: 0;
+}
+</style>
+</head>
+<body>
+
+    <div id = "letter" class="letter_chart">
+
+    <script>
+        
+        var el = document.getElementById('letter');
+        font = sessionStorage.getItem('font')
+        el.style.fontSize = font;
+    function randLetter() {
+        if (sessionStorage.getItem('key') == "letter"){
+
+        var letters = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z","1","2",
+    "3","4","5","6","7","8","9"];}
+    if (sessionStorage.getItem('key') == "bdpq"){
+        var letters = ["b","d","p","q"]
+    }
+    if (sessionStorage.getItem('key') == "arrow"){
+        var letters = ["↑","↓","→","←"]
+    }
+        var letter = letters[Math.floor(Math.random() * letters.length)];
+        return letter
+    }
+
+    function randcolors()
+    {
+        var colors = ["red","blue"]
+        var colors = colors[Math.floor(Math.random() * colors.length)];
+        return colors
+    }
+
+
+    if (sessionStorage.getItem('LetterChart') == 'bar_reader')
+    {
+        var redcolor = 0
+        var bluecolor = 0
+        document.body.style.background= 'black';
+        for (i = 1; i<=100;i++)
+                {
+                    var random_colors = randcolors()
+                    if (random_colors == 'red')
+                    {
+                        redcolor +=1
+                    }
+                    else
+                    {
+                        bluecolor +=1
+                    }
+                    if (bluecolor >50)
+                    {
+                        random_colors = 'red'
+                    }
+                    if (redcolor > 50)
+                    {
+                        random_colors = 'blue'
+                    }
+                    document.write("<p>")
+                        document.write(randLetter().fontcolor(random_colors))
+                        document.write("</p>")
+                        
+                    }
+
+    }
+    if (sessionStorage.getItem('LetterChart') == 'letter_chart')
+        {
+            for (i = 1; i<=100;i++)
+                {
+            document.write("<p>")
+                document.write(randLetter())
+    document.write("</p>")
+                }
+        }
+        //dsfdsfsdfsdf 
+         if (sessionStorage.getItem('chart') == 'saccadic_chart')
+        {
+            for (i = 1; i<=100;i++)
+                {
+                      
+            document.write("<p>")
+                document.write(randLetter())
+                document.write("</p>")
+
+                if (i % 5 == 0)
+                    {
+                        console.log(i)
+                        document.write("<br>") 
+                        document.write(randLetter())
+
+                    } 
+
+    
+
+                }
+    }
+
+    if (sessionStorage.getItem('chart') == 'peripheral_chart')
+        {
+            for (i = 1; i<=100;i++)
+                {
+                document.write("<p>")
+                document.write(randLetter())
+                document.write("</p>")
+                }
+    }
+     </script>
+    
+        </div>
+</body>
+</html>

@@ -52,8 +52,8 @@ div#four {
     <script>
         
         var el = document.getElementById('letter');
-        font = sessionStorage.getItem('font')
-        el.style.fontSize = font;
+        gameConfig = sessionStorage.getItem('gameConfig')
+        el.style.fontSize = gameConfig.font;
     function randLetter() {
         if (sessionStorage.getItem('key') == "letter"){
 
@@ -108,7 +108,7 @@ div#four {
                     }
 
     }
-    if (sessionStorage.getItem('chart') == 'letter_chart')
+    if (sessionStorage.getItem('chart') == 'LetterChart')
         {
             for (i = 1; i<=100;i++)
                 {
