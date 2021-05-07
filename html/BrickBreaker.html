@@ -22,23 +22,31 @@
     </head>
      <body>
         <div class="container">
+            <div id="countdown" style="position:absolute; top:20px; left:30px;color:red;"></div>
             <canvas id="canvas"></canvas>
             <div>
             </div>
         </div>  
          <script type="text/javascript" >
+         let gameConfig = JSON.parse(sessionStorage.getItem("gameConfig"));
+         let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
+
 const WIDTH=window.innerWidth,
       HEIGHT=window.innerHeight,
-      speed = parseInt(sessionStorage.getItem('speed')),
+    //   speed = parseInt(sessionStorage.getItem('speed')),
+    speed = parseInt(gameConfig.speed),
+    // speed = 1,
       canvas=document.getElementById('canvas'),
       context=canvas.getContext('2d');
 canvas.width=WIDTH;
 canvas.height=HEIGHT;
+canvas.style.background= themeDetails.BG;
+
 
 //Variable
 var blockArr=[],
     blockIndex=0,
-    numBlockCol=parseInt(sessionStorage.getItem('number')),
+    numBlockCol=parseInt(gameConfig.number),
     numBlockRow=4,
     colWidth=WIDTH/numBlockCol,
     padding=colWidth/4,
@@ -59,7 +67,7 @@ var blockProp={
 var PlayerProp={
     x:(WIDTH/2-colWidth/2),
     y:HEIGHT-(1.5*padding),
-    w:parseInt(sessionStorage.getItem("width_paddle")),
+    w:parseInt(gameConfig.width_paddle),
     h:padding
 }
 
@@ -121,12 +129,13 @@ function displayBlock(){
             if(numObBlocksHit==(numBlockCol-1)*numBlockRow){
                isLevelCompleted=true; 
                alert('Game over')
-               location.href='../select_level.html'
+               location.href='./select_level.html'
             }
         }
         if(b.isShow){
             context.beginPath();
-            context.fillStyle= '#e83030';
+            // context.fillStyle= '#e83030';
+            context.fillStyle = themeDetails.Paddle;
             context.fillRect(b.x, b.y, b.width,b.height);
             context.closePath();
         }
@@ -145,7 +154,8 @@ function Player(x, y, width, height){
 
 Player.prototype.drawPlayer=function(){
     context.beginPath();
-    context.fillStyle='#27d739';
+    // context.fillStyle='#27d739';
+    context.fillStyle = themeDetails.Paddle;
     context.fillRect(this.x, this.y, this.width,this.height);
     context.closePath();
 };
@@ -176,7 +186,8 @@ function Ball(x, y, radius){
 
 Ball.prototype.drawBall=function(){
     context.beginPath();
-    context.fillStyle='#e3f245';
+    // context.fillStyle='#e3f245';
+    context.fillStyle = themeDetails.Ball;
     context.arc(this.x, this.y, this.radius,0,2*Math.PI);
     context.fill();
     context.closePath();
@@ -206,18 +217,18 @@ Ball.prototype.updateBall=function(playerObj){
     //Check if ball miss to hit the player
     if((this.x+this.radius< playerObj.x || (this.x+this.radius)>(playerObj.x+playerObj.width)) && this.y+this.radius>HEIGHT){
         playerObj.lifeCount--;
-        if(playerObj.lifeCount<=0){
-            alert('Game Over')
-            location.href='../select_level.html'
-            // document.getElementById('gameover').innerHTML='Game Over!!!';
-            isGameOver=true;
-        }
-        else{
+        // if(playerObj.lifeCount<=0){
+        //     // alert('Game Over')
+        //     // location.href='./select_level.html'
+        //     // document.getElementById('gameover').innerHTML='Game Over!!!';
+        //     isGameOver=true;
+        // }
+        // else{
             this.x=WIDTH/2;
             this.y=HEIGHT/2;
             this.xDirSpeed=speed;
             this.yDirSpeed=speed;
-        }
+        // }
     }
 };
 
@@ -242,9 +253,9 @@ function updateGame(){
     ball.updateBall(player);
     
     if(isLeft){
-        player.updatePlayer(-20);
+        player.updatePlayer(-10);
     }else if(isRight){
-        player.updatePlayer(20);
+        player.updatePlayer(10);
     }
 }
 
@@ -258,7 +269,20 @@ function gameLoop(){
     requestAnimationFrame(gameLoop);
 }
 
+var timeleft = 300;
+var downloadTimer = setInterval(function(){
+  if(timeleft <= 0){
+    alert('Time up');
+    location.href = "./select_level.html";
+  } else {
+    document.getElementById("countdown").innerHTML = timeleft + " seconds remaining";
+  }
+  timeleft -= 1;
+}, 1000);
+
+
 gameLoop();
 </script>
+
      </body>
 </html>

@@ -32,7 +32,6 @@ var themename = "";
 var eye = "";
 var themeSelected = false;
 var eyeSelected = false;
-
 $(".theme").on("click", function(){
     themeSelected = true;
     $("#themeContainer").hide();
@@ -40,6 +39,8 @@ $(".theme").on("click", function(){
     if(themename != "MFBF"){
         $("#listContainer").empty();
         $("#listContainer").show();
+        console.log(themeJson[themename])
+
         for(prop in themeJson[themename]){
             $("#listContainer").append(`<button type="button" data-name="${prop}" class="button1 game1">${prop}</button>`);
         }
@@ -57,6 +58,7 @@ $("#listContainer").on("click", ".game1", function(){
     let gameName = $(this).data("name");
     sessionStorage.setItem('key',gameName);
     sessionStorage.setItem('themeDetails', JSON.stringify(themeJson[themename][gameName]));
+    console.log(JSON.stringify(themeJson[themename][gameName]))
     location.href = "./select_level.html";
 });
 
@@ -67,6 +69,7 @@ $("#eyeContainer").on("click", ".eyeSelect", function(){
     $("#listContainer").show();
     $("#eyeContainer").hide();
     eye = $(this).data("name");
+    console.log(eye)
     for(prop in themeJson[themename][eye]){
         $("#listContainer").append(`<button type="button" data-name="${prop}" class="button1 game2">${prop}</button>`);
     }
@@ -76,6 +79,7 @@ $("#listContainer").on("click", ".game2", function(){
     let gameName = $(this).data("name");
     sessionStorage.setItem('key',gameName);
     sessionStorage.setItem('themeDetails', JSON.stringify(themeJson[themename][eye][gameName]));
+    console.log(JSON.stringify(themeJson[themename][eye][gameName]));
     location.href = "./select_level.html";
 });
 

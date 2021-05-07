@@ -38,6 +38,11 @@
         }
         var to_click = randLetter();
         var count =0;
+        let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
+        console.log(themeDetails)
+        document.body.style.backgroundColor = themeDetails.BG;
+
+        // document.body.style.fontC = themeDetails.FG;
         alert('Please press the '+to_click);
         
             for (i = 1; i<=100;i++)
@@ -51,6 +56,7 @@
                     var el = document.getElementById('tbtn'+i);
         font = sessionStorage.getItem('font')
         el.style.fontSize = font;
+        el.style.color = themeDetails.FG
                     document.write(value)
         document.write("</button>")
                     }

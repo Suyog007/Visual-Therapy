@@ -17,6 +17,11 @@
             "Paddle": "#000000",
             "BG": "#FFFFFF"
         },
+        "BrickBreaker": {
+            "Ball": "#000000",
+            "Paddle": "#000000",
+            "BG": "#FFFFFF"
+        },
         "FlappyBird":{
             "Bird": "#000000",
             "Obstacle": "#000000",
@@ -73,6 +78,11 @@
                 "Paddle": "#0000FF",
                 "BG": "#000000"
             },
+            "BrickBreaker": {
+                "Ball": "#0000FF",
+                "Paddle": "#0000FF",
+                "BG": "#000000"
+            },
             "FlappyBird":{
                 "Bird": "#0000FF",
                 "Obstacle": "#0000FF",
@@ -111,6 +121,11 @@
                 "BG": "#000000"
             },
             "PingPong": {
+                "Ball": "#FF0000",
+                "Paddle": "#FF0000",
+                "BG": "#000000"
+            },
+            "BrickBreaker": {
                 "Ball": "#FF0000",
                 "Paddle": "#FF0000",
                 "BG": "#000000"
@@ -154,6 +169,11 @@
             "BG": "#000000"
         },
         "PingPong": {
+            "Ball": "#0000FF",
+            "Paddle": "#FF0000",
+            "BG": "#000000"
+        },
+        "BrickBreaker": {
             "Ball": "#0000FF",
             "Paddle": "#FF0000",
             "BG": "#000000"

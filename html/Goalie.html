@@ -115,9 +115,7 @@ player1.y += player1.yVel;
 }
 function Ball_PostCollision(){
 var p1_ball_distance = getDistance(destinationX,destinationY,ball.x,ball.y) - ball.size;
-console.log(p1_ball_distance)
 if(p1_ball_distance <= 0){
-    alert("game over");
     
     nw = (Math.floor(Math.random() * (window.innerWidth)) + 1  )
     nh = 10;
@@ -135,7 +133,8 @@ if(p1_ball_distance < 0){
     ballsCount--;
     if(ballsCount == 0){
         alert("You Win");
-        return;
+                        location.href = "./select_level.html";
+
     }
     nw = (Math.floor(Math.random() * (window.innerWidth)) + 1  )
     nh = 10;
@@ -189,7 +188,7 @@ function checkBallBounds(){
 if(ball.x + ball.size > canvas.width){
 if(ball.y > 150 && ball.y < 350){
     player1.score++;
-    alert('Game over')
+    // alert('Game over')
     reset();
     return;
 }
@@ -383,7 +382,7 @@ c.fillStyle = themeDetails.BG;
 c.fillRect(0,0,canvas.width,canvas.height);
 c.font = "30px Arial";
 c.fillStyle = themeDetails.Goalie;
-c.fillText(`Balls Remaining ${ballsCount}`, 30, 30);
+// c.fillText(`Balls Remaining ${ballsCount}`, 30, 30);
 c.strokeStyle = themeDetails.Line;
 c.beginPath();
 c.moveTo(goalPost.x - 20, canvas.height);
@@ -405,10 +404,21 @@ function clear(){
 c.clearRect(0,0,canvas.width,canvas.height);
 }}
 
-
+var timeleft = 300;
+var downloadTimer = setInterval(function(){
+  if(timeleft <= 0){
+    alert('Time up');
+    location.href = "./select_level.html";
+  } else {
+    document.getElementById("countdown").innerHTML = timeleft + " seconds remaining";
+  }
+  timeleft -= 1;
+}, 1000);
 </script>
 </head>
 <body>
 <canvas id="canvas"></canvas>
+<div id="countdown" style="position:absolute; top:20px; left:30px;color:red;"></div>
+
 </body>
 </html>
