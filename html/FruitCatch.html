@@ -32,9 +32,10 @@ body {
         </style>
 <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
 
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/xxjapp/xdialog@3/xdialog.min.css"/>
+</head>
     
     </head>
-
 <div class="game-container" >
     <div id="countdown" style="position:absolute; top:20px; left:30px;color:red;"></div>
 
@@ -42,10 +43,11 @@ body {
     <script>
 
 var timeleft = 10;
+var score = 0;
 var downloadTimer = setInterval(function(){
   if(timeleft <= 0){
-    alert('Time up');
     location.href = "./select_level.html";
+    alert('Time up. Your score is '+String(score));
   } else {
     document.getElementById("countdown").innerHTML = timeleft + " seconds remaining";
   }
@@ -68,6 +70,7 @@ num--;
 function fruitClick(event) {
 to_remove = "#"+String(event.id) +""
 $(to_remove).remove();
+score +=1;
 }
 var counter = 0;
 

@@ -217,6 +217,21 @@ let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
 
         return speed;
       }
-    </script>
+      var timeleft = 300;
+var downloadTimer = setInterval(function(){
+  if(timeleft <= 0){
+    alert('Time up');
+    location.href = "./select_level.html";
+  } else {
+    document.getElementById("countdown").innerHTML = timeleft + " seconds remaining";
+  }
+  timeleft -= 1;
+}, 1000);
+  
+      </script>
+
+<div id="countdown" style="position:absolute; top:20px; left:30px;color:red;"></div>
+
+
   </body>
 </html>

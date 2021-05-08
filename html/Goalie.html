@@ -90,7 +90,6 @@ function GoalPost(){
     this.y = canvas.height;
     this.size = 600;
 }
-
 function reset(){
 var score1 = player1.score;
 var score2 = player2.score;
@@ -127,12 +126,16 @@ if(p1_ball_distance <= 0){
 }
 
 }
+var score_count = 0;
+
 function checkPlayers_BallCollision(){
 var p1_ball_distance = getDistance(player1.x,player1.y,ball.x,ball.y) - player1.size - ball.size;
+
 if(p1_ball_distance < 0){
     ballsCount--;
+    score_count += 1;
     if(ballsCount == 0){
-        alert("You Win");
+        alert("You Win. Your score is "+String(score));
                         location.href = "./select_level.html";
 
     }
@@ -147,6 +150,16 @@ if(p1_ball_distance < 0){
 }
 
 }
+var timeleft = 20;
+var downloadTimer = setInterval(function(){
+  if(timeleft <= 0){
+    alert('Time up. Your score is '+String(score_count));
+    location.href = "./select_level.html";
+  } else {
+    document.getElementById("countdown").innerHTML = timeleft + " seconds remaining";
+  }
+  timeleft -= 1;
+}, 1000);
 
 function collide(cir1,cir2){
 var dx = (cir1.x - cir2.x) / (cir1.size);
@@ -404,16 +417,9 @@ function clear(){
 c.clearRect(0,0,canvas.width,canvas.height);
 }}
 
-var timeleft = 300;
-var downloadTimer = setInterval(function(){
-  if(timeleft <= 0){
-    alert('Time up');
-    location.href = "./select_level.html";
-  } else {
-    document.getElementById("countdown").innerHTML = timeleft + " seconds remaining";
-  }
-  timeleft -= 1;
-}, 1000);
+
+
+Alert.fireToast(swalOptions);
 </script>
 </head>
 <body>
