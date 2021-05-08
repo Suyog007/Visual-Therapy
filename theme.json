@@ -161,7 +161,7 @@
             "BG": "#000000"
         },
         "FollowTheLetters": {
-            "FG": ["#0000FF","#FF0000"],
+            "FG": ["#FFF","#FFF"],
             "BG": "#000000"
         },
         "CaptureTheTarget": {
