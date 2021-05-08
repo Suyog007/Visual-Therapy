@@ -1,11 +1,12 @@
 {
     "FindTheTarget":[{"font":"50px"}],
-    "LetterChart":[{"font":"85px"},{"font":"75px"},{"font":"65px"}],
-    "saccadic_chart":[{"font":"85px"},{"font":"75px"},{"font":"65px"}],
+    "LetterChart":[{"font":"185px"},{"font":"75px"},{"font":"65px"}],
+    "saccadic_chart":[{"font":"185px"},{"font":"75px"},{"font":"65px"}],
     "bar_reader":[{"font":"85px"},{"font":"75px"},{"font":"65px"}],
-    "PeripheralChart":[{"font":"85px"},{"font":"75px"},{"font":"65px"}],
+    "PeripheralChart":[{"font":"185px"},{"font":"75px"},{"font":"65px"}],
     "find":[{"font":"85px"},{"font":"75px"},{"font":"65px"}],
     "CaptureTheTarget":[{"font":"5085px","speed":0.2},{"font":"75px","speed":0.5},{"font":"65px","speed":0.3}],
+
     "FollowTheLetters":[{"font":"585px","speed":0.2},{"font":"75px","speed":0.5},{"font":"20px","speed":1}],
     "letter":[{"font":"85px","speed":0.2},{"font":"75px","speed":0.5},{"font":"20","speed":0.9}],
     "saccade":[{"font":"85px","speed":0.2},{"font":"75px","speed":0.5},{"font":"20","speed":0.9}],
@@ -15,5 +16,6 @@
     "PingPong":[{"width_paddle":150,"speed":3},{"width_paddle":100,"speed":8},{"width_paddle":70,"speed":10},{"width_paddle":150,"speed":3}],
     "Snake":[{"speed":10},{"speed":5},{"speed":1}],
     "Pacman":[{"speed":100},{"speed":70},{"speed":50}],
-    "Goalie": [{"speed":100},{"speed":70},{"speed":50}]
+    "Goalie": [{"speed":100},{"speed":70},{"speed":50}],
+    "FruitCatch": [{"speed":100},{"speed":5000},{"speed":9000}]
 }

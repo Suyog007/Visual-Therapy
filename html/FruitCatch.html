@@ -1,0 +1,117 @@
+
+<html>
+    <head>
+        <style>
+            * {
+    box-sizing: border-box;
+}
+
+body {
+    max-width: 100%;
+    width: 100%;
+    text-align: center;
+}
+
+.game-container {
+    width: 100%;
+    height: 100%;
+    margin: 0 auto;
+    border: 1px solid black;
+    position: relative;
+    overflow: hidden;
+}
+.canvas{
+    position: relative;
+    overflow: hidden;
+}
+.fruit {
+    width: 70px;
+    position: absolute;
+    cursor: pointer;
+}
+        </style>
+<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
+
+    
+    </head>
+
+<div class="game-container" >
+    <div id="countdown" style="position:absolute; top:20px; left:30px;color:red;"></div>
+
+</div>
+    <script>
+
+var timeleft = 10;
+var downloadTimer = setInterval(function(){
+  if(timeleft <= 0){
+    alert('Time up');
+    location.href = "./select_level.html";
+  } else {
+    document.getElementById("countdown").innerHTML = timeleft + " seconds remaining";
+  }
+  timeleft -= 1;
+}, 1000);
+
+
+window.onload = function startGame() {
+    let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
+
+document.body.style.background = themeDetails.BG;
+   var num = 5;
+while (num > 0) {
+makeFruit();
+num--;
+}
+
+}
+
+function fruitClick(event) {
+to_remove = "#"+String(event.id) +""
+$(to_remove).remove();
+}
+var counter = 0;
+
+function makeFruit() {
+
+// Add fruit element
+counter = counter + 1;
+var fruitElement = $("<img class='fruit' id = "+String(counter)+" onclick = 'fruitClick(this)';/>");
+// document.getElementById('#1').style.backgroundColor = 'blue'
+
+// Add image source
+fruitElement.attr("src", "https://www.emojibase.com/resources/img/emojis/apple/x1f34d.png.pagespeed.ic.8rtDbOLo72.png");
+
+// Add fruit element to the screen
+$(".game-container").append(fruitElement);
+// Generate random number for x position
+var xPos = getRandomInt(0, 1500);
+fruitElement.css("left", xPos + "px");
+
+fruitElement.css("top", "-100px");
+let gameConfig = JSON.parse(sessionStorage.getItem("gameConfig"));
+
+var speed = parseInt(gameConfig.speed);
+// console.log(speed);
+// Get random animation interval
+var speed = getRandomInt(speed, 10000);
+// console.log(speed)
+// var speed = 9000;
+// Start animation
+fruitElement.animate({"top": "1200px"}, speed, "swing", makeFruit);
+
+
+// Add click listener for fruits
+// fruitElement.click(fruitClick);
+
+  
+
+}
+
+// This function is given to you; you do not need to change anything below this line
+// To use this function, define the mininum and maximum number for the range you want a random number from
+function getRandomInt(min, max) {
+return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+</script>
+</html>

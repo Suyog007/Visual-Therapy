@@ -52,8 +52,9 @@ div#four {
     <script>
         
         var el = document.getElementById('letter');
-        gameConfig = sessionStorage.getItem('gameConfig')
+        let gameConfig = JSON.parse(sessionStorage.getItem("gameConfig"));
         el.style.fontSize = gameConfig.font;
+        
     function randLetter() {
         if (sessionStorage.getItem('key') == "letter"){
 
