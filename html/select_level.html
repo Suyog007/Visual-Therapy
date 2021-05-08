@@ -14,10 +14,10 @@
 </div>
 <button class="button1 theme" id="themeBack" style="width: auto; height: auto;">Back</button>
   <div class="container" style="padding-bottom: 15%">
-<div id ="speed" class="box"></div>
-<div id ="font" class="box"></div>
-<div id ="number" class="box"></div>
-<div id ="width_paddle" class="box"></div>
+<div id ="speed" ></div>
+<div id ="font" ></div>
+<div id ="number"></div>
+<div id ="width_paddle"></div>
 </div>
 </body>
 <script>window.$ = window.jQuery = require('jquery');</script>
@@ -32,13 +32,13 @@
  for (j=0; j<keys.length; j++)
  {
   key = keys[j]
-  var select_option = '<select id = ' + key+'1>';
+  var select_option = '<div class="box"><select id = ' + key+'1>';
     select_option += '<option value= not_defined >' + key + '</option>';
 
   for(i = 0; i < levels; i++) { 
      select_option += '<option value=' + json[chart_name][i][key] + '>' + json[chart_name][i][key] + '</option>';
   }
-  select_option += '</select>';
+  select_option += '</select></div>';
   document.getElementById(key).innerHTML = select_option;
  }
 
