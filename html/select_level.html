@@ -79,7 +79,7 @@ option.style.float = "right";
     }
     else
     {
-      //console.log(chart_name)
+      console.log(chart_name)
        gameConfig ={"font":document.getElementById("font1").value};
        console.log(gameConfig)
        sessionStorage.setItem('font',document.getElementById("font1").value);
@@ -104,7 +104,6 @@ option.style.float = "right";
       lis1.push(gameConfig[x])
     }
     var check = lis1.includes("not_defined");
-    console.log(check);
     if (check != true)
     {
       //console.log(selectedGame)

@@ -1,9 +1,9 @@
 {
     "FindTheTarget":[{"font":"50px"}],
-    "LetterChart":[{"font":"85px"},{"font":"75px"},{"font":"65px"}],
-    "saccadic_chart":[{"font":"85px"},{"font":"75px"},{"font":"65px"}],
+    "LetterChart":[{"font":"185px"},{"font":"75px"},{"font":"65px"}],
+    "saccadic_chart":[{"font":"185px"},{"font":"75px"},{"font":"65px"}],
     "bar_reader":[{"font":"85px"},{"font":"75px"},{"font":"65px"}],
-    "PeripheralChart":[{"font":"85px"},{"font":"75px"},{"font":"65px"}],
+    "PeripheralChart":[{"font":"185px"},{"font":"75px"},{"font":"65px"}],
     "find":[{"font":"85px"},{"font":"75px"},{"font":"65px"}],
     "CaptureTheTarget":[{"font":"5085px","speed":0.2},{"font":"75px","speed":0.5},{"font":"65px","speed":0.3}],
     "FollowTheLetters":[{"font":"585px","speed":0.2},{"font":"75px","speed":0.5},{"font":"20px","speed":1}],
