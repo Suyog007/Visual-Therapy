@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Visual Therapy</title>
+    <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline';" />
+</head>
+<link rel="stylesheet" href="../../css/themePage.css"></link>
+<body style="background: rgb(39, 39, 37);">
+    <div id="includedContent"></div>
+    <div class="title">
+        <span class="headTitle">Visual Therapy</span>
+    </div>
+    <div class="container">
+        <button id="btn0" type="button" class="button1">Flappy Bird</button>
+        <button id="btn1" type="button" class="button1">Ping Pong</button>
+        <button id="btn2" type="button" class="button1">Snake</button>
+        
+        <button id="btn3" type="button" class="button1">Pac Man</button>
+        <button id="btn4" type="button" class="button1">BrickBreaker</button>
+        <button id="btn5" type="button" class="button1">Goalie</button>
+        <button id="btn6" type="button" class="button1">Fruit Catch</button>
+    </div>
+</body>
+<script>window.$ = window.jQuery = require('jquery');</script>
+<script type="text/javascript">
+    document.getElementById("btn0").onclick = function () {
+        sessionStorage.setItem('key','flappy');
+    location.href = "./select_level.html";
+    };
+    document.getElementById("btn4").onclick = function () {
+        sessionStorage.setItem('key','brickbreaker');
+    location.href = "./select_level.html";
+    };
+    document.getElementById("btn1").onclick = function () {
+        sessionStorage.setItem('key','pingpong');
+        location.href = "./select_level.html";
+    };
+document.getElementById("btn2").onclick = function () {
+    sessionStorage.setItem('key','snakeFrog');
+    location.href = "./select_level.html";
+};
+document.getElementById("btn3").onclick = function () {
+    location.href = "./pacman.html";
+};
+document.getElementById("btn5").onclick = function () {
+    location.href = "./goalie.html";
+};
+document.getElementById("btn6").onclick = function () {
+    location.href = "./catch_fruit.html";
+};
+// document.getElementById("btn4").onclick = function () {
+//     location.href = "";
+// };
+$(function(){
+    $("#includedContent").load("../../html/BackButtonGeneric.html"); 
+  });
+</script>
+</html>

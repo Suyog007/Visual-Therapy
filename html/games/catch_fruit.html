@@ -1,0 +1,93 @@
+
+<html>
+    <head>
+        <style>
+            * {
+    box-sizing: border-box;
+}
+
+body {
+    max-width: 100%;
+    width: 100%;
+    text-align: center;
+}
+
+.game-container {
+    width: 600px;
+    height: 400px;
+    margin: 0 auto;
+    border: 1px solid black;
+    position: relative;
+    overflow: hidden;
+}
+
+.fruit {
+    width: 30px;
+    position: absolute;
+    cursor: pointer;
+}
+        </style>
+<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
+
+    
+    </head>
+
+<div class="game-container">
+
+</div>
+
+    <script>
+
+        
+
+window.onload = function startGame() {
+
+var num = 10;
+while (num > 0) {
+makeFruit();
+num--;
+}  
+}
+
+function makeFruit() {
+
+// Add fruit element
+var fruitElement = $("<img class='fruit' />");
+
+// Add image source
+fruitElement.attr("src", "https://www.emojibase.com/resources/img/emojis/apple/x1f34d.png.pagespeed.ic.8rtDbOLo72.png");
+
+// Add fruit element to the screen
+$(".game-container").append(fruitElement);
+// Generate random number for x position
+var xPos = getRandomInt(0, 600);
+fruitElement.css("left", xPos + "px");
+
+fruitElement.css("top", "-100px");
+// Get random animation interval
+var speed = getRandomInt(5000, 10000);
+
+// Start animation
+fruitElement.animate({"top": "430px"}, speed, "swing", makeFruit);
+
+
+// Add click listener for fruits
+fruitElement.click(fruitClick);
+
+function fruitClick() {
+var fruitPoints = Number($(this).attr("data-points"));
+points = points + fruitPoints;
+$(".points-text").text(points);
+$(this).remove();
+}  
+
+}
+
+// This function is given to you; you do not need to change anything below this line
+// To use this function, define the mininum and maximum number for the range you want a random number from
+function getRandomInt(min, max) {
+return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+</script>
+</html>

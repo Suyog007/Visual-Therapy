@@ -14,6 +14,8 @@
     </style>
   </head>
   <body>
+    <div id="countdown" style="position:absolute; top:20px; left:30px;color:red;"></div>
+
     <script type="text/javascript">
 
       let gameConfig = JSON.parse(sessionStorage.getItem("gameConfig"));
@@ -132,13 +134,13 @@
         this.x = x;
         this.y = y;
         this.velocity=0;
-        this.upLift=-40;
+        this.upLift=-20;
 
         this.drawBird=function(){
           context.beginPath();
           context.fillStyle=themeDetails.Bird;
 
-          context.arc(this.x+10*pixelSize, this.y, 40, 0, Math.PI * 2);
+          context.arc(this.x+10*pixelSize, this.y, 20, 0, Math.PI * 2);
           context.fill();
           // context.fillRect(this.x+10*pixelSize,this.y,7*pixelSize,pixelSize);
 
@@ -269,6 +271,20 @@
           this.y+=(this.upLift*(gravity+1.6));
         }
       }
+      
+      
+      
+      
+      var timeleft = 300;
+var downloadTimer = setInterval(function(){
+  if(timeleft <= 0){
+    alert('Time up');
+    location.href = "./select_level.html";
+  } else {
+    document.getElementById("countdown").innerHTML = timeleft + " seconds remaining";
+  }
+  timeleft -= 1;
+}, 1000);
     </script>
   </body>
 </html>

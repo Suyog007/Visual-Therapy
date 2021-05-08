@@ -25,6 +25,10 @@
   </head>
   <body>
     <script>
+
+let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
+        console.log(themeDetails)
+        document.body.style.backgroundColor = themeDetails.BG;
       to_click = randLetter();
       alert("please click " + to_click);
       function randLetter() {
@@ -137,6 +141,8 @@
         var el = document.getElementById(class_id[x].toUpperCase());
         font = sessionStorage.getItem("font");
         el.style.fontSize = font;
+        el.style.color = themeDetails.FG
+
         document.write("</button>");
       }
       function clicked(event) {

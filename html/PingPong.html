@@ -16,14 +16,20 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6" crossorigin="anonymous">
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js" integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf" crossorigin="anonymous"></script>
 <body>
+    <div id="canvas-wrap" style="position:relative ">
     <div class="col-xs-12 col-sm-12 col-md-3 col-lg-3">
-
+        <div id="countdown" style="position:absolute; top:20px; left:30px;color:red;"></div>
         <canvas id="canvas"></canvas>
+
     </div>
+</div>
+
     
 <script type="text/javascript">
     let gameConfig = JSON.parse(sessionStorage.getItem("gameConfig"));
     let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
+    console.log(gameConfig);
+    console.log(themeDetails);
     const canvas = document.getElementById('canvas');
     // const DisplayWidth = screen.width,
     //     DisplayHeight = screen.height;
@@ -168,8 +174,8 @@
             if (this.y < 0) {
                 console.log('Player wins !');
             } else if (this.y + this.radius > HEIGHT) {
-                alert('Game over')
-                location.href = "./select_level.html";
+                // alert('Game over')
+                // location.href = "./select_level.html";
                 console.log('Computer wins !');
             }
             this.xSpeed = bxspeed;
@@ -283,6 +289,25 @@
         requestAnimationFrame(drawGame);
     }
     drawGame();
+    var timeleft = 300;
+var downloadTimer = setInterval(function(){
+  if(timeleft <= 0){
+    alert('Time up');
+    location.href = "./select_level.html";
+  } else {
+    document.getElementById("countdown").innerHTML = timeleft + " seconds remaining";
+  }
+  timeleft -= 1;
+}, 1000);
+
 </script>
+
 </body>
-</html>
+<!-- </html>
+function timeup(){
+    alert('Time Up');
+    location.href = "./select_level.html";
+}
+drawGame();
+
+setTimeout(timeup(), 5000); -->
