@@ -13,16 +13,19 @@ body {
 }
 
 .game-container {
-    width: 600px;
-    height: 400px;
+    width: 100%;
+    height: 100%;
     margin: 0 auto;
     border: 1px solid black;
     position: relative;
     overflow: hidden;
 }
-
+.canvas{
+    position: relative;
+    overflow: hidden;
+}
 .fruit {
-    width: 30px;
+    width: 70px;
     position: absolute;
     cursor: pointer;
 }
@@ -32,27 +35,40 @@ body {
     
     </head>
 
-<div class="game-container">
-
+<div class="game-container" >
 </div>
-
     <script>
 
         
 
 window.onload = function startGame() {
 
-var num = 10;
+   var num = 5;
 while (num > 0) {
 makeFruit();
 num--;
-}  
 }
+
+}
+
+function fruitClick(event) {
+    console.log('clicked')
+    console.log(event.id);
+// var fruitPoints = Number($(this).attr("data-points"));
+// console.log(fruitPoints)
+// points = points + fruitPoints;
+// $(".points-text").text(points);
+to_remove = "#"+String(event.id) +""
+console.log(to_remove)
+$(to_remove).remove();
+}
+var counter = 0;
 
 function makeFruit() {
 
 // Add fruit element
-var fruitElement = $("<img class='fruit' />");
+counter = counter + 1;
+var fruitElement = $("<img class='fruit' id = "+String(counter)+" onclick = 'fruitClick(this)';/>");
 
 // Add image source
 fruitElement.attr("src", "https://www.emojibase.com/resources/img/emojis/apple/x1f34d.png.pagespeed.ic.8rtDbOLo72.png");
@@ -60,7 +76,7 @@ fruitElement.attr("src", "https://www.emojibase.com/resources/img/emojis/apple/x
 // Add fruit element to the screen
 $(".game-container").append(fruitElement);
 // Generate random number for x position
-var xPos = getRandomInt(0, 600);
+var xPos = getRandomInt(0, 1500);
 fruitElement.css("left", xPos + "px");
 
 fruitElement.css("top", "-100px");
@@ -68,18 +84,13 @@ fruitElement.css("top", "-100px");
 var speed = getRandomInt(5000, 10000);
 
 // Start animation
-fruitElement.animate({"top": "430px"}, speed, "swing", makeFruit);
+fruitElement.animate({"top": "1200px"}, speed, "swing", makeFruit);
 
 
 // Add click listener for fruits
-fruitElement.click(fruitClick);
+// fruitElement.click(fruitClick);
 
-function fruitClick() {
-var fruitPoints = Number($(this).attr("data-points"));
-points = points + fruitPoints;
-$(".points-text").text(points);
-$(this).remove();
-}  
+  
 
 }
 

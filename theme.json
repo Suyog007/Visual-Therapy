@@ -8,6 +8,11 @@
             "FG": "#000000",
             "BG": "#FFFFFF"
         },
+        "FruitCatch": {
+            "Fruit": "#000000",
+            "BG": "#FFFFFF"
+        
+        },
         "CaptureTheTarget": {
             "FG": "#000000",
             "BG": "#FFFFFF"
@@ -69,6 +74,11 @@
                 "FG": "#0000FF",
                 "BG": "#000000"
             },
+            "FruitCatch": {
+                "Fruit": "#0000FF",
+                "BG": "#000000"
+            
+            },
             "CaptureTheTarget": {
                 "FG": "#0000FF",
                 "BG": "#000000"
@@ -120,6 +130,11 @@
                 "FG": "#FF0000",
                 "BG": "#000000"
             },
+            "FruitCatch": {
+                "Fruit": "#FF0000",
+                "BG": "#000000"
+            
+            },
             "PingPong": {
                 "Ball": "#FF0000",
                 "Paddle": "#FF0000",
@@ -163,6 +178,11 @@
         "FollowTheLetters": {
             "FG": ["#0000FF","#FF0000"],
             "BG": "#000000"
+        },
+        "FruitCatch": {
+            "Fruit": "#0000FF",
+            "BG": "#000000"
+        
         },
         "CaptureTheTarget": {
             "FG": ["#0000FF","#FF0000"],
