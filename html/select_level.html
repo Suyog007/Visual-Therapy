@@ -1,34 +1,26 @@
+<!DOCTYPE html>
 <html>
   <head>
-    <style>
-      #select {
-        position: relative;
-        display: inline-block;
-      }
-      
-      .dropdown-content {
-        display: none;
-        position: absolute;
-        background-color: #f9f9f9;
-        min-width: 160px;
-        box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
-        padding: 12px 16px;
-        z-index: 1;
-      }
-      
-      .dropdown:hover .dropdown-content {
-        display: block;
-      }
-      </style>
+    <meta charset="UTF-8">
+    <title>Visual Therapy</title>
+    <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline';" />
+    <link rel="stylesheet" href="../css/themePage.css"></link>
+  <link rel="stylesheet" href="../css/dropDown.css"></link>
   </head>
-<body>
   
+<body style="background: rgb(39, 39, 37); font-size: large;" >
+  <div class="title">
+    <span class="headTitle">Visual Therapy</span>
+</div>
+<button class="button1 theme" id="themeBack" style="width: auto; height: auto;">Back</button>
+  <div class="container" style="padding-bottom: 15%">
+<div id ="speed" class="box"></div>
+<div id ="font" class="box"></div>
+<div id ="number" class="box"></div>
+<div id ="width_paddle" class="box"></div>
+</div>
 </body>
-<div id ="speed"></div>
-<div id ="font"></div>
-<div id ="number"></div>
-<div id ="width_paddle"></div>
-
+<script>window.$ = window.jQuery = require('jquery');</script>
 <script>
   let gameConfig ={}
   var json = require('./levels.json');
@@ -36,7 +28,7 @@
   levels = (json[chart_name].length);
   var keys = [];
  for(var k in json[chart_name][0]) keys.push(k);
- console.log(keys)
+ console.log("a",keys)
  for (j=0; j<keys.length; j++)
  {
   key = keys[j]
@@ -54,9 +46,11 @@
  option.addEventListener('click',check);
  document.body.appendChild(option);
  option.innerHTML = "Go To Game";
- option.style.fontSize = "40px";
- option.style.padding = "14px 40px";
-
+ option.className = "button1 theme";
+ option.style.height = "auto;";
+ option.style.width = "auto;";
+//  option.style.padding = "14px 40px";
+option.style.float = "right";
 
   function check(event) {
     if (chart_name == 'PingPong')
@@ -85,7 +79,7 @@
     }
     else
     {
-      console.log(chart_name)
+      //console.log(chart_name)
        gameConfig ={"font":document.getElementById("font1").value};
        console.log(gameConfig)
        sessionStorage.setItem('font',document.getElementById("font1").value);
@@ -103,7 +97,7 @@
   // else
   // {
     sessionStorage.setItem("gameConfig", JSON.stringify(gameConfig));
-    console.log(gameConfig)
+    //console.log(gameConfig)
     var lis1 = []
     for( x in gameConfig)
     {
@@ -113,7 +107,7 @@
     console.log(check);
     if (check != true)
     {
-      console.log(selectedGame)
+      //console.log(selectedGame)
       location.href = `./${selectedGame}.html`;
     }
   // location.href = `./${selectedGame}.html`;
@@ -124,7 +118,9 @@
 
 }
   
-
+$("#themeBack").on("click", function(){
+  location.href = "./themePage.html";
+});
 </script>
 </html>
 <!-- 
