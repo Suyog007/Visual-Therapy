@@ -1,6 +1,7 @@
 <!doctype html>
 <html>    
     <head>
+
         <title>Ball Breakout</title>
         <style>
             .container{
@@ -18,7 +19,11 @@
       overflow: hidden; /*  Disable scrollbars */
       display: block;  /* No floating content on sides */
     }
-        </style>
+</style>
+
+    <link rel="stylesheet" href="../css/alert.css">
+    <script type="text/javascript" src="../css/script.js"></script>
+
     </head>
      <body>
         <div class="container">
@@ -129,7 +134,9 @@ function displayBlock(){
             if(numObBlocksHit==(numBlockCol-1)*numBlockRow){
                isLevelCompleted=true; 
                alert('You Won')
-               location.href='./select_level.html'
+              setTimeout(function() {
+                location.href = './select_level.html';
+}, 3000);
             }
         }
         if(b.isShow){
@@ -273,13 +280,17 @@ var timeleft = 300;
 var downloadTimer = setInterval(function(){
   if(timeleft <= 0){
     alert('Time up');
-    location.href = "./select_level.html";
+    setTimeout(function() {
+                location.href = './select_level.html';
+}, 3000);
   } else {
     document.getElementById("countdown").innerHTML = timeleft + " seconds remaining";
   }
   timeleft -= 1;
 }, 1000);
 
+
+ //7 seconds in milliseconds
 
 gameLoop();
 document.addEventListener('keypress',spaceKeyPress);
@@ -289,6 +300,7 @@ document.addEventListener('keypress',spaceKeyPress);
         }
         
       }
+      
 </script>
 
      </body>

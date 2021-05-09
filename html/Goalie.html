@@ -1,5 +1,7 @@
 <html>
 	<head>
+        <link rel="stylesheet" href="../css/alert.css">
+        <script type="text/javascript" src="../css/script.js"></script>
 		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
         <style>
             body{
@@ -135,8 +137,11 @@ if(p1_ball_distance < 0){
     ballsCount--;
     score_count += 1;
     if(ballsCount == 0){
-        alert("You Win. Your score is "+String(score));
-                        location.href = "./select_level.html";
+        alert("You Win.<br>Your score is "+String(score));
+       
+        setTimeout(function() {
+                location.href = './select_level.html';
+}, 3000);
 
     }
     nw = (Math.floor(Math.random() * (window.innerWidth)) + 1  )
@@ -150,11 +155,14 @@ if(p1_ball_distance < 0){
 }
 
 }
-var timeleft = 20;
+var timeleft = 5;
 var downloadTimer = setInterval(function(){
   if(timeleft <= 0){
-    alert('Time up. Your score is '+String(score_count));
-    location.href = "./select_level.html";
+    alert('Time up.<br>Your score is '+String(score_count));
+    
+    setTimeout(function() {
+                location.href = './select_level.html';
+}, 3000);
   } else {
     document.getElementById("countdown").innerHTML = timeleft + " seconds remaining";
   }

@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html>
     <head>
+        <link rel="stylesheet" href="../css/alert.css">
+        <script type="text/javascript" src="../css/script.js"></script>
         <style>
             html, body {
       width: 100%;
@@ -293,7 +295,10 @@
 var downloadTimer = setInterval(function(){
   if(timeleft <= 0){
     alert('Time up');
-    location.href = "./select_level.html";
+    document.body.style.backgroundColor = "#AA0000";
+    setTimeout(function() {
+                location.href = './select_level.html';
+}, 3000);
   } else {
     document.getElementById("countdown").innerHTML = timeleft + " seconds remaining";
   }

@@ -2,6 +2,8 @@
 <html>
 
 <head>
+  <link rel="stylesheet" href="../css/alert.css">
+  <script type="text/javascript" src="../css/script.js"></script>
   <title>Snake Game</title>
 </head>
 
@@ -95,7 +97,10 @@
     if (has_game_ended()) {
       snake_col = "#F00"
       alert('Game over')
-      location.href = "./select_level.html";
+
+      setTimeout(function() {
+                location.href = './select_level.html';
+}, 3000);
       // score = score + " press ctrl + R"
       // document.getElementById('score').innerHTML = score;
       drawSnake();

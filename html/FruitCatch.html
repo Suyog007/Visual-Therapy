@@ -1,6 +1,8 @@
 
 <html>
     <head>
+        <link rel="stylesheet" href="../css/alert.css">
+        <script type="text/javascript" src="../css/script.js"></script>
         <style>
             * {
     box-sizing: border-box;
@@ -42,12 +44,15 @@ body {
 </div>
     <script>
 
-var timeleft = 10;
+var timeleft = 300;
 var score = 0;
 var downloadTimer = setInterval(function(){
   if(timeleft <= 0){
-    location.href = "./select_level.html";
-    alert('Time up. Your score is '+String(score));
+    alert('Time up.<br>Your score is '+String(score));
+    
+    setTimeout(function() {
+                location.href = './select_level.html';
+}, 3000);
   } else {
     document.getElementById("countdown").innerHTML = timeleft + " seconds remaining";
   }
