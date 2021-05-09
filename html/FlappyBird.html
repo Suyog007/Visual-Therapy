@@ -58,6 +58,7 @@
         for(let i=0;i<pillersArr.length;i++){
           if(pillersArr[i].x<this.x-this.width){
             pillersArr.splice(i,1);
+            
           }
           if(pillersArr[i].isHit(bird)){
             pillersArr[i].drawPiller(themeDetails.Obstacle);
@@ -77,11 +78,16 @@
       flappyBird();
       //var setIntervalName=setInterval(flappyBird,100);
 
+  
       document.addEventListener('keypress',spaceKeyPress);
       function spaceKeyPress(e){
         if(e.keyCode===32){
           bird.moveUp();
         }
+        if (e.keyCode == 98) {
+            location.href = './select_level.html';
+        }
+        
       }
 
       function stop(animateId){
@@ -89,12 +95,13 @@
           window.cancelAnimationFrame(animateId);
         }
       }
+      var piller_count = 0;
       function Piller(){
         this.x=canvas.width;
         this.width=30;
         this.isPillerHit=false;
         this.topHeight=((Math.random()+0.1)*(canvas.height/2));
-        this.bottomHeight=((Math.random())*(canvas.height - (this.topHeight+pillerGap)));
+        this.bottomHeight=((Math.random())*(canvas.height/1.5 - (this.topHeight+pillerGap)));
 
         this.drawPiller=function(color){
           // if(this.isPillerHit){
@@ -263,6 +270,7 @@
             this.y=canvas.height-11*pixelSize;
             this.velocity=0;
           }else if(this.y<0){
+            
             this.y=5;
           }
         }
@@ -285,6 +293,7 @@ var downloadTimer = setInterval(function(){
   }
   timeleft -= 1;
 }, 1000);
+
     </script>
   </body>
 </html>

@@ -282,6 +282,13 @@ var downloadTimer = setInterval(function(){
 
 
 gameLoop();
+document.addEventListener('keypress',spaceKeyPress);
+      function spaceKeyPress(e){
+        if (e.keyCode == 98) {
+            location.href = './select_level.html';
+        }
+        
+      }
 </script>
 
      </body>

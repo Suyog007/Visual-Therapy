@@ -1331,6 +1331,13 @@ var el = document.getElementById("pacman");
       "(firefox 3.6+, Chrome 4+, Opera 10+ and Safari 4+)</small>";
   }
 
+  document.addEventListener('keypress',spaceKeyPress);
+      function spaceKeyPress(e){
+        if (e.keyCode == 98) {
+            location.href = './select_level.html';
+        }
+        
+      }
 
 </script>
 </html>

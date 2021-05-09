@@ -115,6 +115,12 @@ fruitElement.animate({"top": "1200px"}, speed, "swing", makeFruit);
 function getRandomInt(min, max) {
 return Math.floor(Math.random() * (max - min + 1)) + min;
 }
-
+document.addEventListener('keypress',spaceKeyPress);
+      function spaceKeyPress(e){
+        if (e.keyCode == 98) {
+            location.href = './select_level.html';
+        }
+        
+      }
 </script>
 </html>

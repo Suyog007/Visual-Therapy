@@ -418,8 +418,13 @@ c.clearRect(0,0,canvas.width,canvas.height);
 }}
 
 
-
-Alert.fireToast(swalOptions);
+document.addEventListener('keypress',spaceKeyPress);
+      function spaceKeyPress(e){
+        if (e.keyCode == 98) {
+            location.href = './select_level.html';
+        }
+        
+      }
 </script>
 </head>
 <body>

@@ -300,6 +300,13 @@ var downloadTimer = setInterval(function(){
   timeleft -= 1;
 }, 1000);
 
+document.addEventListener('keypress',spaceKeyPress);
+      function spaceKeyPress(e){
+        if (e.keyCode == 98) {
+            location.href = './select_level.html';
+        }
+        
+      }
 </script>
 
 </body>
