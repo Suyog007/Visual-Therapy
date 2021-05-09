@@ -50,18 +50,6 @@
             "BG": "#FFFFFF",
             "Line": "#000000",
             "Post": "#AAAAAA" 
-        },
-        "LetterChart":{
-            "FG": "#000000",
-            "BG": "#FFFFFF"
-        },
-        "SaccadicChart":{
-            "FG": "#000000",
-            "BG": "#FFFFFF"
-        },
-        "PeripheralChart":{
-            "FG": "#000000",
-            "BG": "#FFFFFF"
         }
     },
     "MFBF":{
@@ -222,6 +210,20 @@
             "Line": "#0000FF" 
         },
         "BarReaderChart":{
+            "FG": "#000000",
+            "BG": "#FFFFFF"
+        }
+    },
+    "Charts":{
+        "LetterChart":{
+            "FG": "#000000",
+            "BG": "#FFFFFF"
+        },
+        "SaccadicChart":{
+            "FG": "#000000",
+            "BG": "#FFFFFF"
+        },
+        "PeripheralChart":{
             "FG": "#000000",
             "BG": "#FFFFFF"
         }

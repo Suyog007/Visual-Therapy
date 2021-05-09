@@ -16,8 +16,11 @@
      <script type="text/javascript" src="../css/script.js"></script>
   </head>
   <body>
+    <div>
     <div id="countdown" style="position:absolute; top:20px; left:30px;color:red;"></div>
-
+    <br/>
+    <div id="scorecard" style="position:absolute; top:40px; left:30px;color:red;"></div>
+  </div>
     <script type="text/javascript">
 
       let gameConfig = JSON.parse(sessionStorage.getItem("gameConfig"));
@@ -44,6 +47,16 @@
       var animationFrame=null;
       var bird=new Bird(30,canvas.height/2);
 
+      function restarts(){
+        gravity=0.15;
+        pixelSize=4;
+        intervalCount=0;
+        pillersArr=[];
+        pillerGap=10;
+        animationFrame=null;
+        bird=new Bird(30,canvas.height/2);
+        flappyBird();
+      }
       function flappyBird(){
         intervalCount++;
         context.clearRect(0,0,canvas.width,canvas.height);
@@ -53,6 +66,7 @@
           let piller=new Piller();
           pillersArr.push(piller);
           intervalCount=0;
+          score++;
           // if(pillersArr.length>10){
           //   pillersArr.pop();
           // }
@@ -65,14 +79,14 @@
           if(pillersArr[i].isHit(bird)){
             pillersArr[i].drawPiller(themeDetails.Obstacle);
             pillersArr[i].updatePiller();
-            stop(animationFrame);
+            //stop(animationFrame);
+            restarts();
             //cancelAnimationFrame(animationFrame);
-            console.log('Game Over !'+animationFrame);
+            
             return;
           }else{
             pillersArr[i].drawPiller(themeDetails.Obstacle);
             pillersArr[i].updatePiller();
-            score++;
           }
         }
         animationFrame = requestAnimationFrame(flappyBird);
@@ -102,6 +116,7 @@
         this.x=canvas.width;
         this.width=30;
         this.isPillerHit=false;
+        score = score +1;
         this.topHeight=((Math.random()+0.1)*(canvas.height/2));
         this.bottomHeight=((Math.random())*(canvas.height/1.5 - (this.topHeight+pillerGap)));
 
@@ -111,6 +126,7 @@
           // }else{
           //   context.fillStyle="#239B56";
           // }
+          
           context.beginPath();
           context.fillStyle=color;
           context.fillRect(this.x,0,this.width,this.topHeight);
@@ -128,10 +144,11 @@
           if(bird.y-1<this.topHeight || bird.y+11*pixelSize>canvas.height-this.bottomHeight){
             if(bird.x+20*pixelSize>this.x && bird.x<this.x+this.width){
               this.highlighted=true;
-              alert('Game Over');
-              setTimeout(function() {
-                location.href = './select_level.html';
-}, 3000);
+//               alert('Game Over');
+//               console.log('Game Over !'+Math.floor(score/100));
+//               setTimeout(function() {
+//                 location.href = './select_level.html';
+// }, 3000);
               
               //window.location.reload();
               return true;
@@ -291,12 +308,14 @@
       var timeleft = 300;
 var downloadTimer = setInterval(function(){
   if(timeleft <= 0){
+    stop(animationFrame)
     alert('Time up');    
     setTimeout(function() {
                 location.href = './select_level.html';
 }, 3000);
   } else {
     document.getElementById("countdown").innerHTML = timeleft + " seconds remaining";
+    document.getElementById("scorecard").innerHTML = "score : "+ Math.floor(score/2);
   }
   timeleft -= 1;
 }, 1000);

@@ -41,7 +41,7 @@
     canvas.height = window.innerHeight;
     canvas.style.background = themeDetails.BG;
     const context = canvas.getContext('2d');
-
+    var animationFrame=null;
     var bradius = 12,
         pwidth = parseInt(gameConfig.width_paddle),
         pheight = 25,
@@ -284,16 +284,21 @@
         byspeed = 3;
         }
     }
-
+    function stop(animateId){
+        if(!animateId!=null){
+          window.cancelAnimationFrame(animateId);
+        }
+      }
     function drawGame() {
         render();
         update();
-        requestAnimationFrame(drawGame);
+        animationFrame=requestAnimationFrame(drawGame);
     }
     drawGame();
-    var timeleft = 300;
+    var timeleft = 30;
 var downloadTimer = setInterval(function(){
   if(timeleft <= 0){
+      stop(animationFrame)
     alert('Time up');
     document.body.style.backgroundColor = "#AA0000";
     setTimeout(function() {
