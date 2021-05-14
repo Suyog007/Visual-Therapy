@@ -41,19 +41,24 @@ let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
             return letter
 
         }
-        document.write("<button id = 'A' class = 'a' onclick='clicked(this)';>")
-          document.write(randLetter())
-          var el = document.getElementById('A');
-        font = sessionStorage.getItem('font')
-        el.style.fontSize = font;
-        el.style.color = Array.isArray(themeDetails.FG) ? themeDetails.FG[Math.floor(Math.random() * themeDetails.FG.length)] :themeDetails.FG;
-        document.write("</button>")
+        actionAdd();
+        function actionAdd(){
+          document.write("<button id = 'A' class = 'a' onclick='clicked(this)';>")
+            document.write(randLetter())
+            var el = document.getElementById('A');
+          font = sessionStorage.getItem('font')
+          el.style.fontSize = font;
+          el.style.color = Array.isArray(themeDetails.FG) ? themeDetails.FG[Math.floor(Math.random() * themeDetails.FG.length)] :themeDetails.FG;
+          document.write("</button>")
+        }
         function clicked(event)
                     {
                         
-                        var element = document. getElementById('A').style.visibility = 'hidden';
-                          alert('Game over')
-                          window.location = './select_level.html';
+                        var element = document.getElementById('A');
+                        //element. parentNode. removeChild(element);
+                          alert('Success !!')
+                          element.innerHTML = randLetter()
+                          //actionAdd()
                         }
                         // element.parentNode.removeChild(element);
                         
@@ -113,6 +118,14 @@ var downloadTimer = setInterval(function(){
   timeleft -= 1;
 }, 1000);
   
+document.addEventListener('keypress',spaceKeyPress);
+      function spaceKeyPress(e){
+        if (e.keyCode == 98) {
+          //sessionStorage.setItem('key','FollowTheLetters')
+            location.href = './select_level.html';
+        }
+        
+      }
       </script>
 
 <div id="countdown" style="position:absolute; top:20px; left:30px;color:red;"></div>

@@ -18,6 +18,7 @@
 <div id ="font" ></div>
 <div id ="number"></div>
 <div id ="width_paddle"></div>
+<div id ="bird_size"></div>
 </div>
 </body>
 <script>window.$ = window.jQuery = require('jquery');</script>
@@ -58,9 +59,15 @@ option.style.float = "right";
    gameConfig ={"width_paddle":document.getElementById("width_paddle1").value,"speed":document.getElementById("speed1").value};
   sessionStorage.setItem('speed',document.getElementById("speed1").value);
     }
-    else if(chart_name == 'Goalie' || chart_name == 'Pacman' || chart_name == 'Snake' || chart_name == 'FlappyBird' || chart_name == 'FruitCatch')
+    else if(chart_name == 'Goalie' || chart_name == 'Pacman' || chart_name == 'Snake' || chart_name == 'FruitCatch')
     {
        gameConfig ={"speed":document.getElementById("speed1").value};
+       sessionStorage.setItem('speed',document.getElementById("speed1").value);
+ 
+    }
+    else if(chart_name == 'FlappyBird')
+    {
+       gameConfig ={"speed":document.getElementById("speed1").value,"bird_size":document.getElementById("bird_size1").value};
        sessionStorage.setItem('speed',document.getElementById("speed1").value);
  
     }

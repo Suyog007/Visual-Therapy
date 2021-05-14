@@ -29,11 +29,7 @@
 let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
         console.log(themeDetails)
         document.body.style.backgroundColor = themeDetails.BG;
-      to_click = randLetter();
-      alert("please click " + to_click);
-      function randLetter() {
-        if (sessionStorage.getItem("key") == "letter") {
-          var letters = [
+        var List1 = [
             "A",
             "B",
             "C",
@@ -74,8 +70,7 @@ let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
             "→",
             "←",
           ];
-        } else {
-          var letters = [
+          var List2 = [
             "😀",
             "🍎",
             "🐴",
@@ -94,28 +89,23 @@ let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
             "🍄",
             "🌰",
           ];
+          var class_id;
+        to_click = randLetter();
+      alert("please click " + to_click);
+      
+      function randLetter() {
+        if (sessionStorage.getItem("key") == "letter") {
+          var letters = List1
+          class_id = List1
+        } else {
+          var letters = List2
+          class_id = List2
         }
+        debugger;
         var letter = letters[Math.floor(Math.random() * letters.length)];
         return letter;
       }
       var random_letters = [];
-      var class_id = [
-        "a",
-        "b",
-        "c",
-        "d",
-        "e",
-        "f",
-        "g",
-        "h",
-        "i",
-        "j",
-        "k",
-        "l",
-        "m",
-        "n",
-        "o",
-      ];
       for (x in class_id) {
         random = randLetter();
         var n = random_letters.includes(random);
@@ -148,10 +138,12 @@ let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
       function clicked(event) {
         console.log(event.value);
         if (event.value == to_click) {
+          to_click = randLetter();
+          alert("please click " + to_click);
           // var element = document. getElementById('A').style.visibility = 'hidden';
-          alert("Game over");
-          sessionStorage.setItem("key","FollowTheLetters")
-          window.location = "./select_level.html";
+          // alert("Game over");
+          // sessionStorage.setItem("key","FollowTheLetters")
+          // window.location = "./select_level.html";
         }
       }
       // element.parentNode.removeChild(element);
@@ -172,23 +164,7 @@ let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
       }
 
       function animateDiv() {
-        var arr = [
-          "a",
-          "b",
-          "c",
-          "d",
-          "e",
-          "f",
-          "g",
-          "h",
-          "i",
-          "j",
-          "k",
-          "l",
-          "m",
-          "n",
-          "o",
-        ];
+        var arr = class_id;
         for (x in arr) {
           var newq = makeNewPosition();
           var oldq = $("." + arr[x]).offset();
@@ -221,6 +197,7 @@ let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
 var downloadTimer = setInterval(function(){
   if(timeleft <= 0){
     alert('Time up');
+    sessionStorage.setItem('key','FollowTheLetters')
     location.href = "./select_level.html";
   } else {
     document.getElementById("countdown").innerHTML = timeleft + " seconds remaining";
@@ -231,6 +208,7 @@ var downloadTimer = setInterval(function(){
 document.addEventListener('keypress',spaceKeyPress);
       function spaceKeyPress(e){
         if (e.keyCode == 98) {
+          sessionStorage.setItem('key','FollowTheLetters')
             location.href = './select_level.html';
         }
         

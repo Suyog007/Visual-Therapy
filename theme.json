@@ -19,12 +19,12 @@
         },
         "PingPong": {
             "Ball": "#000000",
-            "Paddle": "#000000",
+            "Paddle": "#FF0000",
             "BG": "#FFFFFF"
         },
         "BrickBreaker": {
             "Ball": "#000000",
-            "Paddle": "#000000",
+            "Paddle": ["#1f39ca","#db4416"],
             "BG": "#FFFFFF"
         },
         "FlappyBird":{

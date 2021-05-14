@@ -40,7 +40,7 @@
       const speed = parseInt(sessionStorage.getItem('speed'));
       let score=0;
       let gravity=0.15;
-      let pixelSize=4;
+      let pixelSize=gameConfig.bird_size;
       let intervalCount=0;
       let pillersArr=[];
       let pillerGap=10;
@@ -49,7 +49,7 @@
 
       function restarts(){
         gravity=0.15;
-        pixelSize=4;
+        pixelSize=gameConfig.bird_size;
         intervalCount=0;
         pillersArr=[];
         pillerGap=10;
@@ -168,119 +168,124 @@
         this.drawBird=function(){
           context.beginPath();
           context.fillStyle=themeDetails.Bird;
+          console.log(themeDetails.Bird)
+          if(themeDetails.Bird != "#000000"){
+            context.arc(this.x+10*pixelSize, this.y, 7*pixelSize, 0, Math.PI * 2);
+            context.fill();
+          }
+          else{
+            context.fillRect(this.x+10*pixelSize,this.y,7*pixelSize,pixelSize);
 
-          context.arc(this.x+10*pixelSize, this.y, 20, 0, Math.PI * 2);
-          context.fill();
-          // context.fillRect(this.x+10*pixelSize,this.y,7*pixelSize,pixelSize);
+            context.fillRect(this.x+8*pixelSize,this.y+pixelSize,2*pixelSize,pixelSize);
+            context.fillStyle="#F7DC6F";
+            context.fillRect(this.x+10*pixelSize,this.y+pixelSize,4*pixelSize,pixelSize);
+            context.fillStyle="#000";
+            context.fillRect(this.x+14*pixelSize,this.y+pixelSize,pixelSize,pixelSize);
+            context.fillStyle="#fff";
+            context.fillRect(this.x+15*pixelSize,this.y+pixelSize,2*pixelSize,pixelSize);
+            context.fillStyle="#000";
+            context.fillRect(this.x+17*pixelSize,this.y+pixelSize,pixelSize,pixelSize);
 
-          // context.fillRect(this.x+8*pixelSize,this.y+pixelSize,2*pixelSize,pixelSize);
-          // context.fillStyle="#F7DC6F";
-          // context.fillRect(this.x+10*pixelSize,this.y+pixelSize,4*pixelSize,pixelSize);
-          // context.fillStyle="#000";
-          // context.fillRect(this.x+14*pixelSize,this.y+pixelSize,pixelSize,pixelSize);
-          // context.fillStyle="#fff";
-          // context.fillRect(this.x+15*pixelSize,this.y+pixelSize,2*pixelSize,pixelSize);
-          // context.fillStyle="#000";
-          // context.fillRect(this.x+17*pixelSize,this.y+pixelSize,pixelSize,pixelSize);
+            context.fillRect(this.x+7*pixelSize,this.y+2*pixelSize,pixelSize,pixelSize);
+            context.fillStyle="#F7DC6F";
+            context.fillRect(this.x+8*pixelSize,this.y+2*pixelSize,5*pixelSize,pixelSize);
+            context.fillStyle="#000";
+            context.fillRect(this.x+13*pixelSize,this.y+2*pixelSize,pixelSize,pixelSize);
+            context.fillStyle="#fff";
+            context.fillRect(this.x+14*pixelSize,this.y+2*pixelSize,4*pixelSize,pixelSize);
+            context.fillStyle="#000";
+            context.fillRect(this.x+18*pixelSize,this.y+2*pixelSize,pixelSize,pixelSize);
 
-          // context.fillRect(this.x+7*pixelSize,this.y+2*pixelSize,pixelSize,pixelSize);
-          // context.fillStyle="#F7DC6F";
-          // context.fillRect(this.x+8*pixelSize,this.y+2*pixelSize,5*pixelSize,pixelSize);
-          // context.fillStyle="#000";
-          // context.fillRect(this.x+13*pixelSize,this.y+2*pixelSize,pixelSize,pixelSize);
-          // context.fillStyle="#fff";
-          // context.fillRect(this.x+14*pixelSize,this.y+2*pixelSize,4*pixelSize,pixelSize);
-          // context.fillStyle="#000";
-          // context.fillRect(this.x+18*pixelSize,this.y+2*pixelSize,pixelSize,pixelSize);
+            context.fillRect(this.x+6*pixelSize,this.y+3*pixelSize,pixelSize,pixelSize);
+            context.fillStyle="#F7DC6F";
+            context.fillRect(this.x+7*pixelSize,this.y+3*pixelSize,6*pixelSize,pixelSize);
+            context.fillStyle="#000";
+            context.fillRect(this.x+13*pixelSize,this.y+3*pixelSize,pixelSize,pixelSize);
+            context.fillStyle="#fff";
+            context.fillRect(this.x+14*pixelSize,this.y+3*pixelSize,3*pixelSize,pixelSize);
+            context.fillStyle="#000";
+            context.fillRect(this.x+17*pixelSize,this.y+3*pixelSize,pixelSize,pixelSize);
+            context.fillStyle="#fff";
+            context.fillRect(this.x+18*pixelSize,this.y+3*pixelSize,pixelSize,pixelSize);
+            context.fillStyle="#000";
+            context.fillRect(this.x+19*pixelSize,this.y+3*pixelSize,pixelSize,pixelSize);
 
-          // context.fillRect(this.x+6*pixelSize,this.y+3*pixelSize,pixelSize,pixelSize);
-          // context.fillStyle="#F7DC6F";
-          // context.fillRect(this.x+7*pixelSize,this.y+3*pixelSize,6*pixelSize,pixelSize);
-          // context.fillStyle="#000";
-          // context.fillRect(this.x+13*pixelSize,this.y+3*pixelSize,pixelSize,pixelSize);
-          // context.fillStyle="#fff";
-          // context.fillRect(this.x+14*pixelSize,this.y+3*pixelSize,3*pixelSize,pixelSize);
-          // context.fillStyle="#000";
-          // context.fillRect(this.x+17*pixelSize,this.y+3*pixelSize,pixelSize,pixelSize);
-          // context.fillStyle="#fff";
-          // context.fillRect(this.x+18*pixelSize,this.y+3*pixelSize,pixelSize,pixelSize);
-          // context.fillStyle="#000";
-          // context.fillRect(this.x+19*pixelSize,this.y+3*pixelSize,pixelSize,pixelSize);
+            context.fillRect(this.x+5*pixelSize,this.y+4*pixelSize,pixelSize,pixelSize);
+            context.fillStyle="#F7DC6F";
+            context.fillRect(this.x+6*pixelSize,this.y+4*pixelSize,7*pixelSize,pixelSize);
+            context.fillStyle="#000";
+            context.fillRect(this.x+13*pixelSize,this.y+4*pixelSize,pixelSize,pixelSize);
+            context.fillStyle="#fff";
+            context.fillRect(this.x+14*pixelSize,this.y+4*pixelSize,3*pixelSize,pixelSize);
+            context.fillStyle="#000";
+            context.fillRect(this.x+17*pixelSize,this.y+4*pixelSize,pixelSize,pixelSize);
+            context.fillStyle="#fff";
+            context.fillRect(this.x+18*pixelSize,this.y+4*pixelSize,pixelSize,pixelSize);
+            context.fillStyle="#000";
+            context.fillRect(this.x+19*pixelSize,this.y+4*pixelSize,pixelSize,pixelSize);
 
-          // context.fillRect(this.x+5*pixelSize,this.y+4*pixelSize,pixelSize,pixelSize);
-          // context.fillStyle="#F7DC6F";
-          // context.fillRect(this.x+6*pixelSize,this.y+4*pixelSize,7*pixelSize,pixelSize);
-          // context.fillStyle="#000";
-          // context.fillRect(this.x+13*pixelSize,this.y+4*pixelSize,pixelSize,pixelSize);
-          // context.fillStyle="#fff";
-          // context.fillRect(this.x+14*pixelSize,this.y+4*pixelSize,3*pixelSize,pixelSize);
-          // context.fillStyle="#000";
-          // context.fillRect(this.x+17*pixelSize,this.y+4*pixelSize,pixelSize,pixelSize);
-          // context.fillStyle="#fff";
-          // context.fillRect(this.x+18*pixelSize,this.y+4*pixelSize,pixelSize,pixelSize);
-          // context.fillStyle="#000";
-          // context.fillRect(this.x+19*pixelSize,this.y+4*pixelSize,pixelSize,pixelSize);
+            context.fillRect(this.x+5*pixelSize,this.y+5*pixelSize,4*pixelSize,pixelSize);
+            context.fillStyle="#F7DC6F";
+            context.fillRect(this.x+9*pixelSize,this.y+5*pixelSize,5*pixelSize,pixelSize);
+            context.fillStyle="#000";
+            context.fillRect(this.x+14*pixelSize,this.y+5*pixelSize,pixelSize,pixelSize);
+            context.fillStyle="#fff";
+            context.fillRect(this.x+15*pixelSize,this.y+5*pixelSize,4*pixelSize,pixelSize);
+            context.fillStyle="#000";
+            context.fillRect(this.x+19*pixelSize,this.y+5*pixelSize,pixelSize,pixelSize);
 
-          // context.fillRect(this.x+5*pixelSize,this.y+5*pixelSize,4*pixelSize,pixelSize);
-          // context.fillStyle="#F7DC6F";
-          // context.fillRect(this.x+9*pixelSize,this.y+5*pixelSize,5*pixelSize,pixelSize);
-          // context.fillStyle="#000";
-          // context.fillRect(this.x+14*pixelSize,this.y+5*pixelSize,pixelSize,pixelSize);
-          // context.fillStyle="#fff";
-          // context.fillRect(this.x+15*pixelSize,this.y+5*pixelSize,4*pixelSize,pixelSize);
-          // context.fillStyle="#000";
-          // context.fillRect(this.x+19*pixelSize,this.y+5*pixelSize,pixelSize,pixelSize);
+            context.fillRect(this.x+4*pixelSize,this.y+6*pixelSize,pixelSize,pixelSize);
+            context.fillStyle="#F7DC6F";
+            context.fillRect(this.x+5*pixelSize,this.y+6*pixelSize,4*pixelSize,pixelSize);
+            context.fillStyle="#000";
+            context.fillRect(this.x+9*pixelSize,this.y+6*pixelSize,pixelSize,pixelSize);
+            context.fillStyle="#F7DC6F";
+            context.fillRect(this.x+10*pixelSize,this.y+6*pixelSize,5*pixelSize,pixelSize);
+            context.fillStyle="#000";
+            context.fillRect(this.x+15*pixelSize,this.y+6*pixelSize,6*pixelSize,pixelSize);
 
-          // context.fillRect(this.x+4*pixelSize,this.y+6*pixelSize,pixelSize,pixelSize);
-          // context.fillStyle="#F7DC6F";
-          // context.fillRect(this.x+5*pixelSize,this.y+6*pixelSize,4*pixelSize,pixelSize);
-          // context.fillStyle="#000";
-          // context.fillRect(this.x+9*pixelSize,this.y+6*pixelSize,pixelSize,pixelSize);
-          // context.fillStyle="#F7DC6F";
-          // context.fillRect(this.x+10*pixelSize,this.y+6*pixelSize,5*pixelSize,pixelSize);
-          // context.fillStyle="#000";
-          // context.fillRect(this.x+15*pixelSize,this.y+6*pixelSize,6*pixelSize,pixelSize);
+            context.fillRect(this.x+4*pixelSize,this.y+7*pixelSize,pixelSize,pixelSize);
+            context.fillStyle="#F7DC6F";
+            context.fillRect(this.x+5*pixelSize,this.y+7*pixelSize,4*pixelSize,pixelSize);
+            context.fillStyle="#000";
+            context.fillRect(this.x+9*pixelSize,this.y+7*pixelSize,pixelSize,pixelSize);
+            context.fillStyle="#F7DC6F";
+            context.fillRect(this.x+10*pixelSize,this.y+7*pixelSize,4*pixelSize,pixelSize);
+            context.fillStyle="#000";
+            context.fillRect(this.x+14*pixelSize,this.y+7*pixelSize,pixelSize,pixelSize);
+            context.fillStyle="#CB4335";
+            context.fillRect(this.x+15*pixelSize,this.y+7*pixelSize,6*pixelSize,pixelSize);
+            context.fillStyle="#000";
+            context.fillRect(this.x+21*pixelSize,this.y+7*pixelSize,pixelSize,pixelSize);
 
-          // context.fillRect(this.x+4*pixelSize,this.y+7*pixelSize,pixelSize,pixelSize);
-          // context.fillStyle="#F7DC6F";
-          // context.fillRect(this.x+5*pixelSize,this.y+7*pixelSize,4*pixelSize,pixelSize);
-          // context.fillStyle="#000";
-          // context.fillRect(this.x+9*pixelSize,this.y+7*pixelSize,pixelSize,pixelSize);
-          // context.fillStyle="#F7DC6F";
-          // context.fillRect(this.x+10*pixelSize,this.y+7*pixelSize,4*pixelSize,pixelSize);
-          // context.fillStyle="#000";
-          // context.fillRect(this.x+14*pixelSize,this.y+7*pixelSize,pixelSize,pixelSize);
-          // context.fillStyle="#CB4335";
-          // context.fillRect(this.x+15*pixelSize,this.y+7*pixelSize,6*pixelSize,pixelSize);
-          // context.fillStyle="#000";
-          // context.fillRect(this.x+21*pixelSize,this.y+7*pixelSize,pixelSize,pixelSize);
+            context.fillRect(this.x+5*pixelSize,this.y+8*pixelSize,4*pixelSize,pixelSize);
+            context.fillStyle="#B9770E";
+            context.fillRect(this.x+9*pixelSize,this.y+8*pixelSize,4*pixelSize,pixelSize);
+            context.fillStyle="#000";
+            context.fillRect(this.x+13*pixelSize,this.y+8*pixelSize,pixelSize,pixelSize);
+            context.fillStyle="#CB4335";
+            context.fillRect(this.x+14*pixelSize,this.y+8*pixelSize,pixelSize,pixelSize);
+            context.fillStyle="#000";
+            context.fillRect(this.x+15*pixelSize,this.y+8*pixelSize,6*pixelSize,pixelSize);
 
-          // context.fillRect(this.x+5*pixelSize,this.y+8*pixelSize,4*pixelSize,pixelSize);
-          // context.fillStyle="#B9770E";
-          // context.fillRect(this.x+9*pixelSize,this.y+8*pixelSize,4*pixelSize,pixelSize);
-          // context.fillStyle="#000";
-          // context.fillRect(this.x+13*pixelSize,this.y+8*pixelSize,pixelSize,pixelSize);
-          // context.fillStyle="#CB4335";
-          // context.fillRect(this.x+14*pixelSize,this.y+8*pixelSize,pixelSize,pixelSize);
-          // context.fillStyle="#000";
-          // context.fillRect(this.x+15*pixelSize,this.y+8*pixelSize,6*pixelSize,pixelSize);
+            context.fillRect(this.x+6*pixelSize,this.y+9*pixelSize,pixelSize,pixelSize);
+            context.fillStyle="#B9770E ";
+            context.fillRect(this.x+7*pixelSize,this.y+9*pixelSize,7*pixelSize,pixelSize);
+            context.fillStyle="#000";
+            context.fillRect(this.x+14*pixelSize,this.y+9*pixelSize,pixelSize,pixelSize);
+            context.fillStyle="#CB4335";
+            context.fillRect(this.x+15*pixelSize,this.y+9*pixelSize,5*pixelSize,pixelSize);
+            context.fillStyle="#000";
+            context.fillRect(this.x+20*pixelSize,this.y+9*pixelSize,pixelSize,pixelSize);
 
-          // context.fillRect(this.x+6*pixelSize,this.y+9*pixelSize,pixelSize,pixelSize);
-          // context.fillStyle="#B9770E ";
-          // context.fillRect(this.x+7*pixelSize,this.y+9*pixelSize,7*pixelSize,pixelSize);
-          // context.fillStyle="#000";
-          // context.fillRect(this.x+14*pixelSize,this.y+9*pixelSize,pixelSize,pixelSize);
-          // context.fillStyle="#CB4335";
-          // context.fillRect(this.x+15*pixelSize,this.y+9*pixelSize,5*pixelSize,pixelSize);
-          // context.fillStyle="#000";
-          // context.fillRect(this.x+20*pixelSize,this.y+9*pixelSize,pixelSize,pixelSize);
-
-          // context.fillRect(this.x+7*pixelSize,this.y+10*pixelSize,2*pixelSize,pixelSize);
-          // context.fillStyle="#B9770E ";
-          // context.fillRect(this.x+9*pixelSize,this.y+10*pixelSize,6*pixelSize,pixelSize);
-          // context.fillStyle="#000";
-          // context.fillRect(this.x+15*pixelSize,this.y+10*pixelSize,5*pixelSize,pixelSize);
-          // context.fillRect(this.x+9*pixelSize,this.y+11*pixelSize,7*pixelSize,pixelSize);
+            context.fillRect(this.x+7*pixelSize,this.y+10*pixelSize,2*pixelSize,pixelSize);
+            context.fillStyle="#B9770E ";
+            context.fillRect(this.x+9*pixelSize,this.y+10*pixelSize,6*pixelSize,pixelSize);
+            context.fillStyle="#000";
+            context.fillRect(this.x+15*pixelSize,this.y+10*pixelSize,5*pixelSize,pixelSize);
+            context.fillRect(this.x+9*pixelSize,this.y+11*pixelSize,7*pixelSize,pixelSize);
+          }
+          
           context.closePath();
         }
 

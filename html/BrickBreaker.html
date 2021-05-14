@@ -35,7 +35,7 @@
          <script type="text/javascript" >
          let gameConfig = JSON.parse(sessionStorage.getItem("gameConfig"));
          let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
-
+        let PaddleColor = Array.isArray(themeDetails.Paddle) ? themeDetails.Paddle[Math.floor(Math.random() * themeDetails.Paddle.length)] :themeDetails.Paddle;
 const WIDTH=window.innerWidth,
       HEIGHT=window.innerHeight,
     //   speed = parseInt(sessionStorage.getItem('speed')),
@@ -142,7 +142,7 @@ function displayBlock(){
         if(b.isShow){
             context.beginPath();
             // context.fillStyle= '#e83030';
-            context.fillStyle = themeDetails.Paddle;
+            context.fillStyle = PaddleColor//Array.isArray(themeDetails.Paddle) ? themeDetails.Paddle[Math.floor(Math.random() * themeDetails.Paddle.length)] :themeDetails.Paddle;
             context.fillRect(b.x, b.y, b.width,b.height);
             context.closePath();
         }
@@ -162,7 +162,7 @@ function Player(x, y, width, height){
 Player.prototype.drawPlayer=function(){
     context.beginPath();
     // context.fillStyle='#27d739';
-    context.fillStyle = themeDetails.Paddle;
+    context.fillStyle = Array.isArray(themeDetails.Paddle) ? themeDetails.Paddle[Math.floor(Math.random() * themeDetails.Paddle.length)] :themeDetails.Paddle;
     context.fillRect(this.x, this.y, this.width,this.height);
     context.closePath();
 };
