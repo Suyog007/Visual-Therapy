@@ -7,9 +7,12 @@
             .container{
                 display: flex;
                 justify-content: center;
+
             }
             #canvas{                
-                background-color:#123456;                
+                background-color:#123456;        
+                /* background-image: url('https://ak.picdn.net/shutterstock/videos/1007122303/thumb/1.jpg?ip=x480'); */
+        
             }
             html, body {
       width: 100%;
@@ -35,7 +38,6 @@
          <script type="text/javascript" >
          let gameConfig = JSON.parse(sessionStorage.getItem("gameConfig"));
          let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
-        let PaddleColor = Array.isArray(themeDetails.Paddle) ? themeDetails.Paddle[Math.floor(Math.random() * themeDetails.Paddle.length)] :themeDetails.Paddle;
 const WIDTH=window.innerWidth,
       HEIGHT=window.innerHeight,
     //   speed = parseInt(sessionStorage.getItem('speed')),
@@ -43,9 +45,11 @@ const WIDTH=window.innerWidth,
     // speed = 1,
       canvas=document.getElementById('canvas'),
       context=canvas.getContext('2d');
+
 canvas.width=WIDTH;
 canvas.height=HEIGHT;
 canvas.style.background= themeDetails.BG;
+canvas.style.backgroundImage = "url('https://ak.picdn.net/shutterstock/videos/1007122303/thumb/1.jpg?ip=x480')"
 
 
 //Variable
@@ -142,7 +146,7 @@ function displayBlock(){
         if(b.isShow){
             context.beginPath();
             // context.fillStyle= '#e83030';
-            context.fillStyle = PaddleColor//Array.isArray(themeDetails.Paddle) ? themeDetails.Paddle[Math.floor(Math.random() * themeDetails.Paddle.length)] :themeDetails.Paddle;
+            context.fillStyle = themeDetails.Paddle;
             context.fillRect(b.x, b.y, b.width,b.height);
             context.closePath();
         }
@@ -162,8 +166,8 @@ function Player(x, y, width, height){
 Player.prototype.drawPlayer=function(){
     context.beginPath();
     // context.fillStyle='#27d739';
-    context.fillStyle = Array.isArray(themeDetails.Paddle) ? themeDetails.Paddle[Math.floor(Math.random() * themeDetails.Paddle.length)] :themeDetails.Paddle;
-    context.fillRect(this.x, this.y, this.width,this.height);
+    context.fillStyle = themeDetails.Paddle;
+        context.fillRect(this.x, this.y, this.width,this.height);
     context.closePath();
 };
 

@@ -22,7 +22,7 @@ let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
 
 window.onload = function ()
 {
-    ballsCount = 10;
+    ballsCount = 100;
     var canvas = document.getElementById("canvas");
     var c = canvas.getContext('2d');
     canvas.width = window.innerWidth - 10;
@@ -155,7 +155,7 @@ if(p1_ball_distance < 0){
 }
 
 }
-var timeleft = 5;
+var timeleft = 60;
 var downloadTimer = setInterval(function(){
   if(timeleft <= 0){
     alert('Time up.<br>Your score is '+String(score_count));
@@ -380,9 +380,11 @@ function draw() {
 function renderPlayers(){
 c.save();
 c.fillStyle = themeDetails.Goalie;
+var image2 = new Image();
 c.beginPath();
 c.arc(player1.x,player1.y,player1.size,0,Math.PI*2);
 c.fill();
+
 c.closePath();
 }
 
