@@ -4,6 +4,7 @@
     <title>Moving text</title>
     <meta charset="utf-8" />
     <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
+    <link rel="stylesheet" href="../css/swan.css"></link>
     <style type="text/css">
               button {
       width: 50px;
@@ -25,7 +26,7 @@
   </head>
   <body>
     <script>
-
+let swal = require('sweetalert');
 let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
         console.log(themeDetails)
         document.body.style.backgroundColor = themeDetails.BG;
@@ -91,7 +92,7 @@ let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
           ];
           var class_id;
         to_click = randLetter();
-      alert("please click " + to_click);
+      swal("please click " + to_click);
       
       function randLetter() {
         if (sessionStorage.getItem("key") == "letter") {
@@ -139,9 +140,9 @@ let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
         console.log(event.value);
         if (event.value == to_click) {
           to_click = randLetter();
-          alert("please click " + to_click);
+          swal("please click " + to_click);
           // var element = document. getElementById('A').style.visibility = 'hidden';
-          // alert("Game over");
+          // swal("Game over");
           // sessionStorage.setItem("key","FollowTheLetters")
           // window.location = "./select_level.html";
         }
@@ -196,9 +197,11 @@ let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
       var timeleft = 300;
 var downloadTimer = setInterval(function(){
   if(timeleft <= 0){
-    alert('Time up');
-    sessionStorage.setItem('key','FollowTheLetters')
-    location.href = "./select_level.html";
+    swal('Time up').then((value) => {
+      sessionStorage.setItem('key','FollowTheLetters')
+      location.href = "./select_level.html";
+      // window.location = './select_level.html';
+      });
   } else {
     document.getElementById("countdown").innerHTML = timeleft + " seconds remaining";
   }

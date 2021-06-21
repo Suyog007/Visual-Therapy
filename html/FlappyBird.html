@@ -12,7 +12,7 @@
       display: block;  /* No floating content on sides */
     }
     </style>
-     <link rel="stylesheet" href="../css/alert.css">
+     <!-- <link rel="stylesheet" href="../css/alert.css"> -->
      <script type="text/javascript" src="../css/script.js"></script>
   </head>
   <body>
@@ -22,7 +22,7 @@
     <div id="scorecard" style="position:absolute; top:40px; left:30px;color:red;"></div>
   </div>
     <script type="text/javascript">
-
+let swal = require('sweetalert');
       let gameConfig = JSON.parse(sessionStorage.getItem("gameConfig"));
       let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
 
@@ -314,7 +314,7 @@
 var downloadTimer = setInterval(function(){
   if(timeleft <= 0){
     stop(animationFrame)
-    alert('Time up');    
+    swal('Time up');    
     setTimeout(function() {
                 location.href = './select_level.html';
 }, 3000);

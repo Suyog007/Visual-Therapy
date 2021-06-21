@@ -2,7 +2,8 @@
 <html>
 
 <head>
-  <link rel="stylesheet" href="../css/alert.css">
+  <!-- <link rel="stylesheet" href="../css/alert.css"> -->
+  <link rel="stylesheet" href="../css/swan.css"></link>
   <script type="text/javascript" src="../css/script.js"></script>
   <title>Snake Game</title>
 </head>
@@ -43,6 +44,7 @@
 </body>
 
 <script>
+  let swal = require('sweetalert');
   let gameConfig = JSON.parse(sessionStorage.getItem("gameConfig"));
   let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
 
@@ -96,7 +98,7 @@
 
     if (has_game_ended()) {
       snake_col = "#F00"
-      alert('Game over')
+      swal('Game over')
 
       setTimeout(function() {
                 location.href = './select_level.html';

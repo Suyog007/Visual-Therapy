@@ -5,6 +5,7 @@
       <title> Moving text </title>
       <meta charset = "utf-8" />
       <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
+      <link rel="stylesheet" href="../css/swan.css"></link>
       <style type = "text/css">
        button.a {
 width: 50px;
@@ -19,7 +20,7 @@ border: none;
     </head>
     <body>
       <script>
-
+let swal = require('sweetalert');
 let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
         console.log(themeDetails)
         document.body.style.backgroundColor = themeDetails.BG;
@@ -56,7 +57,7 @@ let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
                         
                         var element = document.getElementById('A');
                         //element. parentNode. removeChild(element);
-                          alert('Success !!')
+                          swal('Success !!')
                           element.innerHTML = randLetter()
                           //actionAdd()
                         }
@@ -110,7 +111,7 @@ function calcSpeed(prev, next) {
 var timeleft = 300;
 var downloadTimer = setInterval(function(){
   if(timeleft <= 0){
-    alert('Time up');
+    swal('Time up');
     location.href = "./select_level.html";
   } else {
     document.getElementById("countdown").innerHTML = timeleft + " seconds remaining";

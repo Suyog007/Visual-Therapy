@@ -24,7 +24,8 @@
     }
 </style>
 
-    <link rel="stylesheet" href="../css/alert.css">
+    <!-- <link rel="stylesheet" href="../css/alert.css"> -->
+    <link rel="stylesheet" href="../css/swan.css"></link>
     <script type="text/javascript" src="../css/script.js"></script>
 
     </head>
@@ -36,6 +37,7 @@
             </div>
         </div>  
          <script type="text/javascript" >
+         let swal = require('sweetalert');
          let gameConfig = JSON.parse(sessionStorage.getItem("gameConfig"));
          let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
 const WIDTH=window.innerWidth,
@@ -137,7 +139,7 @@ function displayBlock(){
             numObBlocksHit++;
             if(numObBlocksHit==(numBlockCol-1)*numBlockRow){
                isLevelCompleted=true; 
-               alert('You Won')
+               swal('You Won')
               setTimeout(function() {
                 location.href = './select_level.html';
 }, 3000);
@@ -283,7 +285,7 @@ function gameLoop(){
 var timeleft = 300;
 var downloadTimer = setInterval(function(){
   if(timeleft <= 0){
-    alert('Time up');
+    swal('Time up');
     setTimeout(function() {
                 location.href = './select_level.html';
 }, 3000);

@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <link rel="stylesheet" href="../css/alert.css">
+        <!-- <link rel="stylesheet" href="../css/alert.css"> -->
+        <link rel="stylesheet" href="../css/swan.css"></link>
         <script type="text/javascript" src="../css/script.js"></script>
         <style>
             html, body {
@@ -28,6 +29,7 @@
 
     
 <script type="text/javascript">
+let swal = require('sweetalert');
     let gameConfig = JSON.parse(sessionStorage.getItem("gameConfig"));
     let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
     console.log(gameConfig);
@@ -299,7 +301,7 @@
 var downloadTimer = setInterval(function(){
   if(timeleft <= 0){
       stop(animationFrame)
-    alert('Time up');
+    swal('Time up');
     document.body.style.backgroundColor = "#AA0000";
     setTimeout(function() {
                 location.href = './select_level.html';

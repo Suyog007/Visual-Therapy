@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-
+    <link rel="stylesheet" href="../css/swan.css"></link>
     <style>
         .letter_chart {
 		display: grid;
@@ -29,6 +29,7 @@
     <div id = "letter" class="letter_chart">
 
         <script>
+            let swal = require('sweetalert');
         function randLetter() {    
             var letters = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z","1","2",
         "3","4","5","6","7","8","9","↑","↓","→","←"];
@@ -43,7 +44,7 @@
         document.body.style.backgroundColor = themeDetails.BG;
 
         // document.body.style.fontC = themeDetails.FG;
-        alert('Please press the '+to_click);
+        swal('Please press the '+to_click);
         
             for (i = 1; i<=100;i++)
                     {
@@ -70,8 +71,10 @@
                         count = count - 1;
                         var element = document. getElementById(clicked_id).style.visibility = 'hidden';;
                         if (count == 0){
-                            alert('Game over')
-                            window.location = './select_level.html';
+                            swal('Game over')
+                            .then((value) => {
+                                window.location = './select_level.html';
+                                });
                         }
                         // element.parentNode.removeChild(element);
                         }
@@ -79,8 +82,9 @@
 var timeleft = 300;
 var downloadTimer = setInterval(function(){
   if(timeleft <= 0){
-    alert('Time up');
-    location.href = "./select_level.html";
+    swal('Time up').then((value) => {
+        window.location = './select_level.html';
+        });
   } else {
     document.getElementById("countdown").innerHTML = timeleft + " seconds remaining";
   }
