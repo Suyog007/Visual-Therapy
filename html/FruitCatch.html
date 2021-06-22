@@ -31,6 +31,11 @@ body {
     width: 70px;
     position: absolute;
     cursor: pointer;
+    user-drag: none;
+user-select: none;
+-webkit-user-drag: none;
+-webkit-user-select: none;
+-ms-user-select: none;
 }
         </style>
 <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
@@ -48,8 +53,14 @@ let swal = require('sweetalert');
 var timeleft = 300;
 var score = 0;
 var downloadTimer = setInterval(function(){
+    if (timeleft <= 6)
+  {
+    var snd = new Audio("clock.wav");
+                            snd.play();
+
+  }
   if(timeleft <= 0){
-    swal('Time up.<br>Your score is '+String(score)).then((value) => {
+    swal('Time up.Your score is '+String(score)).then((value) => {
         setTimeout(function() {
                 location.href = './select_level.html';
 }, 3000);
@@ -77,6 +88,9 @@ num--;
 
 function fruitClick(event) {
 to_remove = "#"+String(event.id) +""
+    var snd = new Audio("fruit.wav");
+                            snd.play();
+
 $(to_remove).remove();
 score +=1;
 }
@@ -86,7 +100,7 @@ function makeFruit() {
 
 // Add fruit element
 counter = counter + 1;
-var fruitElement = $("<img class='fruit' id = "+String(counter)+" onclick = 'fruitClick(this)';/>");
+var fruitElement = $("<img class='fruit' id = "+String(counter)+" onclick = 'fruitClick(this)' draggable=false;/>");
 // document.getElementById('#1').style.backgroundColor = 'blue'
 
 // Add image source

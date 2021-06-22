@@ -12,9 +12,7 @@
 
   <div id="score">0</div>
   <canvas id="snakeboard" width="400" height="400"></canvas>
-  <div id="wrapper11">
-    <button id="btn2" type="button" class="button3">Restart</button>
-  </div>
+
   <style>
     #snakeboard {
         position: absolute;
@@ -95,9 +93,18 @@
   };
   // main function called repeatedly to keep the game running
   function main() {
+    document.addEventListener('keypress',spaceKeyPress);
+      function spaceKeyPress(e){
+        if (e.keyCode == 98) {
+            location.href = './select_level.html';
+        }
+        
+      }
 
     if (has_game_ended()) {
       snake_col = "#F00"
+      var snd = new Audio("wrong_click.wav");
+                            snd.play();
       swal('Game over')
 
       setTimeout(function() {
@@ -170,6 +177,7 @@
     const hitRightWall = snake[0].x > snakeboard.width - 10;
     const hitToptWall = snake[0].y < 0;
     const hitBottomWall = snake[0].y > snakeboard.height - 10;
+    
     return hitLeftWall || hitRightWall || hitToptWall || hitBottomWall
   }
 
@@ -184,6 +192,9 @@
     food_y = random_food(0, snakeboard.height - 10);
     // if the new food location is where the snake currently is, generate a new food location
     snake.forEach(function has_snake_eaten_food(part) {
+    var snd = new Audio("click.wav");
+                            snd.play();
+
       const has_eaten = part.x == food_x && part.y == food_y;
       if (has_eaten) gen_food();
     });
@@ -240,13 +251,7 @@
       snake.pop();
     }
   }
-  document.addEventListener('keypress',spaceKeyPress);
-      function spaceKeyPress(e){
-        if (e.keyCode == 98) {
-            location.href = './select_level.html';
-        }
-        
-      }
+
 </script>
 
 

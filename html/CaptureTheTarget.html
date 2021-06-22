@@ -56,6 +56,9 @@ let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
                     {
                         
                         var element = document.getElementById('A');
+    var snd = new Audio("click.wav");
+                            snd.play();
+
                         //element. parentNode. removeChild(element);
                           swal('Success !!')
                           element.innerHTML = randLetter()
@@ -110,6 +113,12 @@ function calcSpeed(prev, next) {
 }
 var timeleft = 300;
 var downloadTimer = setInterval(function(){
+  if (timeleft <= 6)
+  {
+    var snd = new Audio("clock.wav");
+                            snd.play();
+
+  }
   if(timeleft <= 0){
     swal('Time up');
     location.href = "./select_level.html";

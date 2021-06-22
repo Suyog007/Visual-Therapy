@@ -4,6 +4,44 @@
     <title>Letter Chart</title>
 
     <style>
+        .BackButton {
+      display: inline-block;
+      background-color: #7b38d8;
+      border-radius: 10px;
+      border: 4px double #cccccc;
+      color: #eeeeee;
+      text-align: center;
+      font-size: 28px;
+      padding: 20px;
+      width: 200px;
+      transition: all 0.4s;
+      cursor: pointer;
+      margin: 5px;
+    }
+    .BackButton .BackSpan {
+      cursor: pointer;
+      display: inline-block;
+      position: relative;
+      transition: 0.4s;
+    }
+    .BackButton .BackSpan:after {
+      content: '\00ab';
+      position: absolute;
+      opacity: 0;
+      top: 0;
+      left: -20px;
+      transition: 0.4s;
+    }
+    .BackButton:hover {
+      background-color: #f7c2f9;
+    }
+    .BackButton:hover .BackSpan {
+      padding-left: 25px;
+    }
+    .BackButton:hover .BackSpan:after {
+      opacity: 1;
+      left: 0;
+    }
         .button0 {
     position: absolute;
     top: 30%;
@@ -45,7 +83,12 @@
         <button id="btn1" class="button">Arrow</button>
         <button id="btn2" class = "button2">BDPQ</button>
     </div>
-
+    <div>
+        <button class="BackButton" onclick="location.href = './themePage.html'">
+            <!-- <button class="BackButton" onclick="window.history.go(-1); return false;"> -->
+          <span class="BackSpan">B.A.C.K</span>
+        </button>
+      </div>
         <script>window.$ = window.jQuery = require('jquery');
                 sessionStorage.setItem('chart', 'peripheral_chart');
                 document.getElementById("btn0").onclick = function () {

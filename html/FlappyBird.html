@@ -67,6 +67,8 @@ let swal = require('sweetalert');
           pillersArr.push(piller);
           intervalCount=0;
           score++;
+          var snd = new Audio("click.wav");
+                            snd.play();
           // if(pillersArr.length>10){
           //   pillersArr.pop();
           // }
@@ -144,6 +146,7 @@ let swal = require('sweetalert');
           if(bird.y-1<this.topHeight || bird.y+11*pixelSize>canvas.height-this.bottomHeight){
             if(bird.x+20*pixelSize>this.x && bird.x<this.x+this.width){
               this.highlighted=true;
+              
 //               alert('Game Over');
 //               console.log('Game Over !'+Math.floor(score/100));
 //               setTimeout(function() {
@@ -151,6 +154,8 @@ let swal = require('sweetalert');
 // }, 3000);
               
               //window.location.reload();
+              var snd = new Audio("wrong_click.wav");
+                            snd.play();
               return true;
             }
           }
@@ -312,6 +317,12 @@ let swal = require('sweetalert');
       
       var timeleft = 300;
 var downloadTimer = setInterval(function(){
+  if (timeleft <= 6)
+  {
+    var snd = new Audio("clock.wav");
+                            snd.play();
+
+  }
   if(timeleft <= 0){
     stop(animationFrame)
     swal('Time up');    

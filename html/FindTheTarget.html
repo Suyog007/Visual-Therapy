@@ -9,16 +9,19 @@
     <style>
         .letter_chart {
 		display: grid;
-		grid-template-columns: repeat(10, 1fr);
+		grid-template-columns: repeat(25, 1fr);
 		grid-template-rows: repeat(10, 1fr);
 		grid-gap: 0em;
         width: 98w;
         height: 98vh;
+        overflow-y: hidden;
+        overflow-x:hidden;
 	}
     .titlebtn{
         border: none;
  background:none;
  outline: none;
+
     }
     </style>
 </head>
@@ -30,6 +33,7 @@
 
         <script>
             let swal = require('sweetalert');
+
         function randLetter() {    
             var letters = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z","1","2",
         "3","4","5","6","7","8","9","↑","↓","→","←"];
@@ -37,8 +41,8 @@
             return letter
 
         }
-        var to_click = randLetter();
-        var count =0;
+        let to_click = randLetter();
+        let count =0;
         let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
         console.log(themeDetails)
         document.body.style.backgroundColor = themeDetails.BG;
@@ -46,28 +50,38 @@
         // document.body.style.fontC = themeDetails.FG;
         swal('Please press the '+to_click);
         
-            for (i = 1; i<=100;i++)
+            for (i = 1; i<=250;i++)
                     {
                         value = randLetter()
                         if (to_click == value)
                         {
                             count = count + 1;
                         }
-                document.write("<button id = "+('tbtn'+i) +" value="+value+" class = 'titlebtn' onclick='clicked(this)';>")
+                document.write("<button id = "+('tbtn'+i) +" width: 5px; value="+value+" class = 'titlebtn' onclick='clicked(this)';>")
                     var el = document.getElementById('tbtn'+i);
         font = sessionStorage.getItem('font')
-        el.style.fontSize = font;
+        el.style.fontSize =font;
         el.style.color = Array.isArray(themeDetails.FG) ? themeDetails.FG[Math.floor(Math.random() * themeDetails.FG.length)] :themeDetails.FG;
                     document.write(value)
         document.write("</button>")
                     }
+        
 
-                    function clicked(event)
+document.addEventListener('keypress',spaceKeyPress);
+      function spaceKeyPress(e){
+        if (e.keyCode == 98) {
+            location.href = './select_level.html';
+        }
+        
+      }
+      function clicked(event)
                     {
                         clicked_letter = event.value;
                         clicked_id = event.id;
                         if (clicked_letter == to_click)
                         {
+                            var snd = new Audio("click.wav");
+                            snd.play();
                         count = count - 1;
                         var element = document. getElementById(clicked_id).style.visibility = 'hidden';;
                         if (count == 0){
@@ -75,12 +89,24 @@
                             .then((value) => {
                                 window.location = './select_level.html';
                                 });
+
                         }
                         // element.parentNode.removeChild(element);
                         }
+                        else{
+          var snd = new Audio("wrong_click.wav");
+                            snd.play();
+
+        }
 }
 var timeleft = 300;
 var downloadTimer = setInterval(function(){
+    if (timeleft <= 6)
+  {
+    var snd = new Audio("clock.wav");
+                            snd.play();
+
+  }
   if(timeleft <= 0){
     swal('Time up').then((value) => {
         window.location = './select_level.html';
@@ -91,6 +117,7 @@ var downloadTimer = setInterval(function(){
   timeleft -= 1;
 }, 1000);
   
+
       </script>
 
 <div id="countdown" style="position:absolute; top:20px; left:30px;color:red;"></div>

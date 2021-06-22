@@ -50,7 +50,13 @@ div#four {
     <div id = "letter" class="letter_chart">
 
     <script>
+        document.addEventListener('keypress',spaceKeyPress);
+      function spaceKeyPress(e){
+        if (e.keyCode == 98) {
+            location.href = '../../LetterChart.html';
+        }
         
+      }
         var el = document.getElementById('letter');
         let gameConfig = JSON.parse(sessionStorage.getItem("gameConfig"));
         el.style.fontSize = gameConfig.font;

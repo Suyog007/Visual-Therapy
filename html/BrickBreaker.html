@@ -225,10 +225,14 @@ Ball.prototype.updateBall=function(playerObj){
         this.yDirSpeed=-this.yDirSpeed;
         this.y+=this.yDirSpeed;
         this.xDirSpeed+=Math.floor(playerObj.xDirSpeed/3)+1;
+        var snd = new Audio("ping.mp3");
+                            snd.play();
     }
     
     //Check if ball miss to hit the player
     if((this.x+this.radius< playerObj.x || (this.x+this.radius)>(playerObj.x+playerObj.width)) && this.y+this.radius>HEIGHT){
+        var snd = new Audio("wrong_click.wav");
+                            snd.play();
         playerObj.lifeCount--;
         // if(playerObj.lifeCount<=0){
         //     // alert('Game Over')
@@ -247,7 +251,10 @@ Ball.prototype.updateBall=function(playerObj){
 
 //function to check the collison
 function isBallhitsBlock(ball, block){
+    
     if(ball.x+ball.radius>block.x && (ball.x-ball.radius<(block.x+block.width)) && ball.y+ball.radius>block.y && ball.y-ball.radius<(block.y+block.height)){
+        var snd = new Audio("click.wav");
+                            snd.play();
         return true;
     }else {
         false;
@@ -284,6 +291,12 @@ function gameLoop(){
 
 var timeleft = 300;
 var downloadTimer = setInterval(function(){
+    if (timeleft <= 6)
+  {
+    var snd = new Audio("clock.wav");
+                            snd.play();
+
+  }
   if(timeleft <= 0){
     swal('Time up');
     setTimeout(function() {

@@ -127,6 +127,8 @@ if(p1_ball_distance <= 0){
     destinationY = canvas.height;
     dxb = (destinationX-ball.x)/300;
     dyb = (destinationY-ball.y)/300 ;
+    var snd = new Audio("wrong_click.wav");
+                            snd.play();
 }
 
 }
@@ -153,12 +155,20 @@ if(p1_ball_distance < 0){
     destinationY = canvas.height;
     dxb = (destinationX-ball.x)/300;
     dyb = (destinationY-ball.y)/300 ;
+    var snd = new Audio("goalie.wav");
+                            snd.play();
     //alert('Player win')
 }
 
 }
-var timeleft = 60;
+var timeleft = 300;
 var downloadTimer = setInterval(function(){
+    if (timeleft <= 6)
+  {
+    var snd = new Audio("clock.wav");
+                            snd.play();
+
+  }
   if(timeleft <= 0){
     swal('Time up. Your score is '+String(score_count));
     
@@ -178,6 +188,7 @@ cir2.xVel = -dx;
 cir2.yVel = -dy;
 cir1.xVel = dx;
 cir1.yVel = dy;
+
 }
 
 function getDistance(x1,y1,x2,y2){
@@ -212,6 +223,7 @@ if(ball.x + ball.size > canvas.width){
 if(ball.y > 150 && ball.y < 350){
     player1.score++;
     // alert('Game over')
+    
     reset();
     return;
 }

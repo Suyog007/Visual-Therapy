@@ -46,6 +46,14 @@ a {
 </body>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/modernizr/2.8.3/modernizr.min.js"></script>
 <script>
+
+  document.addEventListener('keypress',spaceKeyPress);
+      function spaceKeyPress(e){
+        if (e.keyCode == 98) {
+            location.href = './select_level.html';
+        }
+        
+      }
 let gameConfig = JSON.parse(sessionStorage.getItem("gameConfig"));
 let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
 document.body.style.backgroundColor = themeDetails.BG;
@@ -1331,13 +1339,6 @@ var el = document.getElementById("pacman");
       "(firefox 3.6+, Chrome 4+, Opera 10+ and Safari 4+)</small>";
   }
 
-  document.addEventListener('keypress',spaceKeyPress);
-      function spaceKeyPress(e){
-        if (e.keyCode == 98) {
-            location.href = './select_level.html';
-        }
-        
-      }
 
 </script>
 </html>
