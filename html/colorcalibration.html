@@ -7,15 +7,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="../js/jquery.js"></script>
     <title>Calibrate</title>
+    <style>
+        
+    </style>
 </head>
 
 <body>
     <h1>Calibrate your color</h1>
-    <div class="colors">
+    <div id="colors">
 
     </div>
     <script>
-        var themeJson = require('./colors.json');
+        var colorJson = require('./colors.json');
+        var colorsElem = document.getElementById("colors");
+        colorJson.forEach(element => {
+           var colorName = element.name;
+           var colorArr = element.colors;
+           var tempHtml = `<div class="color"><div id="color-${colorName}" data-color="${colorArr[0]}" style="background-color:${colorArr[0]};">${colorName}</div>`;
+           tempHtml += `<div class="colorSelections">`
+            colorArr.forEach(col => {
+                tempHtml += `<div class="colorSelection" data-color="${col}" data-parent="color-${colorName}" style="background-color: ${col}"></div>`;
+            });
+            tempHtml += `</div></div>`; 
+           colorsElem.innerHTML = colorsElem.innerHTML + tempHtml;
+        });
+
         const fs = require('fs');
         document.addEventListener("DOMContentLoaded", function() {
             const content = fs.readFile('colordata', {encoding:'utf8', flag:'r'},

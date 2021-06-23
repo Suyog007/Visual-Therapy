@@ -70,7 +70,7 @@
                 else{
                     console.log(data);
                     localStorage.setItem("inchData", data);
-                    window.location = "../index.html";
+                    window.location = "./colorcalibration.html";
                 }
             });
         });
@@ -96,7 +96,7 @@
             let inchPixel = slider.value * 2;
             fs.writeFileSync('inchData', inchPixel, "utf-8");
             localStorage.setItem("inchData", inchPixel);
-            window.location = "../index.html";
+            window.location = "./colorcalibration.html";
         }
     </script>
 </body>
