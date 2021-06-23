@@ -226,6 +226,10 @@
         "PeripheralChart":{
             "FG": "#000000",
             "BG": "#FFFFFF"
+        },
+        "BarChart":{
+            "FG": "#000000",
+            "BG": "#FFFFFF"
         }
     }
 }

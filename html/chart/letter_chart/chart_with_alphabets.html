@@ -84,7 +84,7 @@ div#four {
     }
 
 
-    if (sessionStorage.getItem('chart') == 'bar_reader')
+    if (sessionStorage.getItem('chart') == 'BarChart')
     {
         var redcolor = 0
         var bluecolor = 0
@@ -125,27 +125,77 @@ div#four {
                 }
         }
         //dsfdsfsdfsdf 
-         if (sessionStorage.getItem('chart') == 'saccadic_chart')
+         if (sessionStorage.getItem('chart') == 'SaccadicChart')
         {
-            for (i = 1; i<=100;i++)
-                {
-                      
-            document.write("<p>")
-                document.write(randLetter())
-                document.write("</p>")
+            console.log('ahah')
+            location.href = "./saccadic_chart.html";
+            // document.write('<div style ="position:relative;right:0px;float:right;color:blue;background:red;">')
+            // document.write("<table>")
+            //     for (i = 0; i<5; i++){
+            //     document.write("<tr>")
+            //         document.write("<td>"+ randLetter()+ "</td>")
+            //         document.write("<td>"+ randLetter()+ "</td>")
+            //         document.write("<td>"+ randLetter()+ "</td>")
+            //         document.write("<td>"+ randLetter()+ "</td>")
+            //         document.write("<td>"+ randLetter()+ "</td>")
+            //     document.write("</tr>")
+                
 
-                if (i % 5 == 0)
-                    {
-                        console.log(i)
-                        document.write("<br>") 
-                        document.write(randLetter())
+            //     }
+            //     document.write("</table>")
+            //     document.write("</div>")
+            //     document.write('<div>')
 
-                    } 
+            //     document.write('<table style="float: left;>')
+            //     for (i = 0; i<5; i++){
+            //     document.write("<tr>")
+            //         document.write("<td>"+ randLetter()+ "</td>")
+            //         document.write("<td>"+ randLetter()+ "</td>")
+            //         document.write("<td>"+ randLetter()+ "</td>")
+            //         document.write("<td>"+ randLetter()+ "</td>")
+            //         document.write("<td>"+ randLetter()+ "</td>")
 
-    
+            //     document.write("</tr>")
+                
 
-                }
-    }
+            //     }
+            //     document.write("</table>")
+            //     document.write("</div>")
+
+
+                // document.write("<table align = 'right'>")
+                // for (i = 0; i<5; i++){
+                // document.write("<tr>")
+                //     document.write("<td>"+ randLetter()+ "</td>")
+                //     document.write("<td>"+ randLetter()+ "</td>")
+                //     document.write("<td>"+ randLetter()+ "</td>")
+                //     document.write("<td>"+ randLetter()+ "</td>")
+                //     document.write("<td>"+ randLetter()+ "</td>")
+
+                // document.write("</tr>")
+                
+
+                // }
+                // document.write("</table>")
+
+
+                // document.write("<table>")
+                // for (i = 0; i<5; i++){
+                // document.write("<tr>")
+                //     document.write("<td>"+ randLetter()+ "</td>")
+                //     document.write("<td>"+ randLetter()+ "</td>")
+                //     document.write("<td>"+ randLetter()+ "</td>")
+                //     document.write("<td>"+ randLetter()+ "</td>")
+                //     document.write("<td>"+ randLetter()+ "</td>")
+
+                // document.write("</tr>")
+                
+
+                // }
+                // document.write("</table>")
+
+
+        }
 
     if (sessionStorage.getItem('chart') == 'peripheral_chart')
         {
