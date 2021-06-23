@@ -1,0 +1,120 @@
+<head>
+    <style>
+        html, body { height: 100%; padding: 0; margin: 0; }
+div { width: 50%; height: 50%; float: left; }
+
+
+    </style>
+</head>
+<script>
+    
+
+    let gameConfig = JSON.parse(sessionStorage.getItem("gameConfig"));
+    
+    console.log(gameConfig.font);
+function randLetter() {
+    if (sessionStorage.getItem('key') == "letter"){
+
+    var letters = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z","1","2",
+"3","4","5","6","7","8","9"];}
+if (sessionStorage.getItem('key') == "bdpq"){
+    var letters = ["b","d","p","q"]
+}
+if (sessionStorage.getItem('key') == "arrow"){
+    var letters = ["↑","↓","→","←"]
+}
+    var letter = letters[Math.floor(Math.random() * letters.length)];
+    return letter
+}
+</script>
+<div id="div1">
+    <script>
+    document.write("<table id = '1' >")
+            for (i = 0; i<5; i++){
+            document.write("<tr>")
+                document.write("<td>"+ randLetter()+ "</td>")
+                document.write("<td>"+ randLetter()+ "</td>")
+                document.write("<td>"+ randLetter()+ "</td>")
+                document.write("<td>"+ randLetter()+ "</td>")
+                document.write("<td>"+ randLetter()+ "</td>")
+            document.write("</tr>")
+            
+
+            }
+            document.write("</table>")
+    </script>
+</div>
+<div id="div2">
+    <script>
+
+document.write("<table id = '2' style='float:right;'>")
+            for (i = 0; i<5; i++){
+            document.write("<tr>")
+                document.write("<td>"+ randLetter()+ "</td>")
+                document.write("<td>"+ randLetter()+ "</td>")
+                document.write("<td>"+ randLetter()+ "</td>")
+                document.write("<td>"+ randLetter()+ "</td>")
+                document.write("<td>"+ randLetter()+ "</td>")
+            document.write("</tr>")
+            
+
+            }
+            document.write("</table>")
+        </script>
+</div>
+<div id="div3">
+    <script>
+        document.write("<table id = '3'>")
+            for (i = 0; i<5; i++){
+            document.write("<tr>")
+                document.write("<td>"+ randLetter()+ "</td>")
+                document.write("<td>"+ randLetter()+ "</td>")
+                document.write("<td>"+ randLetter()+ "</td>")
+                document.write("<td>"+ randLetter()+ "</td>")
+                document.write("<td>"+ randLetter()+ "</td>")
+            document.write("</tr>")
+            
+
+            }
+            document.write("</table>")
+    </script>
+</div>
+<div id="div4">
+    <script>
+        document.write("<table id = '4' style='float:right;'>")
+            for (i = 0; i<5; i++){
+            document.write("<tr>")
+                document.write("<td>"+ randLetter()+ "</td>")
+                document.write("<td>"+ randLetter()+ "</td>")
+                document.write("<td>"+ randLetter()+ "</td>")
+                document.write("<td>"+ randLetter()+ "</td>")
+                document.write("<td>"+ randLetter()+ "</td>")
+            document.write("</tr>")
+            
+
+            }
+            document.write("</table>")
+    </script>
+</div>
+<script>
+    var el = document.getElementById('1');
+    var el2 = document.getElementById('2');
+    var el3 = document.getElementById('3');
+    var el4 = document.getElementById('4');
+    el.style.fontSize = gameConfig.font;
+    el.style.borderSpacing = "40 0px";
+    el2.style.fontSize = gameConfig.font;
+    el2.style.borderSpacing = "40 0px";
+    el3.style.fontSize = gameConfig.font;
+    el3.style.borderSpacing = "40 0px";
+    el4.style.fontSize = gameConfig.font;
+    el4.style.borderSpacing = "40 0px";
+
+document.addEventListener('keypress',spaceKeyPress);
+      function spaceKeyPress(e){
+        if (e.keyCode == 98) {
+            location.href = '../../LetterChart.html';
+        }
+        
+      }
+</script>
