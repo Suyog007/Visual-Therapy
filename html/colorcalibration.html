@@ -101,7 +101,7 @@
                     try{
                         var detail = JSON.parse(data);
                         detail.forEach(function(elem){
-                            sessionStorage.setItem(Object.keys(elem)[0], elem(Object.keys(elem)[0]));
+                            sessionStorage.setItem(Object.keys(elem)[0], elem[Object.keys(elem)[0]]);
                         });
                         window.location = "../index.html";
                     }
