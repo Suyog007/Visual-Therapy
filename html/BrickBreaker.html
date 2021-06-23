@@ -145,6 +145,10 @@ function displayBlock(){
         if(isBallhitsBlock(ball,b) && b.isShow){
             ball.yDirSpeed=-ball.yDirSpeed;
             b.isShow=false;
+            var snd = new Audio("click.wav");
+                            snd.play();
+                            win_count += 1;
+
             numObBlocksHit++;
             if(numObBlocksHit==(numBlockCol-1)*numBlockRow){
                isLevelCompleted=true; 
@@ -262,9 +266,7 @@ Ball.prototype.updateBall=function(playerObj){
 function isBallhitsBlock(ball, block){
     
     if(ball.x+ball.radius>block.x && (ball.x-ball.radius<(block.x+block.width)) && ball.y+ball.radius>block.y && ball.y-ball.radius<(block.y+block.height)){
-        var snd = new Audio("click.wav");
-                            snd.play();
-        win_count += 1;
+        
         return true;
     }else {
         false;
