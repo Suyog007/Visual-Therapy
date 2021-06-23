@@ -27,6 +27,7 @@
   <body>
     <script>
 let swal = require('sweetalert');
+let win_count = 0;
 let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
         console.log(themeDetails)
         document.body.style.backgroundColor = themeDetails.BG;
@@ -141,6 +142,7 @@ let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
         if (event.value == to_click) {
           var snd = new Audio("click.wav");
                             snd.play();
+          win_count += 1;
 
           to_click = randLetter();
           swal("please click " + to_click);
@@ -211,7 +213,7 @@ var downloadTimer = setInterval(function(){
 
   }
   if(timeleft <= 0){
-    swal('Time up').then((value) => {
+    swal('Time up. You clicked '+win_count + ' characters.').then((value) => {
       sessionStorage.setItem('key','FollowTheLetters')
       location.href = "./select_level.html";
       // window.location = './select_level.html';
