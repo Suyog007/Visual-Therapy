@@ -8,12 +8,49 @@
     <script src="../js/jquery.js"></script>
     <title>Calibrate</title>
     <style>
-        
+        body{
+            background-color: white;
+        }
+
+        #title{
+            font-size: 30px;
+            text-align: center;
+            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+        }
+
+        #colors{
+            display: flex;
+            height: 400px;
+        }
+        .color{
+            text-align: center;
+            flex-grow: 1;
+            font-size: 5em;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .colordiv{
+            height: 400px;
+            border: 5px solid white;
+            border-radius: 2px;
+        }
+        .colorSelections{
+            height: 50px;
+            display: flex;
+            border: 5px solid white;
+            border-radius: 2px;
+        }
+        .colorSelection{
+            height: 100%;
+            flex-grow: 1;
+            border: 2px solid white;
+            flex-wrap: wrap;
+            cursor: pointer;
+        }
     </style>
 </head>
 
 <body>
-    <h1>Calibrate your color</h1>
+    <h1 id="title">Calibrate your color</h1>
     <div id="colors">
 
     </div>
@@ -23,13 +60,24 @@
         colorJson.forEach(element => {
            var colorName = element.name;
            var colorArr = element.colors;
-           var tempHtml = `<div class="color"><div id="color-${colorName}" data-color="${colorArr[0]}" style="background-color:${colorArr[0]};">${colorName}</div>`;
+           var tempHtml = `<div class="color">${colorName}<div id="color-${colorName}" class="colordiv" data-color="${colorArr[0]}" style="background-color:${colorArr[0]};"></div>`;
            tempHtml += `<div class="colorSelections">`
             colorArr.forEach(col => {
                 tempHtml += `<div class="colorSelection" data-color="${col}" data-parent="color-${colorName}" style="background-color: ${col}"></div>`;
             });
             tempHtml += `</div></div>`; 
            colorsElem.innerHTML = colorsElem.innerHTML + tempHtml;
+        });
+
+        var buttonClickEvent = function(){
+            var parentId = this.getAttribute("data-parent");
+            var color = this.getAttribute("data-color");
+            document.getElementById(`${parentId}`).style.background = color;
+        }
+
+        var buttons = document.getElementsByClassName("colorSelection");
+        Array.from(buttons).forEach(function(elem){
+            elem.addEventListener('click', buttonClickEvent);
         });
 
         const fs = require('fs');
