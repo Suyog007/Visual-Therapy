@@ -81,7 +81,7 @@ this.size = 15;
 function Player(x,y){
 this.x = x;
 this.y = y;
-this.size = 20;
+this.size = 35;
 this.xVel = 0;
 this.yVel = 0;
 this.score = 0;
@@ -398,7 +398,10 @@ var image2 = new Image();
 c.beginPath();
 c.arc(player1.x,player1.y,player1.size,0,Math.PI*2);
 c.fill();
-
+c.font = '20pt Calibri';
+c.fillStyle = 'white';
+    c.textAlign = 'center';
+    c.fillText('G', player1.x, player1.y+3);
 c.closePath();
 }
 
