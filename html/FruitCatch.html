@@ -81,12 +81,12 @@ window.onload = function startGame() {
 document.body.style.background = themeDetails.BG;
 if (themeDetails.BG == "#FFFFFF")
 {
-    document.body.style.backgroundImage = "url('https://i.pinimg.com/originals/d0/2b/f0/d02bf0cdec5ed21de839e0e22a4b8342.jpg')"
+    document.body.style.backgroundImage = "url('../images/fruit_catch/fruit_bg.jpg')"
 
 }
 else
 {
-document.body.style.backgroundImage = "url('https://wallpapercave.com/wp/wp5077878.jpg')"
+document.body.style.backgroundImage = "url('../images/fruit_catch/fruit_bg_black.png')"
 }
    var num = 5;
 while (num > 0) {
@@ -114,8 +114,21 @@ var fruitElement = $("<img class='fruit' id = "+String(counter)+" onclick = 'fru
 // document.getElementById('#1').style.backgroundColor = 'blue'
 
 // Add image source
-fruitElement.attr("src", "https://www.emojibase.com/resources/img/emojis/apple/x1f34d.png.pagespeed.ic.8rtDbOLo72.png");
+themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
+if (themeDetails.Fruit == "#000000" & themeDetails.BG == "#FFFFFF" )
+{
+    console.log('hi')
+    fruitElement.attr("src", "../images/fruit_catch/fruit_black.png");
 
+}
+if (themeDetails.Fruit == "#FF0000")
+{
+fruitElement.attr("src", "../images/fruit_catch/red_apple.png");
+}
+if (themeDetails.Fruit == "#0000FF"){
+    fruitElement.attr("src", "../images/fruit_catch/blue_apple.png");
+
+}
 // Add fruit element to the screen
 $(".game-container").append(fruitElement);
 // Generate random number for x position
