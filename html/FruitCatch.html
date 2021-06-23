@@ -49,6 +49,7 @@ user-select: none;
 
 </div>
     <script>
+
 let swal = require('sweetalert');
 var timeleft = 300;
 var score = 0;
@@ -78,6 +79,15 @@ window.onload = function startGame() {
     let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
 
 document.body.style.background = themeDetails.BG;
+if (themeDetails.BG == "#FFFFFF")
+{
+    document.body.style.backgroundImage = "url('https://i.pinimg.com/originals/d0/2b/f0/d02bf0cdec5ed21de839e0e22a4b8342.jpg')"
+
+}
+else
+{
+document.body.style.backgroundImage = "url('https://wallpapercave.com/wp/wp5077878.jpg')"
+}
    var num = 5;
 while (num > 0) {
 makeFruit();

@@ -21,6 +21,7 @@ border: none;
     <body>
       <script>
 let swal = require('sweetalert');
+let win_count = 0;
 let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
         console.log(themeDetails)
         document.body.style.backgroundColor = themeDetails.BG;
@@ -58,6 +59,7 @@ let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
                         var element = document.getElementById('A');
     var snd = new Audio("click.wav");
                             snd.play();
+                            win_count += 1;
 
                         //element. parentNode. removeChild(element);
                           swal('Success !!')
@@ -120,7 +122,7 @@ var downloadTimer = setInterval(function(){
 
   }
   if(timeleft <= 0){
-    swal('Time up');
+    swal('Time up. You clicked '+win_count + ' characters.');
     location.href = "./select_level.html";
   } else {
     document.getElementById("countdown").innerHTML = timeleft + " seconds remaining";

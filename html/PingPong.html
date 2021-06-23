@@ -43,6 +43,15 @@ let swal = require('sweetalert');
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
     canvas.style.background = themeDetails.BG;
+    if (themeDetails.BG == "#FFFFFF")
+{
+    canvas.style.backgroundImage = "url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVHDpZ-_EyaAP5Vs4o5u-7V5cnT4gX5lVI_A&usqp=CAU')"
+
+}
+else
+{
+canvas.style.backgroundImage = "url('https://www.fireworks-videos.com/wp-content/uploads/2020/02/background_stars-and-sky_2160p.jpg')"
+}
     const context = canvas.getContext('2d');
     var animationFrame=null;
     var bradius = 12,
@@ -178,8 +187,7 @@ let swal = require('sweetalert');
         if (this.y - this.radius < 0 || this.y + this.radius > HEIGHT) { //point is scored by either computer or player
             var snd = new Audio("wrong_click.wav");
                             snd.play();
-            if (this.y < 0) {
-                console.log('Player wins !');
+            if (this.y - this.radius< 0) {
                 win_count +=1;
             } else if (this.y + this.radius > HEIGHT) {
                 // alert('Game over')
@@ -315,7 +323,7 @@ var downloadTimer = setInterval(function(){
   }
   if(timeleft <= 0){
       stop(animationFrame)
-    swal('Time up.');
+    swal('Time up.You won '+win_count+' games.');
     document.body.style.backgroundColor = "#AA0000";
     setTimeout(function() {
                 location.href = './select_level.html';
