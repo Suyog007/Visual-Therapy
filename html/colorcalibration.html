@@ -5,7 +5,6 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="../js/jquery.js"></script>
     <title>Calibrate</title>
     <style>
         body{
@@ -46,11 +45,21 @@
             flex-wrap: wrap;
             cursor: pointer;
         }
+
+        #Continue{
+            background-color: thistle;
+            border: none;
+            font-size: 30px;
+            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            padding: 10px;
+            color: black;
+        }
     </style>
 </head>
 
 <body>
     <h1 id="title">Calibrate your color</h1>
+    <button type="button" id="Continue">Save</button>
     <div id="colors">
 
     </div>
@@ -60,7 +69,7 @@
         colorJson.forEach(element => {
            var colorName = element.name;
            var colorArr = element.colors;
-           var tempHtml = `<div class="color">${colorName}<div id="color-${colorName}" class="colordiv" data-color="${colorArr[0]}" style="background-color:${colorArr[0]};"></div>`;
+           var tempHtml = `<div class="color">${colorName}<div id="color-${colorName}" data-colorname="${colorName}" class="colordiv" data-color="${colorArr[0]}" style="background-color:${colorArr[0]};"></div>`;
            tempHtml += `<div class="colorSelections">`
             colorArr.forEach(col => {
                 tempHtml += `<div class="colorSelection" data-color="${col}" data-parent="color-${colorName}" style="background-color: ${col}"></div>`;
@@ -73,6 +82,7 @@
             var parentId = this.getAttribute("data-parent");
             var color = this.getAttribute("data-color");
             document.getElementById(`${parentId}`).style.background = color;
+            document.getElementById(`${parentId}`).setAttribute("data-color", color);
         }
 
         var buttons = document.getElementsByClassName("colorSelection");
@@ -88,9 +98,29 @@
                     console.log(err);
                 }
                 else{
-                    console.log(data);
+                    try{
+                        var detail = JSON.parse(data);
+                        detail.forEach(function(elem){
+                            sessionStorage.setItem(Object.keys(elem)[0], elem(Object.keys(elem)[0]));
+                        });
+                        window.location = "../index.html";
+                    }
+                    catch(err){
+                        console.log(err);
+                    }
                 }
             });
+        });
+        document.getElementById("Continue").addEventListener('click', function(e){
+            var colors = document.getElementsByClassName("colordiv");
+            var arr = [];
+            Array.from(colors).forEach(function(elem){
+                var colorName = elem.getAttribute("data-colorname");
+                var colorValue = elem.getAttribute("data-color");
+                arr.push({colorName: colorValue});
+                sessionStorage.setItem(colorName, colorValue);
+            });
+            fs.writeFileSync('colordata', JSON.stringify(arr), "utf-8");
         });
     </script>
 </body>
