@@ -6,10 +6,12 @@
     "PeripheralChart":[{"font":"185px"},{"font":"75px"},{"font":"65px"}],
     "find":[{"font":"85px"},{"font":"75px"},{"font":"65px"}],
     "CaptureTheTarget":[{"font":"5085px","speed":0.2},{"font":"75px","speed":0.5},{"font":"65px","speed":0.3}],
+    "FlipTheLetter":[{"font":"85px"},{"font":"75px"},{"font":"20px"}],
 
     "FollowTheLetters":[{"font":"585px","speed":0.2},{"font":"75px","speed":0.5},{"font":"20px","speed":1}],
     "letter":[{"font":"85px","speed":0.2},{"font":"75px","speed":0.5},{"font":"20","speed":0.9}],
     "Saccade":[{"font":"85px","speed":0.2},{"font":"75px","speed":0.5},{"font":"20","speed":0.9}],
+    
     "pursuits":[{"font":"85px","speed":0.2},{"font":"75px","speed":0.5},{"font":"20","speed":0.9}],
     "BrickBreaker":[{"width_paddle":20,"number":7,"speed":1},{"width_paddle":"100","number":"12","speed":8},{"width_paddle":50,"number":15,"speed":10}],
     "FlappyBird":[{"speed":6,"bird_size":6},{"speed":8,"bird_size":5},{"speed":10,"bird_size":4}],
