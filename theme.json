@@ -208,10 +208,6 @@
             "Ball": "#0000FF",
             "BG": "#000000",
             "Line": "#0000FF" 
-        },
-        "BarReaderChart":{
-            "FG": "#000000",
-            "BG": "#FFFFFF"
         }
     },
     "Charts":{
