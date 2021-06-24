@@ -12,7 +12,7 @@ $(function(){
             isError = validatePassword(userinfo.username,userinfo.password);
             if(isError){
                 localStorage.setItem("userData", userinfo);
-                window.location = "html/themePage.html";
+                window.location = "html/mainPage.html";
             }
         }
     });
