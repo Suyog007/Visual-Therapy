@@ -28,6 +28,7 @@
 </div>
 
     
+<script src="../js/utilities.js"></script>
 <script type="text/javascript">
 let swal = require('sweetalert');
     let gameConfig = JSON.parse(sessionStorage.getItem("gameConfig"));
@@ -42,8 +43,8 @@ let swal = require('sweetalert');
         HEIGHT = screen.height-75;
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
-    canvas.style.background = themeDetails.BG;
-    if (themeDetails.BG == "#FFFFFF")
+    canvas.style.background = getColor(themeDetails.BG);
+    if (getColor(themeDetails.BG) == "#FFFFFF")
 {
     canvas.style.backgroundImage = "url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVHDpZ-_EyaAP5Vs4o5u-7V5cnT4gX5lVI_A&usqp=CAU')"
 
@@ -100,7 +101,7 @@ canvas.style.backgroundImage = "url('https://www.fireworks-videos.com/wp-content
 
     Paddle.prototype.render = function() {
         context.beginPath();
-        context.fillStyle = themeDetails.Paddle;
+        context.fillStyle = getColor(themeDetails.Paddle);
         context.fillRect(this.x, this.y, this.width, this.height);
         context.closePath();
     };
@@ -169,7 +170,7 @@ canvas.style.backgroundImage = "url('https://www.fireworks-videos.com/wp-content
     }
     Ball.prototype.render = function() {
         context.beginPath();
-        context.fillStyle = themeDetails.Ball;
+        context.fillStyle = getColor(themeDetails.Ball);
         context.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
         context.fill();
         context.closePath();

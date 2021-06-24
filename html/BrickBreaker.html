@@ -36,6 +36,7 @@
             <div>
             </div>
         </div>  
+        <script src="../js/utilities.js"></script>
          <script type="text/javascript" >
          let win_count = 0;
          let swal = require('sweetalert');
@@ -51,8 +52,8 @@ const WIDTH=window.innerWidth,
 
 canvas.width=WIDTH;
 canvas.height=HEIGHT;
-canvas.style.background= themeDetails.BG;
-if (themeDetails.BG == "#FFFFFF")
+canvas.style.background= getColor(themeDetails.BG);
+if (getColor(themeDetails.BG) == "#FFFFFF")
 {
     canvas.style.backgroundImage = "url('https://ak.picdn.net/shutterstock/videos/1007122303/thumb/1.jpg?ip=x480')"
 
@@ -161,7 +162,7 @@ function displayBlock(){
         if(b.isShow){
             context.beginPath();
             // context.fillStyle= '#e83030';
-            context.fillStyle = themeDetails.Paddle;
+            context.fillStyle = getColor(themeDetails.Paddle);
             context.fillRect(b.x, b.y, b.width,b.height);
             context.closePath();
         }
@@ -181,7 +182,7 @@ function Player(x, y, width, height){
 Player.prototype.drawPlayer=function(){
     context.beginPath();
     // context.fillStyle='#27d739';
-    context.fillStyle = themeDetails.Paddle;
+    context.fillStyle = getColor(themeDetails.Paddle);
         context.fillRect(this.x, this.y, this.width,this.height);
     context.closePath();
 };
@@ -213,7 +214,7 @@ function Ball(x, y, radius){
 Ball.prototype.drawBall=function(){
     context.beginPath();
     // context.fillStyle='#e3f245';
-    context.fillStyle = themeDetails.Ball;
+    context.fillStyle = getColor(themeDetails.Ball);
     context.arc(this.x, this.y, this.radius,0,2*Math.PI);
     context.fill();
     context.closePath();

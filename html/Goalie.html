@@ -17,6 +17,7 @@
     </body>
 </html>
 
+<script src="../js/utilities.js"></script>
 <script>
     let swal = require('sweetalert');
 let gameConfig = JSON.parse(sessionStorage.getItem("gameConfig"));
@@ -372,7 +373,7 @@ rightDown = true;
 function renderBall(){
 c.save();
 c.beginPath();
-c.fillStyle = themeDetails.Ball;
+c.fillStyle = getColor(themeDetails.Ball);
 c.arc(ball.x,ball.y,ball.size,0,Math.PI*2);
 c.fill();
 c.closePath();
@@ -393,7 +394,7 @@ function draw() {
 
 function renderPlayers(){
 c.save();
-c.fillStyle = themeDetails.Goalie;
+c.fillStyle = getColor(themeDetails.Goalie);
 var image2 = new Image();
 c.beginPath();
 c.arc(player1.x,player1.y,player1.size,0,Math.PI*2);
@@ -407,7 +408,7 @@ c.save();
 c.beginPath();
 c.moveTo(goalPost.x,goalPost.y);
 c.lineTo((goalPost.x)+goalPost.size,goalPost.y);
-c.strokeStyle = themeDetails.Post;
+c.strokeStyle = getColor(themeDetails.Post);
 c.lineWidth = 10;
 c.stroke();
 c.closePath();
@@ -415,12 +416,12 @@ c.closePath();
 
 function renderBackground(){
 c.save();
-c.fillStyle = themeDetails.BG;
+c.fillStyle = getColor(themeDetails.BG);
 c.fillRect(0,0,canvas.width,canvas.height);
 c.font = "30px Arial";
-c.fillStyle = themeDetails.Goalie;
+c.fillStyle = getColor(themeDetails.Goalie);
 // c.fillText(`Balls Remaining ${ballsCount}`, 30, 30);
-c.strokeStyle = themeDetails.Line;
+c.strokeStyle = getColor(themeDetails.Line);
 c.beginPath();
 c.moveTo(goalPost.x - 20, canvas.height);
 c.lineTo(goalPost.x - 20, canvas.height/2);

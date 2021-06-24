@@ -55,59 +55,59 @@
     "MFBF":{
         "Left":{
             "FindTheTarget": {
-                "FG": "#0000FF",
+                "FG": "Blue",
                 "BG": "#000000"
             },
             "FollowTheLetters": {
-                "FG": "#0000FF",
+                "FG": "Blue",
                 "BG": "#000000"
             },
             "FruitCatch": {
-                "Fruit": "#0000FF",
+                "Fruit": "Blue",
                 "BG": "#000000"
             
             },
             "CaptureTheTarget": {
-                "FG": "#0000FF",
+                "FG": "Blue",
                 "BG": "#000000"
             },
             "PingPong": {
-                "Ball": "#0000FF",
-                "Paddle": "#0000FF",
+                "Ball": "Blue",
+                "Paddle": "Blue",
                 "BG": "#000000"
             },
             "BrickBreaker": {
-                "Ball": "#0000FF",
-                "Paddle": "#0000FF",
+                "Ball": "Blue",
+                "Paddle": "Blue",
                 "BG": "#000000"
             },
             "FlappyBird":{
-                "Bird": "#0000FF",
-                "Obstacle": "#0000FF",
+                "Bird": "Blue",
+                "Obstacle": "Blue",
                 "BG": "#000000"
             },
             "Snake": {
-                "Snake": "#0000FF",
-                "Frog": "#0000FF",
+                "Snake": "Blue",
+                "Frog": "Blue",
                 "BG": "#000000"
             },
             "Pacman": {
-                "Man": "#0000FF",
-                "Enemy": "#0000FF",
-                "Maze": "#0000FF",
-                "Food": "#0000FF",
+                "Man": "Blue",
+                "Enemy": "Blue",
+                "Maze": "Blue",
+                "Food": "Blue",
                 "BG": "#000000"
             },
             "Goalie": {
-                "Goalie": "#0000FF",
-                "Ball": "#0000FF",
+                "Goalie": "Blue",
+                "Ball": "Blue",
                 "BG": "#000000",
-                "Line": "#0000FF" 
+                "Line": "Blue" 
             }
         },
         "Right":{
             "FindTheTarget": {
-                "FG": "#FF0000",
+                "FG": "Red",
                 "BG": "#000000"
             },
             "FollowTheLetters": {
@@ -115,52 +115,52 @@
                 "BG": "#000000"
             },
             "CaptureTheTarget": {
-                "FG": "#FF0000",
+                "FG": "Red",
                 "BG": "#000000"
             },
             "FruitCatch": {
-                "Fruit": "#FF0000",
+                "Fruit": "Red",
                 "BG": "#000000"
             
             },
             "PingPong": {
-                "Ball": "#FF0000",
-                "Paddle": "#FF0000",
+                "Ball": "Red",
+                "Paddle": "Red",
                 "BG": "#000000"
             },
             "BrickBreaker": {
-                "Ball": "#FF0000",
-                "Paddle": "#FF0000",
+                "Ball": "Red",
+                "Paddle": "Red",
                 "BG": "#000000"
             },
             "FlappyBird":{
-                "Bird": "#FF0000",
-                "Obstacle": "#FF0000",
+                "Bird": "Red",
+                "Obstacle": "Red",
                 "BG": "#000000"
             },
             "Snake": {
-                "Snake": "#FF0000",
-                "Frog": "#FF0000",
+                "Snake": "Red",
+                "Frog": "Red",
                 "BG": "#000000"
             },
             "Pacman": {
-                "Man": "#FF0000",
-                "Enemy": "#FF0000",
-                "Maze": "#FF0000",
-                "Food": "#FF0000",
+                "Man": "Red",
+                "Enemy": "Red",
+                "Maze": "Red",
+                "Food": "Red",
                 "BG": "#000000"
             },
             "Goalie": {
-                "Goalie": "#FF0000",
-                "Ball": "#FF0000",
+                "Goalie": "Red",
+                "Ball": "Red",
                 "BG": "#000000",
-                "Line": "#FF0000" 
+                "Line": "Red" 
             }
         }
     },
     "AntiSuppression":{
         "FindTheTarget": {
-            "FG": ["#0000FF","#FF0000"],
+            "FG": ["Blue","Red"],
             "BG": "#000000"
         },
         "FollowTheLetters": {
@@ -173,41 +173,41 @@
         
         },
         "CaptureTheTarget": {
-            "FG": ["#0000FF","#FF0000"],
+            "FG": ["Blue","Red"],
             "BG": "#000000"
         },
         "PingPong": {
-            "Ball": "#0000FF",
-            "Paddle": "#FF0000",
+            "Ball": "Blue",
+            "Paddle": "Red",
             "BG": "#000000"
         },
         "BrickBreaker": {
-            "Ball": "#0000FF",
-            "Paddle": "#FF0000",
+            "Ball": "Blue",
+            "Paddle": "Red",
             "BG": "#000000"
         },
         "FlappyBird":{
-            "Bird": "#0000FF",
-            "Obstacle": "#FF0000",
+            "Bird": "Blue",
+            "Obstacle": "Red",
             "BG": "#000000"
         },
         "Snake": {
-            "Snake": "#FF0000",
-            "Frog": "#0000FF",
+            "Snake": "Red",
+            "Frog": "Blue",
             "BG": "#000000"
         },
         "Pacman": {
-            "Man": "#0000FF",
-            "Enemy": "#FF0000",
-            "Maze": "#0000FF",
-            "Food": "#FF0000",
+            "Man": "Blue",
+            "Enemy": "Red",
+            "Maze": "Blue",
+            "Food": "Red",
             "BG": "#000000"
         },
         "Goalie": {
-            "Goalie": "#FF0000",
-            "Ball": "#0000FF",
+            "Goalie": "Red",
+            "Ball": "Blue",
             "BG": "#000000",
-            "Line": "#0000FF" 
+            "Line": "Blue" 
         },
         "BarReaderChart":{
             "FG": "#000000",

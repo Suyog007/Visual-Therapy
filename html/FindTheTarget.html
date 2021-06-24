@@ -30,6 +30,7 @@
 
 
     <div id = "letter" class="letter_chart">
+        <script src="../js/utilities.js"></script>
 
         <script>
             let swal = require('sweetalert');
@@ -45,9 +46,9 @@
         let count =0;
         let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
         console.log(themeDetails)
-        document.body.style.backgroundColor = themeDetails.BG;
+        document.body.style.backgroundColor = getColor(themeDetails.BG);
 
-        // document.body.style.fontC = themeDetails.FG;
+        // document.body.style.fontC = getColor(themeDetails.FG);
         swal('Please press the '+to_click);
         
             for (i = 1; i<=250;i++)
@@ -61,7 +62,7 @@
                     var el = document.getElementById('tbtn'+i);
         font = sessionStorage.getItem('font')
         el.style.fontSize =font;
-        el.style.color = Array.isArray(themeDetails.FG) ? themeDetails.FG[Math.floor(Math.random() * themeDetails.FG.length)] :themeDetails.FG;
+        el.style.color = getColor(Array.isArray(themeDetails.FG) ? themeDetails.FG[Math.floor(Math.random() * themeDetails.FG.length)] :themeDetails.FG);
                     document.write(value)
         document.write("</button>")
                     }

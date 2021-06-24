@@ -25,12 +25,12 @@
     </style>
   </head>
   <body>
+    <script src="../js/utilities.js"></script>
     <script>
 let swal = require('sweetalert');
 let win_count = 0;
 let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
-        console.log(themeDetails)
-        document.body.style.backgroundColor = themeDetails.BG;
+        document.body.style.backgroundColor = getColor(themeDetails.BG);
         var List1 = [
             "A",
             "B",
@@ -133,7 +133,7 @@ let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
         var el = document.getElementById(class_id[x].toUpperCase());
         font = sessionStorage.getItem("font");
         el.style.fontSize = font;
-        el.style.color = Array.isArray(themeDetails.FG) ? themeDetails.FG[Math.floor(Math.random() * themeDetails.FG.length)] :themeDetails.FG;
+        el.style.color = getColor(Array.isArray(themeDetails.FG) ? themeDetails.FG[Math.floor(Math.random() * themeDetails.FG.length)] :themeDetails.FG);
 
         document.write("</button>");
       }
