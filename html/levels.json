@@ -1,23 +1,30 @@
 {
-    "FindTheTarget":[{"font":"50px"}],
-    "LetterChart":[{"font":"185px"},{"font":"75px"},{"font":"65px"}],
-    "SaccadicChart":[{"font":"185px"},{"font":"75px"},{"font":"65px"}],
-    "BarChart":[{"font":"85px"},{"font":"75px"},{"font":"65px"}],
-    "PeripheralChart":[{"font":"185px"},{"font":"75px"},{"font":"65px"}],
-    "find":[{"font":"85px"},{"font":"75px"},{"font":"65px"}],
-    "CaptureTheTarget":[{"font":"5085px","speed":0.2},{"font":"75px","speed":0.5},{"font":"65px","speed":0.3}],
-    "FlipTheLetter":[{"font":"85px"},{"font":"75px"},{"font":"20px"}],
+    "FindTheTarget":[    {"font":"7.2pt"},{"font":"9pt"},{"font":"12pt"},{"font":"14.4pt"},{"font":"18pt"},{"font":"21.6pt"},{"font":"24pt"},{"font":"36pt"},{"font":"48pt"},{"font":"72pt"}],
+    "LetterChart":[    {"font":"7.2pt"},{"font":"9pt"},{"font":"12pt"},{"font":"14.4pt"},{"font":"18pt"},{"font":"21.6pt"},{"font":"24pt"},{"font":"36pt"},{"font":"48pt"},{"font":"72pt"}
+    ],
+    "SaccadicChart":[    {"font":"7.2pt"},{"font":"9pt"},{"font":"12pt"},{"font":"14.4pt"},{"font":"18pt"},{"font":"21.6pt"},{"font":"24pt"},{"font":"36pt"},{"font":"48pt"},{"font":"72pt"}
+    ],
+    "BarChart":[    {"font":"7.2pt"},{"font":"9pt"},{"font":"12pt"},{"font":"14.4pt"},{"font":"18pt"},{"font":"21.6pt"},{"font":"24pt"},{"font":"36pt"},{"font":"48pt"},{"font":"72pt"}
+    ],
+    "PeripheralChart":[    {"font":"7.2pt"},{"font":"9pt"},{"font":"12pt"},{"font":"14.4pt"},{"font":"18pt"},{"font":"21.6pt"},{"font":"24pt"},{"font":"36pt"},{"font":"48pt"},{"font":"72pt"}
+    ],
+    "find":[    {"font":"7.2pt"},{"font":"9pt"},{"font":"12pt"},{"font":"14.4pt"},{"font":"18pt"},{"font":"21.6pt"},{"font":"24pt"},{"font":"36pt"},{"font":"48pt"},{"font":"72pt"}
+    ],
+    "CaptureTheTarget":[{"font":"7.2pt","speed":"Slow"},{"font":"9pt","speed":"Medium"},{"font":"12pt","speed":"Fast"},{"font":"14.4pt","speed":""},{"font":"18pt","speed":""},{"font":"21.6pt","speed":""},{"font":"24pt","speed":""},{"font":"36pt","speed":""},{"font":"48pt","speed":""},{"font":"72pt","speed":""} ],
+    "FlipTheLetter":[    {"font":"7.2pt"},{"font":"9pt"},{"font":"12pt"},{"font":"14.4pt"},{"font":"18pt"},{"font":"21.6pt"},{"font":"24pt"},{"font":"36pt"},{"font":"48pt"},{"font":"72pt"}
+    ],
 
-    "FollowTheLetters":[{"font":"585px","speed":0.2},{"font":"75px","speed":0.5},{"font":"20px","speed":1}],
-    "letter":[{"font":"85px","speed":0.2},{"font":"75px","speed":0.5},{"font":"20","speed":0.9}],
-    "Saccade":[{"font":"85px","speed":0.2},{"font":"75px","speed":0.5},{"font":"20","speed":0.9}],
-    
-    "pursuits":[{"font":"85px","speed":0.2},{"font":"75px","speed":0.5},{"font":"20","speed":0.9}],
-    "BrickBreaker":[{"width_paddle":20,"number":7,"speed":1},{"width_paddle":"100","number":"12","speed":8},{"width_paddle":50,"number":15,"speed":10}],
-    "FlappyBird":[{"speed":6,"bird_size":6},{"speed":8,"bird_size":5},{"speed":10,"bird_size":4}],
-    "PingPong":[{"width_paddle":150,"speed":3},{"width_paddle":100,"speed":8},{"width_paddle":70,"speed":10},{"width_paddle":150,"speed":3}],
-    "Snake":[{"speed":10},{"speed":5},{"speed":1}],
-    "Pacman":[{"speed":100},{"speed":70},{"speed":50}],
-    "Goalie": [{"speed":100},{"speed":70},{"speed":50}],
-    "FruitCatch": [{"speed":100},{"speed":5000},{"speed":9000}]
+
+    "FollowTheLetters":[{"font":"7.2pt","speed":"Slow"},{"font":"9pt","speed":"Medium"},{"font":"12pt","speed":"Fast"},{"font":"14.4pt","speed":""},{"font":"18pt","speed":""},{"font":"21.6pt","speed":""},{"font":"24pt","speed":""},{"font":"36pt","speed":""},{"font":"48pt","speed":""},{"font":"72pt","speed":""} ],
+    "letter":[{"font":"7.2pt","speed":"Slow"},{"font":"9pt","speed":"Medium"},{"font":"12pt","speed":"Fast"},{"font":"14.4pt","speed":""},{"font":"18pt","speed":""},{"font":"21.6pt","speed":""},{"font":"24pt","speed":""},{"font":"36pt","speed":""},{"font":"48pt","speed":""},{"font":"72pt","speed":""} ],
+    "Saccade":[{"font":"7.2pt","speed":"Slow"},{"font":"9pt","speed":"Medium"},{"font":"12pt","speed":"Fast"},{"font":"14.4pt","speed":""},{"font":"18pt","speed":""},{"font":"21.6pt","speed":""},{"font":"24pt","speed":""},{"font":"36pt","speed":""},{"font":"48pt","speed":""},{"font":"72pt","speed":""} ],
+
+    "pursuits":[{"font":"7.2pt","speed":"Slow"},{"font":"9pt","speed":"Medium"},{"font":"12pt","speed":"Fast"},{"font":"14.4pt","speed":""},{"font":"18pt","speed":""},{"font":"21.6pt","speed":""},{"font":"24pt","speed":""},{"font":"36pt","speed":""},{"font":"48pt","speed":""},{"font":"72pt","speed":""} ],
+    "BrickBreaker":[{"width_paddle":"Small","number":"Small","speed":"Slow"},{"width_paddle":"Medium","number":"Medium","speed":"Medium"},{"width_paddle":"Large","number":"Large","speed":"Fast"}],
+    "FlappyBird":[{"speed":"Slow","bird_size":"Small"},{"speed":"Medium","bird_size":"Medium"},{"speed":"Fast","bird_size":"Large"}],
+    "PingPong":[{"width_paddle":"Small","speed":"Slow"},{"width_paddle":"Medium","speed":"Medium"},{"width_paddle":"Large","speed":"Fast"}],
+    "Snake":[{"speed":"Slow"},{"speed":"Medium"},{"speed":"Fast"}],
+    "Pacman":[{"speed":"Slow"},{"speed":"Medium"},{"speed":"Fast"}],
+    "Goalie": [{"speed":"Slow"},{"speed":"Medium"},{"speed":"Fast"}],
+    "FruitCatch": [{"speed":"Slow"},{"speed":"Medium"},{"speed":"Fast"}]
 }
