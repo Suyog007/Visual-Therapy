@@ -26,6 +26,7 @@
   let gameConfig ={}
   var json = require('./levels.json');
   chart_name = sessionStorage.getItem('key')
+  console.log(chart_name)
   levels = (json[chart_name].length);
   var keys = [];
  for(var k in json[chart_name][0]) keys.push(k);
@@ -82,6 +83,7 @@ option.style.float = "right";
        gameConfig ={"font":document.getElementById("font1").value,"speed":document.getElementById("speed1").value};
        sessionStorage.setItem('speed',document.getElementById("speed1").value);
        sessionStorage.setItem('font',document.getElementById("font1").value);
+       console.log("hi")
 
     }
     else

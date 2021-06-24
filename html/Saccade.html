@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Moving text</title>
+    <meta charset="utf-8" />
+    <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
+    <link rel="stylesheet" href="../css/swan.css"></link>
+    <style type="text/css">
+              button {
+      width: 50px;
+      height:50px;
+       outline: none;
+      position:fixed;
+      border: none;
+       background:none;
+      }
+      /* button {
+      width: 20px;
+      height:50px;
+       outline: none;
+      position:fixed;
+      border: none;
+       background:none;
+      } */ */
+    </style>
+  </head>
+  <body>
+    <script>
+let swal = require('sweetalert');
+let win_count = 0;
+let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
+        console.log(themeDetails)
+        document.body.style.backgroundColor = themeDetails.BG;
+        var List1 = [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",  
+            "Q",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "W",
+            "X",
+            "Y",
+            "Z",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "↑",
+            "↓",
+            "→",
+            "←"
+          
+            
+          ];
+          var class_id;
+        let bool = 0;
+        to_click = randLetter();
+        to_click2 = randLetter();
+        to_click3 = randLetter();
+
+      swal("please click " + to_click+" ," +to_click2+" ," +to_click3 + " in order");
+      
+      function randLetter() {
+          var letters = List1
+          class_id = List1
+        
+        debugger;
+        var letter = letters[Math.floor(Math.random() * letters.length)];
+        return letter;
+      }
+      var random_letters = [];
+      for (x in class_id) {
+        random = randLetter();
+        var n = random_letters.includes(random);
+        var check = random_letters.includes(to_click);
+        if (x == 9 && check == false) {
+          random = to_click;
+        }
+        while (n == true) {
+          random = randLetter();
+          n = random_letters.includes(random);
+        }
+        document.write(
+          "<button id = " +
+            class_id[x].toUpperCase() +
+            " class = " +
+            class_id[x] +
+            " value =" +
+            random +
+            " onclick='clicked(this)';>"
+        );
+        document.write(random);
+        random_letters.push(random);
+        var el = document.getElementById(class_id[x].toUpperCase());
+        font = sessionStorage.getItem("font");
+        el.style.fontSize = font;
+        el.style.color = Array.isArray(themeDetails.FG) ? themeDetails.FG[Math.floor(Math.random() * themeDetails.FG.length)] :themeDetails.FG;
+
+        document.write("</button>");
+      }
+      function clicked(event) {
+        console.log(event.value);
+
+        if (event.value == to_click && bool == 0) {
+          var snd = new Audio("click.wav");
+                            snd.play();
+            bool +=1;
+
+        //   to_click = randLetter();
+        //   swal("please click " + to_click);
+          // var element = document. getElementById('A').style.visibility = 'hidden';
+          // swal("Game over");
+          // sessionStorage.setItem("key","FollowTheLetters")
+          // window.location = "./select_level.html";
+        }
+        else if (event.value == to_click2 && bool == 1) 
+        {
+          var snd = new Audio("click.wav");
+                            snd.play();
+            bool +=1;
+        }
+        else if (event.value == to_click3 && bool == 2) 
+        {
+          win_count +=1;  
+          var snd = new Audio("click.wav");
+                            snd.play();
+            bool = 0;
+            to_click = randLetter();
+        to_click2 = randLetter();
+        to_click3 = randLetter();
+
+      swal("please click " + to_click+" ," +to_click2+" ," +to_click3 + " in order");
+        }
+        else 
+        {
+          var snd = new Audio("wrong_click.wav");
+                            snd.play();
+          bool = 0;
+        }
+      }
+      // element.parentNode.removeChild(element);
+
+      $(document).ready(function () {
+        animateDiv();
+      });
+
+      function makeNewPosition() {
+        // Get viewport dimensions (remove the dimension of the div)
+        var h = $(window).height() - 50;
+        var w = $(window).width() - 50;
+
+        var nh = Math.floor(Math.random() * h);
+        var nw = Math.floor(Math.random() * w);
+
+        return [nh, nw];
+      }
+
+      function animateDiv() {
+        var arr = class_id;
+        for (x in arr) {
+          var newq = makeNewPosition();
+          var oldq = $("." + arr[x]).offset();
+
+          var speed = calcSpeed([oldq.top, oldq.left], newq);
+
+          $("." + arr[x]).animate(
+            { top: newq[0], left: newq[1] + 50 },
+            speed,
+            function () {
+              animateDiv();
+            }
+          );
+        }
+      }
+
+      function calcSpeed(prev, next) {
+        var x = Math.abs(prev[1] - next[1]);
+        var y = Math.abs(prev[0] - next[0]);
+
+        var greatest = x > y ? x : y;
+
+        var speedModifier = 0.1;
+
+        var speed = Math.ceil(greatest / speedModifier);
+
+        return speed;
+      }
+      var timeleft = 300;
+var downloadTimer = setInterval(function(){
+  if (timeleft <= 6)
+  {
+    var snd = new Audio("clock.wav");
+                            snd.play();
+
+  }
+  if(timeleft <= 0){
+    swal('Time up. You won '+win_count + ' games.').then((value) => {
+      sessionStorage.setItem('key','Saccade')
+      location.href = "./select_level.html";
+      // window.location = './select_level.html';
+      });
+  } else {
+    document.getElementById("countdown").innerHTML = timeleft + " seconds remaining";
+  }
+  timeleft -= 1;
+}, 1000);
+
+document.addEventListener('keypress',spaceKeyPress);
+      function spaceKeyPress(e){
+        if (e.keyCode == 98) {
+          sessionStorage.setItem('key','FollowTheLetters')
+            location.href = './select_level.html';
+        }
+        
+      }
+  
+      </script>
+
+<div id="countdown" style="position:absolute; top:20px; left:30px;color:red;"></div>
+
+
+  </body>
+</html>
