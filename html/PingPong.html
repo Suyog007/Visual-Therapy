@@ -46,12 +46,12 @@ let swal = require('sweetalert');
     canvas.style.background = getColor(themeDetails.BG);
     if (getColor(themeDetails.BG) == "#FFFFFF")
 {
-    canvas.style.backgroundImage = "url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVHDpZ-_EyaAP5Vs4o5u-7V5cnT4gX5lVI_A&usqp=CAU')"
+    canvas.style.backgroundImage = "url('../images/pingpong/ping_white.png')"
 
 }
 else
 {
-canvas.style.backgroundImage = "url('https://www.fireworks-videos.com/wp-content/uploads/2020/02/background_stars-and-sky_2160p.jpg')"
+canvas.style.backgroundImage = "url('../images/pingpong/ping_black.png')"
 }
     const context = canvas.getContext('2d');
     var animationFrame=null;
