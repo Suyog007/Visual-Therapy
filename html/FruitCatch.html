@@ -48,6 +48,7 @@ user-select: none;
     <div id="countdown" style="position:absolute; top:20px; left:30px;color:red;"></div>
 
 </div>
+<script src="../js/utilities.js"></script>
     <script>
 
 let swal = require('sweetalert');
@@ -78,8 +79,8 @@ var downloadTimer = setInterval(function(){
 window.onload = function startGame() {
     let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
 
-document.body.style.background = themeDetails.BG;
-if (themeDetails.BG == "#FFFFFF")
+document.body.style.background = getColor(themeDetails.BG);
+if (getColor(themeDetails.BG) == "#FFFFFF")
 {
     document.body.style.backgroundImage = "url('../images/fruit_catch/fruit_bg.jpg')"
 

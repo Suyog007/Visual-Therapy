@@ -21,6 +21,7 @@
     <br/>
     <div id="scorecard" style="position:absolute; top:40px; left:30px;color:red;"></div>
   </div>
+  <script src="../js/utilities.js"></script>
     <script type="text/javascript">
 let swal = require('sweetalert');
       let gameConfig = JSON.parse(sessionStorage.getItem("gameConfig"));
@@ -30,8 +31,8 @@ let swal = require('sweetalert');
       canvas.id='canvas';
       canvas.width=window.innerWidth;
       canvas.height=window.innerHeight;
-      canvas.style.background=themeDetails.BG;
-      if (themeDetails.BG == "#FFFFFF")
+      canvas.style.background=getColor(themeDetails.BG);
+      if (getColor(themeDetails.BG) == "#FFFFFF")
 {
     canvas.style.backgroundImage = "url('../images/flappy/flappy.png')"
 
@@ -89,7 +90,7 @@ canvas.style.backgroundImage = "url('../images/brick/brick_black.jpeg')"
             
           }
           if(pillersArr[i].isHit(bird)){
-            pillersArr[i].drawPiller(themeDetails.Obstacle);
+            pillersArr[i].drawPiller(getColor(themeDetails.Obstacle));
             pillersArr[i].updatePiller();
             //stop(animationFrame);
             restarts();
@@ -97,7 +98,7 @@ canvas.style.backgroundImage = "url('../images/brick/brick_black.jpeg')"
             
             return;
           }else{
-            pillersArr[i].drawPiller(themeDetails.Obstacle);
+            pillersArr[i].drawPiller(getColor(themeDetails.Obstacle));
             pillersArr[i].updatePiller();
           }
         }

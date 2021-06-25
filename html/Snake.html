@@ -41,6 +41,7 @@
   </style>
 </body>
 
+<script src="../js/utilities.js"></script>
 <script>
   let swal = require('sweetalert');
   let gameConfig = JSON.parse(sessionStorage.getItem("gameConfig"));
@@ -54,9 +55,9 @@
   });
 
   const board_border = 'black';
-  const board_background = themeDetails.BG;
-  let snake_col = themeDetails.Snake;
-  const snake_border = themeDetails.Snake;
+  const board_background = getColor(themeDetails.BG);
+  let snake_col = getColor(themeDetails.Snake);
+  const snake_border = getColor(themeDetails.Snake);
 
   let snake = [
     { x: 200, y: 200 },
@@ -149,8 +150,8 @@
   }
 
   function drawFood() {
-    snakeboard_ctx.fillStyle = themeDetails.Frog;
-    snakeboard_ctx.strokestyle = themeDetails.Frog;
+    snakeboard_ctx.fillStyle = getColor(themeDetails.Frog);
+    snakeboard_ctx.strokestyle = getColor(themeDetails.Frog);
     snakeboard_ctx.fillRect(food_x, food_y, 10, 10);
     snakeboard_ctx.strokeRect(food_x, food_y, 10, 10);
   }

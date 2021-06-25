@@ -19,12 +19,12 @@ border: none;
    
     </head>
     <body>
+      <script src="../js/utilities.js"></script>
       <script>
 let swal = require('sweetalert');
 let win_count = 0;
 let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
-        console.log(themeDetails)
-        document.body.style.backgroundColor = themeDetails.BG;
+        document.body.style.backgroundColor = getColor(themeDetails.BG);
         function randLetter() {    
             var letters = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z","1","2",
         "3","4","5","6","7","8","9","↑","↓","→","←",'😀',
@@ -50,7 +50,7 @@ let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
             var el = document.getElementById('A');
           font = sessionStorage.getItem('font')
           el.style.fontSize = font;
-          el.style.color = Array.isArray(themeDetails.FG) ? themeDetails.FG[Math.floor(Math.random() * themeDetails.FG.length)] :themeDetails.FG;
+          el.style.color = getColor(Array.isArray(themeDetails.FG) ? themeDetails.FG[Math.floor(Math.random() * themeDetails.FG.length)] : themeDetails.FG);
           document.write("</button>")
         }
         function clicked(event)

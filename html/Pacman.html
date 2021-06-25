@@ -45,6 +45,7 @@ a {
 <div id="pacman"></div>
 </body>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/modernizr/2.8.3/modernizr.min.js"></script>
+<script src="../js/utilities.js"></script>
 <script>
 
   document.addEventListener('keypress',spaceKeyPress);
@@ -56,8 +57,8 @@ a {
       }
 let gameConfig = JSON.parse(sessionStorage.getItem("gameConfig"));
 let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
-document.body.style.backgroundColor = themeDetails.BG;
-document.getElementById("pacman").style.color = themeDetails.Enemy;
+document.body.style.backgroundColor = getColor(themeDetails.BG);
+document.getElementById("pacman").style.color = getColor(themeDetails.Enemy);
     /*jslint browser: true, undef: true, eqeqeq: true, nomen: true, white: true */
 /*global window: false, document: false */
 
@@ -239,7 +240,7 @@ Pacman.Ghost = function (game, map, colour) {
         ctx.fill();
 
         ctx.beginPath();
-        ctx.fillStyle = themeDetails.BG;
+        ctx.fillStyle = getColor(themeDetails.BG);
         ctx.arc(left + 6,top + 6, s / 6, 0, 300, false);
         ctx.arc((left + s) - 6,top + 6, s / 6, 0, 300, false);
         ctx.closePath();
@@ -253,7 +254,7 @@ Pacman.Ghost = function (game, map, colour) {
         off[DOWN]  = [0, f];
 
         ctx.beginPath();
-        ctx.fillStyle = themeDetails.Enemy;
+        ctx.fillStyle = getColor(themeDetails.Enemy);
         ctx.arc(left+6+off[direction][0], top+6+off[direction][1], 
                 s / 15, 0, 300, false);
         ctx.arc((left+s)-6+off[direction][0], top+6+off[direction][1], 
@@ -619,7 +620,7 @@ Pacman.Map = function (size) {
 
         var i, j, p, line;
         
-        ctx.strokeStyle = themeDetails.Maze;
+        ctx.strokeStyle = getColor(themeDetails.Maze);
         ctx.lineWidth   = 5;
         ctx.lineCap     = "round";
         
@@ -671,11 +672,11 @@ Pacman.Map = function (size) {
                 if (map[i][j] === Pacman.PILL) {
                     ctx.beginPath();
 
-                    ctx.fillStyle = themeDetails.BG;
+                    ctx.fillStyle = getColor(themeDetails.BG);
 		            ctx.fillRect((j * blockSize), (i * blockSize), 
                                  blockSize, blockSize);
 
-                    ctx.fillStyle = themeDetails.Food;
+                    ctx.fillStyle = getColor(themeDetails.Food);
                     ctx.arc((j * blockSize) + blockSize / 2,
                             (i * blockSize) + blockSize / 2,
                             Math.abs(5 - (pillSize/3)), 
@@ -692,7 +693,7 @@ Pacman.Map = function (size) {
         
         var i, j, size = blockSize;
 
-        ctx.fillStyle = themeDetails.BG;
+        ctx.fillStyle = getColor(themeDetails.BG);
 	    ctx.fillRect(0, 0, width * size, height * size);
 
         drawWall(ctx);
@@ -717,12 +718,12 @@ Pacman.Map = function (size) {
         if (layout === Pacman.EMPTY || layout === Pacman.BLOCK || 
             layout === Pacman.BISCUIT) {
             
-            ctx.fillStyle = themeDetails.BG;
+            ctx.fillStyle = getColor(themeDetails.BG);
 		    ctx.fillRect((x * blockSize), (y * blockSize), 
                          blockSize, blockSize);
 
             if (layout === Pacman.BISCUIT) {
-                ctx.fillStyle = themeDetails.Food;
+                ctx.fillStyle = getColor(themeDetails.Food);
 		        ctx.fillRect((x * blockSize) + (blockSize / 2.5), 
                              (y * blockSize) + (blockSize / 2.5), 
                              blockSize / 6, blockSize / 6);
@@ -862,7 +863,7 @@ var PACMAN = (function () {
     }
     
     function dialog(text) {
-        ctx.fillStyle = themeDetails.Maze;
+        ctx.fillStyle = getColor(themeDetails.Maze);
         ctx.font      = "18px Calibri";
         var width = ctx.measureText(text).width,
             x     = ((map.width * map.blockSize) - width) / 2;        
@@ -1108,7 +1109,7 @@ var PACMAN = (function () {
         }, map);
 
         for (i = 0, len = 4; i < len; i += 1) {
-            ghost = new Pacman.Ghost({"getTick":getTick}, map, themeDetails.Enemy);
+            ghost = new Pacman.Ghost({"getTick":getTick}, map, getColor(themeDetails.Enemy));
             ghosts.push(ghost);
         }
         
