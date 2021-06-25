@@ -66,7 +66,11 @@ div#four {
         var el = document.getElementById('letter');
         let gameConfig = JSON.parse(sessionStorage.getItem("gameConfig"));
         el.style.fontSize = gameConfig.font;
-        
+        if(gameConfig.font == '96pt'){
+            sizzes = 50;
+        }else{
+            sizzes = 100;
+        }
     function randLetter() {
         if (sessionStorage.getItem('key') == "letter"){
 
@@ -95,7 +99,7 @@ div#four {
         var redcolor = 0
         var bluecolor = 0
         document.body.style.background= 'black';
-        for (i = 1; i<=100;i++)
+        for (i = 1; i<=sizzes;i++)
                 {
                     var random_colors = randcolors()
                     if (random_colors == 'red')
@@ -123,7 +127,7 @@ div#four {
     }
     if (sessionStorage.getItem('chart') == 'LetterChart')
         {
-            for (i = 1; i<=100;i++)
+            for (i = 1; i<=sizzes;i++)
                 {
             document.write("<p>")
                 document.write(randLetter())
