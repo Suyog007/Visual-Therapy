@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="../../../js/utilities.js"></script>
+    <script type="text/javascript"></script>
+
+
     <title>Document</title>
 
 <style>
@@ -98,13 +102,18 @@ div#four {
     {
         var redcolor = 0
         var bluecolor = 0
+        var col = ''
         document.body.style.background= 'black';
+        var x = getColor("Red");//x = "#FF0000" or "#F10300"
+        var y = getColor("Blue");//y = "#0000FF" or "#0049FF"
+        
         for (i = 1; i<=sizzes;i++)
                 {
                     var random_colors = randcolors()
                     if (random_colors == 'red')
                     {
                         redcolor +=1
+                        col = x
                     }
                     else
                     {
@@ -113,13 +122,15 @@ div#four {
                     if (bluecolor >50)
                     {
                         random_colors = 'red'
+                        col = x
                     }
                     if (redcolor > 50)
                     {
                         random_colors = 'blue'
+                        col = y
                     }
                     document.write("<p>")
-                        document.write(randLetter().fontcolor(random_colors))
+                        document.write(randLetter().fontcolor(col))
                         document.write("</p>")
                         
                     }

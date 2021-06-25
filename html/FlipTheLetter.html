@@ -20,6 +20,7 @@
     let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
         console.log(themeDetails)
         document.body.style.backgroundColor = themeDetails.BG;
+        document.body.style.fontFamily = "Times New Roman";
         document.body.style.color = Array.isArray(themeDetails.FG) ? themeDetails.FG[Math.floor(Math.random() * themeDetails.FG.length)] :themeDetails.FG;
 
     function randLetter() {

@@ -21,6 +21,10 @@
             "FG": "#000000",
             "BG": "#FFFFFF"
         },
+        "Pursuit": {
+            "FG": "#000000",
+            "BG": "#FFFFFF"
+        },
         "FlipTheLetter": {
             "FG": "#000000",
             "BG": "#FFFFFF"
@@ -83,6 +87,10 @@
                 "FG": "Blue",
                 "BG": "#000000"
             },
+            "Pursuit": {
+                "FG": "#0000FF",
+                "BG": "#000000"
+            },
             "FlipTheLetter": {
                 "FG": "Blue",
                 "BG": "#000000"
@@ -141,6 +149,10 @@
             },
             "Saccade": {
                 "FG": "Red",
+                "BG": "#000000"
+            },
+            "Pursuit": {
+                "FG": "#FF0000",
                 "BG": "#000000"
             },
             "FlipTheLetter": {
@@ -203,6 +215,10 @@
         },
         "Saccade": {
             "FG": ["Blue","Red"],
+            "BG": "#000000"
+        },
+        "Pursuit": {
+            "FG": ["#0000FF","#FF0000"],
             "BG": "#000000"
         },
         "FlipTheLetter": {
