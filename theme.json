@@ -17,9 +17,17 @@
             "FG": "#000000",
             "BG": "#FFFFFF"
         },
+        "Saccade": {
+            "FG": "#000000",
+            "BG": "#FFFFFF"
+        },
+        "FlipTheLetter": {
+            "FG": "#000000",
+            "BG": "#FFFFFF"
+        },
         "PingPong": {
             "Ball": "#000000",
-            "Paddle": "#FF0000",
+            "Paddle": "Red",
             "BG": "#FFFFFF"
         },
         "BrickBreaker": {
@@ -71,6 +79,14 @@
                 "FG": "Blue",
                 "BG": "#000000"
             },
+            "Saccade": {
+                "FG": "Blue",
+                "BG": "#000000"
+            },
+            "FlipTheLetter": {
+                "FG": "Blue",
+                "BG": "#000000"
+            },
             "PingPong": {
                 "Ball": "Blue",
                 "Paddle": "Blue",
@@ -114,15 +130,24 @@
                 "FG": "#7a0707",
                 "BG": "#000000"
             },
-            "CaptureTheTarget": {
-                "FG": "Red",
-                "BG": "#000000"
-            },
             "FruitCatch": {
                 "Fruit": "Red",
                 "BG": "#000000"
             
             },
+            "CaptureTheTarget": {
+                "FG": "Red",
+                "BG": "#000000"
+            },
+            "Saccade": {
+                "FG": "Red",
+                "BG": "#000000"
+            },
+            "FlipTheLetter": {
+                "FG": "Red",
+                "BG": "#000000"
+            },
+            
             "PingPong": {
                 "Ball": "Red",
                 "Paddle": "Red",
@@ -168,12 +193,20 @@
             "BG": "#000000"
         },
         "FruitCatch": {
-            "Fruit": "#FF0000",
+            "Fruit": "Red",
             "BG": "#000000"
         
         },
         "CaptureTheTarget": {
             "FG": ["Blue","Red"],
+            "BG": "#000000"
+        },
+        "Saccade": {
+            "FG": ["Blue","Red"],
+            "BG": "#000000"
+        },
+        "FlipTheLetter": {
+            "FG": "Blue",
             "BG": "#000000"
         },
         "PingPong": {
@@ -208,10 +241,6 @@
             "Ball": "Blue",
             "BG": "#000000",
             "Line": "Blue" 
-        },
-        "BarReaderChart":{
-            "FG": "#000000",
-            "BG": "#FFFFFF"
         }
     },
     "Charts":{

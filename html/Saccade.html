@@ -47,7 +47,7 @@ let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
             "M",
             "N",
             "O",
-            "P",
+            "P",  
             "Q",
             "R",
             "S",
@@ -70,39 +70,22 @@ let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
             "↑",
             "↓",
             "→",
-            "←",
-          ];
-          var List2 = [
-            "😀",
-            "🍎",
-            "🐴",
-            "🐒",
-            "🐽",
-            "🐍",
-            "🐐",
-            "🐪",
-            "🍏",
-            "🍑",
-            "🍒",
-            "🍓",
-            "🍅",
-            "🍆",
-            "🌽",
-            "🍄",
-            "🌰",
+            "←"
+          
+            
           ];
           var class_id;
+        let bool = 0;
         to_click = randLetter();
-      swal("please click " + to_click);
+        to_click2 = randLetter();
+        to_click3 = randLetter();
+
+      swal("please click " + to_click+" ," +to_click2+" ," +to_click3 + " in order");
       
       function randLetter() {
-        if (sessionStorage.getItem("key") == "letter") {
           var letters = List1
           class_id = List1
-        } else {
-          var letters = List2
-          class_id = List2
-        }
+        
         debugger;
         var letter = letters[Math.floor(Math.random() * letters.length)];
         return letter;
@@ -139,22 +122,42 @@ let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
       }
       function clicked(event) {
         console.log(event.value);
-        if (event.value == to_click) {
+
+        if (event.value == to_click && bool == 0) {
           var snd = new Audio("click.wav");
                             snd.play();
-          win_count += 1;
+            bool +=1;
 
-          to_click = randLetter();
-          swal("please click " + to_click);
+        //   to_click = randLetter();
+        //   swal("please click " + to_click);
           // var element = document. getElementById('A').style.visibility = 'hidden';
           // swal("Game over");
           // sessionStorage.setItem("key","FollowTheLetters")
           // window.location = "./select_level.html";
         }
-        else{
+        else if (event.value == to_click2 && bool == 1) 
+        {
+          var snd = new Audio("click.wav");
+                            snd.play();
+            bool +=1;
+        }
+        else if (event.value == to_click3 && bool == 2) 
+        {
+          win_count +=1;  
+          var snd = new Audio("click.wav");
+                            snd.play();
+            bool = 0;
+            to_click = randLetter();
+        to_click2 = randLetter();
+        to_click3 = randLetter();
+
+      swal("please click " + to_click+" ," +to_click2+" ," +to_click3 + " in order");
+        }
+        else 
+        {
           var snd = new Audio("wrong_click.wav");
                             snd.play();
-
+          bool = 0;
         }
       }
       // element.parentNode.removeChild(element);
@@ -198,7 +201,7 @@ let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
 
         var greatest = x > y ? x : y;
 
-        var speedModifier = 0.1;
+        var speedModifier = sessionStorage.getItem("speed");
 
         var speed = Math.ceil(greatest / speedModifier);
 
@@ -213,8 +216,8 @@ var downloadTimer = setInterval(function(){
 
   }
   if(timeleft <= 0){
-    swal('Time up. You clicked '+win_count + ' characters.').then((value) => {
-      sessionStorage.setItem('key','FollowTheLetters')
+    swal('Time up. You won '+win_count + ' games.').then((value) => {
+      sessionStorage.setItem('key','Saccade')
       location.href = "./select_level.html";
       // window.location = './select_level.html';
       });
@@ -227,7 +230,7 @@ var downloadTimer = setInterval(function(){
 document.addEventListener('keypress',spaceKeyPress);
       function spaceKeyPress(e){
         if (e.keyCode == 98) {
-          sessionStorage.setItem('key','FollowTheLetters')
+          sessionStorage.setItem('key','Saccade')
             location.href = './select_level.html';
         }
         

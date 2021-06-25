@@ -1,0 +1,139 @@
+<link rel="stylesheet" href="../css/swan.css"></link>
+
+<style>
+#myDiv{
+  text-align: center;
+  }
+  
+  #mySpan{
+  writing-mode: vertical-lr; 
+  margin-top:500px;
+  }
+</style>
+  <div id="myDiv"> 
+  
+  <span id="mySpan"> B </span>
+  <script>
+    let swal = require('sweetalert');
+    let win_count = 0;
+    let lose_count = 0;
+    let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
+        console.log(themeDetails)
+        document.body.style.backgroundColor = themeDetails.BG;
+        document.body.style.color = Array.isArray(themeDetails.FG) ? themeDetails.FG[Math.floor(Math.random() * themeDetails.FG.length)] :themeDetails.FG;
+
+    function randLetter() {
+          var letters = ["rotate(90deg)","rotate(180deg)","rotate(270deg)","rotate(0deg)"]
+                var letter = letters[Math.floor(Math.random() * letters.length)];
+        return letter;
+      }
+      font = sessionStorage.getItem('font');
+      swal("Click W/A/S/D as per the direction of letter ")
+    rand = randLetter()
+    document.getElementById("mySpan").style.transform = rand;
+    document.getElementById("mySpan").style.fontSize = font;
+    document.addEventListener('keypress',spaceKeyPress);
+      function spaceKeyPress(e){
+        if (e.keyCode == 98) {
+          sessionStorage.setItem('key','FlipTheLetter')
+            location.href = './select_level.html';
+        }
+        if (e.keyCode == 97) {
+          if (rand == "rotate(90deg)")
+          {
+          var snd = new Audio("click.wav");
+                            snd.play();
+                            win_count +=1;
+    rand = randLetter()
+    document.getElementById("mySpan").style.transform = rand;
+        }
+        else
+        {
+          var snd = new Audio("wrong_click.wav");
+                            snd.play();
+                            lose_count +=1;
+
+        }
+      }
+        if (e.keyCode == 115) {
+          if (rand == "rotate(0deg)")
+          {
+          var snd = new Audio("click.wav");
+                            snd.play();
+                            win_count +=1;
+
+    rand = randLetter()
+    document.getElementById("mySpan").style.transform = rand;
+        }
+        else
+        {
+          var snd = new Audio("wrong_click.wav");
+                            snd.play();
+                            lose_count +=1;
+
+
+        }
+        }
+        if (e.keyCode == 100) {
+          if (rand == "rotate(270deg)")
+          {
+          var snd = new Audio("click.wav");
+                            snd.play();
+                            win_count +=1;
+
+    rand = randLetter()
+    document.getElementById("mySpan").style.transform = rand;
+        }
+        else
+        {
+          var snd = new Audio("wrong_click.wav");
+                            snd.play();
+                            lose_count +=1;
+
+        }
+        }
+        if (e.keyCode == 119) {
+          if (rand == "rotate(180deg)")
+          {
+
+          var snd = new Audio("click.wav");
+                            snd.play();
+                            win_count +=1;
+
+    rand = randLetter();
+    document.getElementById("mySpan").style.transform = rand;
+        }
+        else
+        {
+          var snd = new Audio("wrong_click.wav");
+                            snd.play();
+                            lose_count +=1;
+
+        }
+        }
+        
+      }
+  var timeleft = 300;
+var downloadTimer = setInterval(function(){
+  if (timeleft <= 6)
+  {
+    var snd = new Audio("clock.wav");
+                            snd.play();
+
+  }
+  if(timeleft <= 0){
+    add = lose_count+win_count
+    swal('Time up. Out of '+ add+' You won '+win_count + ' ').then((value) => {
+      sessionStorage.setItem('key','FlipTheLetter')
+      location.href = "./select_level.html";
+      // window.location = './select_level.html';
+      });
+  } else {
+    document.getElementById("countdown").innerHTML = timeleft + " seconds remaining";
+  }
+  timeleft -= 1;
+}, 1000);
+  </script>
+  
+  </div>
+  <div id="countdown" style="position:absolute; top:20px; left:30px;color:red;"></div>
