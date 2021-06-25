@@ -69,6 +69,10 @@
             for (i = 1; i<=(selectedRowCol.row*selectedRowCol.col);i++)
                     {
                         value = randLetter()
+                        if (i == ((selectedRowCol.row*selectedRowCol.col)))
+                        {
+                            value = to_click;
+                        }
                         if (to_click == value)
                         {
                             count = count + 1;
