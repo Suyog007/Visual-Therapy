@@ -53,8 +53,14 @@ div#four {
         document.addEventListener('keypress',spaceKeyPress);
       function spaceKeyPress(e){
         if (e.keyCode == 98) {
+            if (sessionStorage.getItem('chart') == 'BarChart')
+            {
+                location.href = '../../BarChart.html';
+
+            }
+            else{
             location.href = '../../LetterChart.html';
-        }
+        }}
         
       }
         var el = document.getElementById('letter');
@@ -129,70 +135,7 @@ div#four {
         {
             console.log('ahah')
             location.href = "./saccadic_chart.html";
-            // document.write('<div style ="position:relative;right:0px;float:right;color:blue;background:red;">')
-            // document.write("<table>")
-            //     for (i = 0; i<5; i++){
-            //     document.write("<tr>")
-            //         document.write("<td>"+ randLetter()+ "</td>")
-            //         document.write("<td>"+ randLetter()+ "</td>")
-            //         document.write("<td>"+ randLetter()+ "</td>")
-            //         document.write("<td>"+ randLetter()+ "</td>")
-            //         document.write("<td>"+ randLetter()+ "</td>")
-            //     document.write("</tr>")
-                
-
-            //     }
-            //     document.write("</table>")
-            //     document.write("</div>")
-            //     document.write('<div>')
-
-            //     document.write('<table style="float: left;>')
-            //     for (i = 0; i<5; i++){
-            //     document.write("<tr>")
-            //         document.write("<td>"+ randLetter()+ "</td>")
-            //         document.write("<td>"+ randLetter()+ "</td>")
-            //         document.write("<td>"+ randLetter()+ "</td>")
-            //         document.write("<td>"+ randLetter()+ "</td>")
-            //         document.write("<td>"+ randLetter()+ "</td>")
-
-            //     document.write("</tr>")
-                
-
-            //     }
-            //     document.write("</table>")
-            //     document.write("</div>")
-
-
-                // document.write("<table align = 'right'>")
-                // for (i = 0; i<5; i++){
-                // document.write("<tr>")
-                //     document.write("<td>"+ randLetter()+ "</td>")
-                //     document.write("<td>"+ randLetter()+ "</td>")
-                //     document.write("<td>"+ randLetter()+ "</td>")
-                //     document.write("<td>"+ randLetter()+ "</td>")
-                //     document.write("<td>"+ randLetter()+ "</td>")
-
-                // document.write("</tr>")
-                
-
-                // }
-                // document.write("</table>")
-
-
-                // document.write("<table>")
-                // for (i = 0; i<5; i++){
-                // document.write("<tr>")
-                //     document.write("<td>"+ randLetter()+ "</td>")
-                //     document.write("<td>"+ randLetter()+ "</td>")
-                //     document.write("<td>"+ randLetter()+ "</td>")
-                //     document.write("<td>"+ randLetter()+ "</td>")
-                //     document.write("<td>"+ randLetter()+ "</td>")
-
-                // document.write("</tr>")
-                
-
-                // }
-                // document.write("</table>")
+           
 
 
         }
