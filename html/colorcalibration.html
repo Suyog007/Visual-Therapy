@@ -117,7 +117,9 @@
             Array.from(colors).forEach(function(elem){
                 var colorName = elem.getAttribute("data-colorname");
                 var colorValue = elem.getAttribute("data-color");
-                arr.push({colorName: colorValue});
+                var myObj = new Object;
+                myObj[colorName] = colorValue;
+                arr.push(myObj);
                 sessionStorage.setItem(colorName, colorValue);
             });
             fs.writeFileSync('colordata', JSON.stringify(arr), "utf-8");
