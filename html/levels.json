@@ -9,16 +9,15 @@
     ],
     "find":[     {"font":"3.5pt"},{"font":"8.5pt"},{"font":"10.5pt"},{"font":"14.5pt"},{"font":"19.2pt"},{"font":"24.1pt"},{"font":"29.2pt"},{"font":"38.5pt"},{"font":"48pt"},{"font":"96pt"}
     ],
-    "CaptureTheTarget":[{"font":"7.2pt","speed":"Slow"},{"font":"9pt","speed":"Medium"},{"font":"12pt","speed":"Fast"},{"font":"14.4pt","speed":""},{"font":"18pt","speed":""},{"font":"21.6pt","speed":""},{"font":"24pt","speed":""},{"font":"36pt","speed":""},{"font":"48pt","speed":""},{"font":"72pt","speed":""} ],
     "FlipTheLetter":[    {"font":"3.5pt"},{"font":"8.5pt"},{"font":"10.5pt"},{"font":"14.5pt"},{"font":"19.2pt"},{"font":"24.1pt"},{"font":"29.2pt"},{"font":"38.5pt"},{"font":"48pt"},{"font":"96pt"}
     ],
 
 
     "FollowTheLetters":[ {"font":"3.5pt","speed":"Slow"},{"font":"8.5pt","speed":"Medium"},{"font":"10.5pt","speed":"Fast"},{"font":"14.5pt","speed":""},{"font":"19.2pt","speed":""},{"font":"24.1pt","speed":""},{"font":"29.2pt","speed":""},{"font":"38.5pt","speed":""},{"font":"48pt","speed":""},{"font":"96pt","speed":""}],
     "letter":[ {"font":"3.5pt","speed":"Slow"},{"font":"8.5pt","speed":"Medium"},{"font":"10.5pt","speed":"Fast"},{"font":"14.5pt","speed":""},{"font":"19.2pt","speed":""},{"font":"24.1pt","speed":""},{"font":"29.2pt","speed":""},{"font":"38.5pt","speed":""},{"font":"48pt","speed":""},{"font":"96pt","speed":""}],
-    "Saccade":[ {"font":"3.5pt","speed":"Slow"},{"font":"8.5pt","speed":"Medium"},{"font":"10.5pt","speed":"Fast"},{"font":"14.5pt","speed":""},{"font":"19.2pt","speed":""},{"font":"24.1pt","speed":""},{"font":"29.2pt","speed":""},{"font":"38.5pt","speed":""},{"font":"48pt","speed":""},{"font":"96pt","speed":""}],
+    "Saccade":[ {"font":"3.5pt","number":2},{"font":"8.5pt","number":3},{"font":"10.5pt","number":4},{"font":"14.5pt","number":5},{"font":"19.2pt","number":""},{"font":"24.1pt","number":""},{"font":"29.2pt","number":""},{"font":"38.5pt","number":""},{"font":"48pt","number":""},{"font":"96pt","number":""}],
 
-    "Pursuit":[ {"font":"3.5pt","speed":"Slow"},{"font":"8.5pt","speed":"Medium"},{"font":"10.5pt","speed":"Fast"},{"font":"14.5pt","speed":""},{"font":"19.2pt","speed":""},{"font":"24.1pt","speed":""},{"font":"29.2pt","speed":""},{"font":"38.5pt","speed":""},{"font":"48pt","speed":""},{"font":"96pt","speed":""}],
+    "Pursuit":[ {"font":"3.5pt","speed":"Slow","number":2},{"font":"8.5pt","speed":"Medium","number":3},{"font":"10.5pt","speed":"Fast","number":4},{"font":"14.5pt","speed":"","number":5},{"font":"19.2pt","speed":"","number":""},{"font":"24.1pt","speed":"","number":""},{"font":"29.2pt","speed":"","number":""},{"font":"38.5pt","speed":"","number":""},{"font":"48pt","speed":"","number":""},{"font":"96pt","speed":"","number":""}],
     "BrickBreaker":[{"width_paddle":"Small","number":"Small","speed":"Slow"},{"width_paddle":"Medium","number":"Medium","speed":"Medium"},{"width_paddle":"Large","number":"Large","speed":"Fast"}],
     "FlappyBird":[{"speed":"Slow","bird_size":"Small"},{"speed":"Medium","bird_size":"Medium"},{"speed":"Fast","bird_size":"Large"}],
     "PingPong":[{"width_paddle":"Small","speed":"Slow"},{"width_paddle":"Medium","speed":"Medium"},{"width_paddle":"Large","speed":"Fast"}],

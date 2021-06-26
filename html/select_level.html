@@ -194,7 +194,7 @@ option.style.float = "right";
        sessionStorage.setItem('speed',speed);
 
     }
-    else if (chart_name == 'Pursuit' ||  chart_name == 'Saccade' || chart_name == 'letter' || chart_name == 'FollowTheLetters' || chart_name == 'CaptureTheTarget' )
+    else if (chart_name == 'Pursuit' || chart_name == 'letter' || chart_name == 'FollowTheLetters' || chart_name == 'CaptureTheTarget' )
     {
       if (document.getElementById("speed1").value == "Slow")
       {
@@ -208,12 +208,26 @@ option.style.float = "right";
       {
         val = 0.2;
       }
-      console.log(val)
-       gameConfig ={"font":document.getElementById("font1").value,"speed":val};
        sessionStorage.setItem('speed',val);
-       console.log(sessionStorage.getItem("speed"))
        sessionStorage.setItem('font',document.getElementById("font1").value);
-       console.log("hi")
+       if (chart_name == 'Pursuit'  )
+       {
+        gameConfig ={"font":document.getElementById("font1").value,"speed":val,"number":document.getElementById("number1").value};
+        sessionStorage.setItem('number',document.getElementById("number1").value);
+
+
+       }
+       else
+       {
+        gameConfig ={"font":document.getElementById("font1").value,"speed":val};
+
+       }
+    }
+    else if (chart_name == 'Saccade')
+    {
+      sessionStorage.setItem('font',document.getElementById("font1").value);
+      gameConfig ={"font":document.getElementById("font1").value,"number":document.getElementById("number1").value};
+        sessionStorage.setItem('number',document.getElementById("number1").value);
 
     }
     else

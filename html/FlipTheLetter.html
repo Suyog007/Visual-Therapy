@@ -13,16 +13,17 @@
   <div id="myDiv"> 
   
   <span id="mySpan"> B </span>
+  <script src="../js/utilities.js"></script>
+
   <script>
     let swal = require('sweetalert');
     let win_count = 0;
     let lose_count = 0;
     let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
         console.log(themeDetails)
-        document.body.style.backgroundColor = themeDetails.BG;
+        document.body.style.backgroundColor = getColor(themeDetails.BG);
         document.body.style.fontFamily = "Times New Roman";
-        document.body.style.color = Array.isArray(themeDetails.FG) ? themeDetails.FG[Math.floor(Math.random() * themeDetails.FG.length)] :themeDetails.FG;
-
+        document.body.style.color = getColor(Array.isArray(themeDetails.FG) ? themeDetails.FG[Math.floor(Math.random() * themeDetails.FG.length)] :themeDetails.FG);
     function randLetter() {
           var letters = ["rotate(90deg)","rotate(180deg)","rotate(270deg)","rotate(0deg)"]
                 var letter = letters[Math.floor(Math.random() * letters.length)];

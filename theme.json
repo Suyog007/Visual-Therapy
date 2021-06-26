@@ -13,10 +13,6 @@
             "BG": "#FFFFFF"
         
         },
-        "CaptureTheTarget": {
-            "FG": "#000000",
-            "BG": "#FFFFFF"
-        },
         "Saccade": {
             "FG": "#000000",
             "BG": "#FFFFFF"
@@ -79,16 +75,12 @@
                 "BG": "#000000"
             
             },
-            "CaptureTheTarget": {
-                "FG": "Blue",
-                "BG": "#000000"
-            },
             "Saccade": {
                 "FG": "Blue",
                 "BG": "#000000"
             },
             "Pursuit": {
-                "FG": "#0000FF",
+                "FG": "Blue",
                 "BG": "#000000"
             },
             "FlipTheLetter": {
@@ -135,7 +127,7 @@
                 "BG": "#000000"
             },
             "FollowTheLetters": {
-                "FG": "#7a0707",
+                "FG": "Red",
                 "BG": "#000000"
             },
             "FruitCatch": {
@@ -143,16 +135,13 @@
                 "BG": "#000000"
             
             },
-            "CaptureTheTarget": {
-                "FG": "Red",
-                "BG": "#000000"
-            },
+           
             "Saccade": {
                 "FG": "Red",
                 "BG": "#000000"
             },
             "Pursuit": {
-                "FG": "#FF0000",
+                "FG": "Red",
                 "BG": "#000000"
             },
             "FlipTheLetter": {
@@ -201,7 +190,7 @@
             "BG": "#000000"
         },
         "FollowTheLetters": {
-            "FG": ["#FFF","#FFF"],
+            "FG": ["Blue","Red"],
             "BG": "#000000"
         },
         "FruitCatch": {
@@ -209,16 +198,13 @@
             "BG": "#000000"
         
         },
-        "CaptureTheTarget": {
-            "FG": ["Blue","Red"],
-            "BG": "#000000"
-        },
+        
         "Saccade": {
             "FG": ["Blue","Red"],
             "BG": "#000000"
         },
         "Pursuit": {
-            "FG": ["#0000FF","#FF0000"],
+            "FG": ["Blue","Red"],
             "BG": "#000000"
         },
         "FlipTheLetter": {

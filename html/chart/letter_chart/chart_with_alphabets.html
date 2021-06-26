@@ -70,6 +70,8 @@ div#four {
         var el = document.getElementById('letter');
         let gameConfig = JSON.parse(sessionStorage.getItem("gameConfig"));
         el.style.fontSize = gameConfig.font;
+        el.style.fontFamily = "Times New Roman";
+
         if(gameConfig.font == '96pt'){
             sizzes = 50;
         }else{
@@ -100,6 +102,10 @@ div#four {
 
     if (sessionStorage.getItem('chart') == 'BarChart')
     {
+        // if(gameConfig.font == '96pt')
+        // {
+        //     sizzes = 150;
+        // }
         var redcolor = 0
         var bluecolor = 0
         var col = ''
@@ -118,6 +124,7 @@ div#four {
                     else
                     {
                         bluecolor +=1
+                        col = y;
                     }
                     if (bluecolor >50)
                     {

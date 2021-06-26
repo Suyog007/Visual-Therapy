@@ -10,9 +10,7 @@ div { width: 50%; height: 50%; float: left; }
     
 
     let gameConfig = JSON.parse(sessionStorage.getItem("gameConfig"));
-    
-    console.log(gameConfig.font);
-function randLetter() {
+    function randLetter() {
     if (sessionStorage.getItem('key') == "letter"){
 
     var letters = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z","1","2",
@@ -103,12 +101,17 @@ document.write("<table id = '2' style='float:right;'>")
     var el4 = document.getElementById('4');
     el.style.fontSize = gameConfig.font;
     el.style.borderSpacing = "40 0px";
+    el.style.fontFamily = "Times New Roman";
     el2.style.fontSize = gameConfig.font;
     el2.style.borderSpacing = "40 0px";
+    el2.style.fontFamily = "Times New Roman";
     el3.style.fontSize = gameConfig.font;
     el3.style.borderSpacing = "40 0px";
+    el3.style.fontFamily = "Times New Roman";
     el4.style.fontSize = gameConfig.font;
     el4.style.borderSpacing = "40 0px";
+    el4.style.fontFamily = "Times New Roman";
+
 
 document.addEventListener('keypress',spaceKeyPress);
       function spaceKeyPress(e){
