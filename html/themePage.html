@@ -29,6 +29,7 @@
 <script>
     
 var themeJson = require('../theme.json');
+var displayNameJson = require('../displayName.json');
 var themename = "";
 var eye = "";
 var themeSelected = false;
@@ -43,7 +44,8 @@ $(".theme").on("click", function(){
         console.log(themeJson[themename])
 
         for(prop in themeJson[themename]){
-            $("#listContainer").append(`<button type="button" data-name="${prop}" class="button1 game1">${prop}</button>`);
+            console.log(displayNameJson[prop])
+            $("#listContainer").append(`<button type="button" data-name="${prop}" class="button1 game1">${displayNameJson[prop].displayName}</button>`);
         }
     }
     else{
@@ -72,7 +74,7 @@ $("#eyeContainer").on("click", ".eyeSelect", function(){
     eye = $(this).data("name");
     console.log(eye)
     for(prop in themeJson[themename][eye]){
-        $("#listContainer").append(`<button type="button" data-name="${prop}" class="button1 game2">${prop}</button>`);
+        $("#listContainer").append(`<button type="button" data-name="${prop}" class="button1 game2">${displayNameJson[prop].displayName}</button>`);
     }
 });
 

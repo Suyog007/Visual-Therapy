@@ -1,0 +1,25 @@
+{
+    "Monocular":{"displayName":"Monocular"},
+    "FindTheTarget":{"displayName":"Find The Target"},
+    "FollowTheLetters":{"displayName":"Follow The Letters"},
+    "FruitCatch":{"displayName":"Fruit Catch"},
+    "Saccade":{"displayName":"Saccade"},
+    "Pursuit":{"displayName":"Pursuit"},
+    "FlipTheLetter":{"displayName":"Flip The Letter"},
+    "PingPong":{"displayName":"Ping Pong"},
+    "BrickBreaker":{"displayName":"Brick Breaker"},
+    "FlappyBird":{"displayName":"Flappy Bird"},
+    "Snake":{"displayName":"Snake"},
+    "Pacman":{"displayName":"Pacman"},
+    "Goalie":{"displayName":"Goalie"},
+    "Left":{"displayName":"Left"},
+    "Right":{"displayName":"Right"},
+    "MFBF":{"displayName":"MFBF"},
+    "AntiSuppression":{"displayName":"Anti Suppression"},
+    "Charts":{"displayName":"Charts"},
+    "LetterChart":{"displayName":"Letter Chart"},
+    "SaccadicChart":{"displayName":"Saccadic Chart"},
+    "PeripheralChart":{"displayName":"Peripheral Chart"},
+    "BarChart":{"displayName":"Bar Chart"}
+    
+}
