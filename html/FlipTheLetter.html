@@ -12,7 +12,7 @@
 </style>
   <div id="myDiv"> 
   
-  <span id="mySpan"> B </span>
+  <span id="mySpan"> E </span>
   <script src="../js/utilities.js"></script>
 
   <script>
@@ -30,17 +30,17 @@
         return letter;
       }
       font = sessionStorage.getItem('font');
-      swal("Click W/A/S/D as per the direction of letter ")
+      swal("Click ↑/↓/←/→ as per the direction of letter ")
     rand = randLetter()
     document.getElementById("mySpan").style.transform = rand;
     document.getElementById("mySpan").style.fontSize = font;
-    document.addEventListener('keypress',spaceKeyPress);
+    document.addEventListener('keydown',spaceKeyPress);
       function spaceKeyPress(e){
-        if (e.keyCode == 98) {
+        if (e.keyCode == 66) {
           sessionStorage.setItem('key','FlipTheLetter')
             location.href = './select_level.html';
         }
-        if (e.keyCode == 97) {
+        if (e.keyCode == 37) {
           if (rand == "rotate(90deg)")
           {
           var snd = new Audio("click.wav");
@@ -57,7 +57,7 @@
 
         }
       }
-        if (e.keyCode == 115) {
+        if (e.keyCode == 40) {
           if (rand == "rotate(0deg)")
           {
           var snd = new Audio("click.wav");
@@ -76,7 +76,7 @@
 
         }
         }
-        if (e.keyCode == 100) {
+        if (e.keyCode == 39) {
           if (rand == "rotate(270deg)")
           {
           var snd = new Audio("click.wav");
@@ -94,7 +94,7 @@
 
         }
         }
-        if (e.keyCode == 119) {
+        if (e.keyCode == 38) {
           if (rand == "rotate(180deg)")
           {
 
