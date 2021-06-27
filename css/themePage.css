@@ -24,6 +24,7 @@
   }
   button {
     background: none;
+    background-color: #29d8db;
     border: 4px solid rgb(3, 132, 253);
     border-radius: 10px;
     color: rgb(3, 132, 253);
@@ -38,13 +39,15 @@
   }
   button::before,
   button::after {
-    background: skyblue;
+    background: #01578C;
     content: '';
     position: absolute;
     z-index: -1;
   }
   button:hover {
-    color: rgb(3, 132, 253);
+    color:#fff;
+    background: #01578C;
+    
   }
   .button1::after {
     height: 0;
