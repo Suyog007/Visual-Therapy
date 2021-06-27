@@ -1,26 +1,26 @@
 {
-    "FindTheTarget":[    {"font":"3.5pt"},{"font":"8.5pt"},{"font":"10.5pt"},{"font":"14.5pt"},{"font":"19.2pt"},{"font":"24.1pt"},{"font":"29.2pt"},{"font":"38.5pt"},{"font":"48pt"},{"font":"96pt"}],
-    "LetterChart":[     {"font":"3.5pt"},{"font":"8.5pt"},{"font":"10.5pt"},{"font":"14.5pt"},{"font":"19.2pt"},{"font":"24.1pt"},{"font":"29.2pt"},{"font":"38.5pt"},{"font":"48pt"},{"font":"96pt"}
+    "FindTheTarget":[    {"font":"6/6"},{"font":"6/9"},{"font":"6/12"},{"font":"6/18"},{"font":"6/24"},{"font":"6/30"},{"font":"6/36"},{"font":"6/48"},{"font":"6/60"},{"font":"6/120"}],
+    "LetterChart":[     {"font":"6/6"},{"font":"6/9"},{"font":"6/12"},{"font":"6/18"},{"font":"6/24"},{"font":"6/30"},{"font":"6/36"},{"font":"6/48"},{"font":"6/60"},{"font":"6/120"}
     ],
-    "SaccadicChart":[     {"font":"3.5pt"},{"font":"8.5pt"},{"font":"10.5pt"},{"font":"14.5pt"},{"font":"19.2pt"},{"font":"24.1pt"},{"font":"29.2pt"},{"font":"38.5pt"},{"font":"48pt"},{"font":"96pt"}
+    "SaccadicChart":[     {"font":"6/6"},{"font":"6/9"},{"font":"6/12"},{"font":"6/18"},{"font":"6/24"},{"font":"6/30"},{"font":"6/36"},{"font":"6/48"},{"font":"6/60"},{"font":"6/120"}
     ],
-    "BarChart":[     {"font":"3.5pt"},{"font":"8.5pt"},{"font":"10.5pt"},{"font":"14.5pt"},{"font":"19.2pt"},{"font":"24.1pt"},{"font":"29.2pt"},{"font":"38.5pt"},{"font":"48pt"},{"font":"96pt"}],
-    "PeripheralChart":[    {"font":"3.5pt"},{"font":"8.5pt"},{"font":"10.5pt"},{"font":"14.5pt"},{"font":"19.2pt"},{"font":"24.1pt"},{"font":"29.2pt"},{"font":"38.5pt"},{"font":"48pt"},{"font":"96pt"}
+    "BarChart":[     {"font":"6/6"},{"font":"6/9"},{"font":"6/12"},{"font":"6/18"},{"font":"6/24"},{"font":"6/30"},{"font":"6/36"},{"font":"6/48"},{"font":"6/60"},{"font":"6/120"}],
+    "PeripheralChart":[    {"font":"6/6"},{"font":"6/9"},{"font":"6/12"},{"font":"6/18"},{"font":"6/24"},{"font":"6/30"},{"font":"6/36"},{"font":"6/48"},{"font":"6/60"},{"font":"6/120"}
     ],
-    "find":[     {"font":"3.5pt"},{"font":"8.5pt"},{"font":"10.5pt"},{"font":"14.5pt"},{"font":"19.2pt"},{"font":"24.1pt"},{"font":"29.2pt"},{"font":"38.5pt"},{"font":"48pt"},{"font":"96pt"}
+    "find":[     {"font":"6/6"},{"font":"6/9"},{"font":"6/12"},{"font":"6/18"},{"font":"6/24"},{"font":"6/30"},{"font":"6/36"},{"font":"6/48"},{"font":"6/60"},{"font":"6/120"}
     ],
-    "FlipTheLetter":[    {"font":"3.5pt"},{"font":"8.5pt"},{"font":"10.5pt"},{"font":"14.5pt"},{"font":"19.2pt"},{"font":"24.1pt"},{"font":"29.2pt"},{"font":"38.5pt"},{"font":"48pt"},{"font":"96pt"}
+    "FlipTheLetter":[    {"font":"6/6"},{"font":"6/9"},{"font":"6/12"},{"font":"6/18"},{"font":"6/24"},{"font":"6/30"},{"font":"6/36"},{"font":"6/48"},{"font":"6/60"},{"font":"6/120"}
     ],
 
 
-    "FollowTheLetters":[ {"font":"3.5pt","speed":"Slow"},{"font":"8.5pt","speed":"Medium"},{"font":"10.5pt","speed":"Fast"},{"font":"14.5pt","speed":""},{"font":"19.2pt","speed":""},{"font":"24.1pt","speed":""},{"font":"29.2pt","speed":""},{"font":"38.5pt","speed":""},{"font":"48pt","speed":""},{"font":"96pt","speed":""}],
-    "letter":[ {"font":"3.5pt","speed":"Slow"},{"font":"8.5pt","speed":"Medium"},{"font":"10.5pt","speed":"Fast"},{"font":"14.5pt","speed":""},{"font":"19.2pt","speed":""},{"font":"24.1pt","speed":""},{"font":"29.2pt","speed":""},{"font":"38.5pt","speed":""},{"font":"48pt","speed":""},{"font":"96pt","speed":""}],
-    "Saccade":[ {"font":"3.5pt","number":2},{"font":"8.5pt","number":3},{"font":"10.5pt","number":4},{"font":"14.5pt","number":5},{"font":"19.2pt","number":""},{"font":"24.1pt","number":""},{"font":"29.2pt","number":""},{"font":"38.5pt","number":""},{"font":"48pt","number":""},{"font":"96pt","number":""}],
+    "FollowTheLetters":[ {"font":"6/6","speed":"Slow"},{"font":"6/9","speed":"Medium"},{"font":"6/12","speed":"Fast"},{"font":"6/18","speed":""},{"font":"6/24","speed":""},{"font":"6/30","speed":""},{"font":"6/36","speed":""},{"font":"6/48","speed":""},{"font":"6/60","speed":""},{"font":"6/120","speed":""}],
+    "letter":[ {"font":"6/6","speed":"Slow"},{"font":"6/9","speed":"Medium"},{"font":"6/12","speed":"Fast"},{"font":"6/18","speed":""},{"font":"6/24","speed":""},{"font":"6/30","speed":""},{"font":"6/36","speed":""},{"font":"6/48","speed":""},{"font":"6/60","speed":""},{"font":"6/120","speed":""}],
+    "Saccade":[ {"font":"6/6","number":2},{"font":"6/9","number":3},{"font":"6/12","number":4},{"font":"6/18","number":5},{"font":"6/24","number":""},{"font":"6/30","number":""},{"font":"6/36","number":""},{"font":"6/48","number":""},{"font":"6/60","number":""},{"font":"6/120","number":""}],
 
-    "Pursuit":[ {"font":"3.5pt","speed":"Slow","number":2},{"font":"8.5pt","speed":"Medium","number":3},{"font":"10.5pt","speed":"Fast","number":4},{"font":"14.5pt","speed":"","number":5},{"font":"19.2pt","speed":"","number":""},{"font":"24.1pt","speed":"","number":""},{"font":"29.2pt","speed":"","number":""},{"font":"38.5pt","speed":"","number":""},{"font":"48pt","speed":"","number":""},{"font":"96pt","speed":"","number":""}],
-    "BrickBreaker":[{"width_paddle":"Small","number":"Small","speed":"Slow"},{"width_paddle":"Medium","number":"Medium","speed":"Medium"},{"width_paddle":"Large","number":"Large","speed":"Fast"}],
+    "Pursuit":[ {"font":"6/6","speed":"Slow","number":2},{"font":"6/9","speed":"Medium","number":3},{"font":"6/12","speed":"Fast","number":4},{"font":"6/18","speed":"","number":5},{"font":"6/24","speed":"","number":""},{"font":"6/30","speed":"","number":""},{"font":"6/36","speed":"","number":""},{"font":"6/48","speed":"","number":""},{"font":"6/60","speed":"","number":""},{"font":"6/120","speed":"","number":""}],
+    "BrickBreaker":[{"width_paddle":"6/120","number":"Small","speed":"Slow"},{"width_paddle":"6/60","number":"Medium","speed":"Medium"},{"width_paddle":"6/48","number":"Large","speed":"Fast"},{"width_paddle":"6/36","number":"","speed":""},{"width_paddle":"6/30","number":"","speed":""},{"width_paddle":"6/24","number":"","speed":""},{"width_paddle":"6/18","number":"","speed":""},{"width_paddle":"6/12","number":"","speed":""},{"width_paddle":"6/9","number":"","speed":""},{"width_paddle":"6/6","number":"","speed":""}],
     "FlappyBird":[{"speed":"Slow","bird_size":"Small"},{"speed":"Medium","bird_size":"Medium"},{"speed":"Fast","bird_size":"Large"}],
-    "PingPong":[{"width_paddle":"Small","speed":"Slow"},{"width_paddle":"Medium","speed":"Medium"},{"width_paddle":"Large","speed":"Fast"}],
+    "PingPong":[{"width_paddle":"6/120","speed":"Slow"},{"width_paddle":"6/60","speed":"Medium"},{"width_paddle":"6/48","speed":"Fast"},{"width_paddle":"6/36","speed":""},{"width_paddle":"6/30","speed":""},{"width_paddle":"6/24","speed":""},{"width_paddle":"6/18","speed":""},{"width_paddle":"6/12","speed":""},{"width_paddle":"6/9","speed":""},{"width_paddle":"6/6","speed":""} ],
     "Snake":[{"speed":"Slow"},{"speed":"Medium"},{"speed":"Fast"}],
     "Pacman":[{"speed":"Slow"},{"speed":"Medium"},{"speed":"Fast"}],
     "Goalie": [{"speed":"Slow"},{"speed":"Medium"},{"speed":"Fast"}],
