@@ -34,7 +34,6 @@
   key = keys[j]
   var select_option = '<div class="box"><select id = ' + key+'1>';
     select_option += '<option value= not_defined >' + key + '</option>';
-
   for(i = 0; i < levels; i++) { 
     if (json[chart_name][i][key] != "")
 {
@@ -43,6 +42,15 @@
   select_option += '</select></div>';
   document.getElementById(key).innerHTML = select_option;
  }
+ var e = document.getElementById("font1");
+ if (e != null && e.value == "not_defined")
+{
+  var foo = document.getElementById('font');
+  var select = foo.getElementsByTagName('select');
+select[0].options[0].text = 'Vision';
+
+}
+ // e.innerHTML = "Vision";
 
 function check_font()
 {
