@@ -8,5 +8,5 @@ var getColor = (col) => {
 var getFontSize = (mm) => {
     let inchData = parseInt(localStorage.getItem("inchData"));
     let mmData = inchData/25.4;
-    return (parseInt(mm) * mmData );
+    return ((parseInt(mm) * mmData )+"px");
 }
