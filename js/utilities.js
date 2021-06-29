@@ -4,3 +4,9 @@ var getColor = (col) => {
         return col;
     return color;
 };
+
+var getFontSize = (mm) => {
+    let inchData = parseInt(localStorage.getItem("inchData"));
+    let mmData = inchData/25.4;
+    return (parseInt(mm) * mmData );
+}

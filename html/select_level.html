@@ -22,6 +22,7 @@
 </div>
 </body>
 <script>window.$ = window.jQuery = require('jquery');</script>
+<script src="../js/utilities.js"></script>
 <script>
   let gameConfig ={}
   var json = require('./levels.json');
@@ -60,7 +61,8 @@ if (element != null)
   str = element.value
   if (str == "6/120")
   {
-    font = "96pt"
+    font = "96pt";
+    font = getFontSize(34); //here the size is in mm
   }
   else if (str == "6/60")
   {
