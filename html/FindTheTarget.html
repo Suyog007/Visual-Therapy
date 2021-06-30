@@ -31,23 +31,19 @@
 
     <div id = "letter" class="letter_chart">
         <script src="../js/utilities.js"></script>
-
         <script>
+            let font = sessionStorage.getItem('font')
+            let windowWidth = window.innerWidth;
+            let windowHeight = window.innerHeight;
+            let x1 = Math.ceil(font.split("px")[0]);
+            let numRows = Math.floor((windowHeight/x1) - 1 );
+            let numCols = Math.floor((windowWidth/x1) - 1);
             let swal = require('sweetalert');
-            var RowCol= [
-            {'col':25,'row':10},
-            {'col':21,'row':10},
-            {'col':13,'row':5}
-            ]
-            font = sessionStorage.getItem('font')
-            console.log(font)
-            if(font == '96pt'){
-                selectedRowCol = RowCol[2];
-            }else if(font == '48pt'){
-                selectedRowCol = RowCol[1];
-            }else{
-                selectedRowCol = RowCol[0];
+            selectedRowCol = {
+                "row": numRows,
+                "col": numCols
             }
+
             var chartss = document.getElementById("letter");
             chartss.style.cssText = "grid-template-columns: repeat("+ selectedRowCol.col +", 1fr); grid-template-rows: repeat("+ selectedRowCol.row +", 1fr);"
         function randLetter() {    
