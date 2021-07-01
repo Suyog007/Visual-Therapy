@@ -127,7 +127,8 @@ document.addEventListener('keypress',spaceKeyPress);
                         count = count - 1;
                         var element = document. getElementById(clicked_id).style.visibility = 'hidden';;
                         if (count == 0){
-                            swal('Game over')
+                            swal('Game over. You won in '+(document.getElementById("countdown")).innerHTML.slice(0,-17) + 'seconds.')
+
                             .then((value) => {
                                 window.location = './select_level.html';
                                 });
