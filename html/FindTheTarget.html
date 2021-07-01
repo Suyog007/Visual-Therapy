@@ -36,8 +36,8 @@
             let windowWidth = window.innerWidth;
             let windowHeight = window.innerHeight;
             let x1 = Math.ceil(font.split("px")[0]);
-            let numRows = Math.floor((windowHeight/x1) - 1 );
-            let numCols = Math.floor((windowWidth/x1) - 1);
+            let numRows = Math.floor(windowHeight/x1)-1;
+            let numCols = Math.floor(windowWidth/x1)-1;
             let swal = require('sweetalert');
             selectedRowCol = {
                 "row": numRows,
