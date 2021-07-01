@@ -29,6 +29,8 @@
     <script>
 let swal = require('sweetalert');
 let win_count = 0;
+let total_count = 0;
+
 let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
         document.body.style.backgroundColor = getColor(themeDetails.BG);
         var List1 = [
@@ -77,6 +79,12 @@ let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
           var class_id;
         let bool = 0;
         let num = sessionStorage.getItem("number");
+        if (num == 1)
+        {
+          to_click = randLetter();
+        swal("please click " + to_click);
+
+        }
         if (num == 2)
         {
         to_click = randLetter();
@@ -156,13 +164,33 @@ let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
         document.write("</button>");
       }
       function clicked(event) {
-        console.log(event.value);
+        if (num ==1)
+        {
+        if (event.value == to_click ) {
+          var snd = new Audio("click.wav");
+                            snd.play();
+                            to_click = randLetter();
+                            swal("please click " + to_click);
+
+          win_count +=1;
+
+        }
+        else 
+        {
+          var snd = new Audio("wrong_click.wav");
+                            snd.play();
+          bool = 0;
+          total_count +=1;
+        }
+       
+      }
         if (num ==2)
         {
         if (event.value == to_click && bool == 0) {
           var snd = new Audio("click.wav");
                             snd.play();
             bool +=1;
+
         }
        
         else if (event.value == to_click2 && bool == 1) 
@@ -174,6 +202,8 @@ let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
             to_click = randLetter();
         to_click2 = randLetter();
         to_click3 = randLetter();
+        win_count +=1;
+
 
       swal("please click " + to_click+" ," +to_click2+" in order");
         }
@@ -182,6 +212,8 @@ let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
           var snd = new Audio("wrong_click.wav");
                             snd.play();
           bool = 0;
+          total_count +=1;
+
         }
       }
         if (num ==3)
@@ -206,6 +238,8 @@ let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
             to_click = randLetter();
         to_click2 = randLetter();
         to_click3 = randLetter();
+        win_count +=1;
+
 
       swal("please click " + to_click+" ," +to_click2+" ," +to_click3 + " in order");
         }
@@ -213,6 +247,7 @@ let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
         {
           var snd = new Audio("wrong_click.wav");
                             snd.play();
+                            total_count +=1;
           bool = 0;
         }
       }
@@ -245,6 +280,7 @@ let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
         to_click2 = randLetter();
         to_click3 = randLetter();
         to_click4 = randLetter();
+        win_count +=1;
 
         swal("please click " + to_click+" ," +to_click2+" ," +to_click3 + ", "+to_click4+" in order");
         }
@@ -253,6 +289,7 @@ let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
           var snd = new Audio("wrong_click.wav");
                             snd.play();
           bool = 0;
+          total_count +=1
         }
       }
       if (num ==5)
@@ -291,6 +328,7 @@ let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
         to_click3 = randLetter();
         to_click4 = randLetter();
         to_click5 = randLetter();
+        win_count +=1;
 
 
         swal("please click " + to_click+" ," +to_click2+" ," +to_click3 + ", "+to_click4+", "+to_click5+" in order");
@@ -299,6 +337,7 @@ let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
         {
           var snd = new Audio("wrong_click.wav");
                             snd.play();
+                            total_count +=1;
           bool = 0;
         }
       }
@@ -350,7 +389,7 @@ let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
 
         return speed;
       }
-      var timeleft = 300;
+      var timeleft = 30;
 var downloadTimer = setInterval(function(){
   if (timeleft <= 6)
   {
@@ -359,7 +398,7 @@ var downloadTimer = setInterval(function(){
 
   }
   if(timeleft <= 0){
-    swal('Time up. You won '+win_count + ' games.').then((value) => {
+    swal('Time up. You won '+win_count + ' games.\r\n Accuracy Rate : '+(win_count/(win_count+total_count))*100+' %').then((value) => {
       sessionStorage.setItem('key','Pursuit')
       location.href = "./select_level.html";
       // window.location = './select_level.html';
