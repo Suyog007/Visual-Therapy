@@ -29,6 +29,7 @@ button {
 
 let swal = require('sweetalert');
 let win_count = 0;
+let total_count = 0;
 let num = sessionStorage.getItem("number");
 let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
         document.body.style.backgroundColor = getColor(themeDetails.BG);
@@ -192,6 +193,7 @@ function clicked(event) {
           var snd = new Audio("wrong_click.wav");
                             snd.play();
           bool = 0;
+          total_count +=1
         }
       }
         if (num ==3)
@@ -231,6 +233,8 @@ function clicked(event) {
           var snd = new Audio("wrong_click.wav");
                             snd.play();
           bool = 0;
+          total_count +=1;
+
         }
       }
       if (num ==4)
@@ -281,6 +285,8 @@ function clicked(event) {
           var snd = new Audio("wrong_click.wav");
                             snd.play();
           bool = 0;
+          total_count +=1;
+
         }
       }
       if (num ==5)
@@ -341,6 +347,8 @@ function clicked(event) {
           var snd = new Audio("wrong_click.wav");
                             snd.play();
           bool = 0;
+          total_count +=1;
+
         }
       }
       }
@@ -373,7 +381,7 @@ var downloadTimer = setInterval(function(){
 
   }
   if(timeleft <= 0){
-    swal('Time up. You won '+win_count + ' games.').then((value) => {
+    swal('Time up. You won '+win_count + ' games.\r\n Accuracy Rate : '+(win_count/(win_count+total_count))*100+' %').then((value) => {
       sessionStorage.setItem('key','Saccade')
       location.href = "./select_level.html";
       // window.location = './select_level.html';
