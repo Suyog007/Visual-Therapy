@@ -328,12 +328,12 @@ option.style.float = "right";
         val = 0.2;
       }
        sessionStorage.setItem('speed',val);
-       sessionStorage.setItem('font',font);
        if (chart_name == 'Pursuit'  )
        {
         check_bird()
         check_font()
       check_paddle()
+      sessionStorage.setItem('font',font);
         gameConfig ={"font":font,"speed":val,"number":document.getElementById("number1").value};
         sessionStorage.setItem('number',document.getElementById("number1").value);
 
@@ -344,6 +344,7 @@ option.style.float = "right";
         check_bird()
         check_font()
       check_paddle()
+      sessionStorage.setItem('font',font);
         gameConfig ={"font":font,"speed":val};
 
        }
