@@ -1,4 +1,4 @@
-const {app, ipcMain, BrowserWindow, session, dialog , Menu} = require('electron')
+const {app,globalShortcut, ipcMain, BrowserWindow, session, dialog , Menu} = require('electron')
 // const path = require('path')
 
 require('electron-reload')(__dirname);
@@ -22,8 +22,23 @@ function createWindow () {
   win.maximize();
   win.show();
 }
-Menu.setApplicationMenu(false)
-app.whenReady().then(createWindow)
+// Menu.setApplicationMenu(false)
+app.whenReady().then(() => {
+  globalShortcut.register('Control+H', () => {
+
+    const win = new BrowserWindow({
+      width: 810,
+      height: 650,
+      autoHideMenuBar: true,
+      webPreferences: {
+        nodeIntegration: true,
+        enableRemoteModule: true
+      }
+    })
+  
+    win.loadFile('html/helpPage.html')
+  })
+}).then(createWindow)
 
 app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') {

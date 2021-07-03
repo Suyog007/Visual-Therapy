@@ -1,15 +1,17 @@
 .swal-overlay {
-    background-color: rgb(255,255,255);
+    background-color: rgb(99, 70, 70);
   }
   .swal-modal {
-    background-color:rgb(255,255,255);
+    background-color:rgb(44, 4, 4);
     border: 5px solid rgb(3, 132, 253);
+    height:300px;
+    width:800px;
   }
   .swal-text {
     padding: 17px;
-    font-size: 22px;
+    font-size: 32px;
     display: block;
     margin: 22px;
     text-align: center;
-    color: rgb(3, 132, 253);
+    color: rgb(255, 255, 255);
   }

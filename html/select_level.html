@@ -22,11 +22,11 @@
 </div>
 </body>
 <script>window.$ = window.jQuery = require('jquery');</script>
+<script src="../js/utilities.js"></script>
 <script>
   let gameConfig ={}
   var json = require('./levels.json');
   chart_name = sessionStorage.getItem('key')
-  console.log(chart_name)
   levels = (json[chart_name].length);
   var keys = [];
  for(var k in json[chart_name][0]) keys.push(k);
@@ -35,7 +35,6 @@
   key = keys[j]
   var select_option = '<div class="box"><select id = ' + key+'1>';
     select_option += '<option value= not_defined >' + key + '</option>';
-
   for(i = 0; i < levels; i++) { 
     if (json[chart_name][i][key] != "")
 {
@@ -44,7 +43,147 @@
   select_option += '</select></div>';
   document.getElementById(key).innerHTML = select_option;
  }
+ var e = document.getElementById("font1");
+ if (e != null && e.value == "not_defined")
+{
+  var foo = document.getElementById('font');
+  var select = foo.getElementsByTagName('select');
+select[0].options[0].text = 'Vision';
 
+}
+ // e.innerHTML = "Vision";
+
+function check_font()
+{
+ var element = document.getElementById("font1");
+if (element != null)
+{
+  str = element.value
+  if (str == "6/120")
+  {
+    // font = "96pt";
+    font = getFontSize(14.5); //here the size is in mm
+  }
+  else if (str == "6/60")
+  {
+    // font = "48pt"
+    font = getFontSize(7.25);
+  }
+  else if (str == "6/48")
+  {
+    // font = "38.5pt"
+    font = getFontSize(5.8);
+  }
+  else if (str == "6/36")
+  {
+    // font = "29.2pt"
+    font = getFontSize(4.35);
+  }
+  else if (str == "6/30")
+  {
+    // font = "24.1pt"
+    font = getFontSize(3.625);
+  }
+  else if (str == "6/24")
+  {
+    // font = "19.2pt"
+    font = getFontSize(2.9);
+
+  }
+  else if (str == "6/18")
+  {
+    // font = "14.5pt"
+    font = getFontSize(2.175);
+
+  }
+  else if (str == "6/12")
+  {
+    // font = "10.5pt"
+    font = getFontSize(1.45);
+
+  }else if (str == "6/9")
+  {
+    // font = "8.5pt"
+    font = getFontSize(1.088);
+
+  }else 
+  {
+    // font = "3.5pt"
+    font = getFontSize(0.725);
+
+  }
+}
+}
+
+function check_paddle()
+{
+ var element = document.getElementById("width_paddle1");
+if (element != null)
+{
+  str = element.value
+  if (str == "6/120")
+  {
+    width_paddle = "70px"
+  }
+  else if (str == "6/60")
+  {
+    width_paddle = "50px"
+  }
+  else if (str == "6/48")
+  {
+    width_paddle = "38px"
+  }
+  else if (str == "6/36")
+  {
+    width_paddle = "30px"
+  }
+  else if (str == "6/30")
+  {
+    width_paddle = "24px"
+  }
+  else if (str == "6/24")
+  {
+    width_paddle = "20px"
+  }
+  else if (str == "6/18")
+  {
+    width_paddle = "15px"
+  }
+  else if (str == "6/12")
+  {
+    width_paddle = "10px"
+  }else if (str == "6/9")
+  {
+    width_paddle = "8px"
+  }else 
+  {
+    width_paddle = "6px"
+  }
+}
+}
+
+function check_bird()
+{
+ var element = document.getElementById("bird_size1");
+if (element != null)
+{
+  str = element.value
+  if (str == "6/18")
+  {
+    size_bird = "8"
+  }
+  else if (str == "6/12")
+  {
+    size_bird = "6"
+  }else if (str == "6/6")
+  {
+    size_bird = "4"
+  }
+  else{
+    size_bird = "2"
+  }
+}
+}
  var option = document.createElement("button");
  option.addEventListener('click',check);
  document.body.appendChild(option);
@@ -70,19 +209,10 @@ option.style.float = "right";
       {
         speed = 5;
       }
-      if (document.getElementById("width_paddle1").value == "Small")
-      {
-        width = 70
-      }
-      else if(document.getElementById("width_paddle1").value == "Medium")
-      {
-        width = 100;
-      }
-      else
-      {
-        width = 150;
-      }
-   gameConfig ={"width_paddle":width,"speed":speed};
+      check_bird()
+      check_font()
+      check_paddle()
+   gameConfig ={"width_paddle":width_paddle,"speed":speed};
   sessionStorage.setItem('speed',speed);
     }
     else if(chart_name == 'Goalie' || chart_name == 'Pacman' || chart_name == 'Snake' )
@@ -93,12 +223,15 @@ option.style.float = "right";
       }
       else if(document.getElementById("speed1").value == "Medium")
       {
-        val = 3;
+        val = 5;
       }
       else
       {
-        val = 5;
+        val = 15;
       }
+      check_bird()
+      check_font()
+      check_paddle()
        gameConfig ={"speed":val};
        sessionStorage.setItem('speed',val);
  
@@ -116,6 +249,9 @@ option.style.float = "right";
       {
         val = 5;
       }
+      check_bird()
+      check_font()
+      check_paddle()
        gameConfig ={"speed":val};
        sessionStorage.setItem('speed',val);
  
@@ -135,19 +271,11 @@ option.style.float = "right";
         speed = 10;
       }
 
-      if (document.getElementById("bird_size1").value == "Small")
-      { 
-        bs= 2
-      }
-      else if(document.getElementById("bird_size1").value == "Medium")
-      {
-        bs = 3;
-      }
-      else
-      {
-        bs = 6;
-      }
-       gameConfig ={"speed":speed,"bird_size":bs};
+      check_bird()
+      check_font()
+      check_paddle()
+      console.log(size_bird)
+       gameConfig ={"speed":speed,"bird_size":size_bird};
        sessionStorage.setItem('speed',speed);
  
     }
@@ -165,18 +293,6 @@ option.style.float = "right";
       {
         speed = 5;
       }
-      if (document.getElementById("width_paddle1").value == "Small")
-      {
-        width = 70
-      }
-      else if(document.getElementById("width_paddle1").value == "Medium")
-      {
-        width = 100;
-      }
-      else
-      {
-        width = 150;
-      }
       if (document.getElementById("number1").value == "Small")
       {
         num = 7
@@ -189,8 +305,11 @@ option.style.float = "right";
       {
         num = 15;
       }
-    
-       gameConfig ={"width_paddle":width,"speed":speed,"number":num};
+
+      check_bird()
+      check_font()
+      check_paddle()
+       gameConfig ={"width_paddle":width_paddle,"speed":speed,"number":num};
        sessionStorage.setItem('speed',speed);
 
     }
@@ -198,59 +317,59 @@ option.style.float = "right";
     {
       if (document.getElementById("speed1").value == "Slow")
       {
-        val = 0.05;
+        val = 0.02;
       }
       else if(document.getElementById("speed1").value == "Medium")
       {
-        val = 0.1;
+        val = 0.03;
       }
       else
       {
-        val = 0.2;
+        val = 0.05;
       }
        sessionStorage.setItem('speed',val);
-       sessionStorage.setItem('font',document.getElementById("font1").value);
        if (chart_name == 'Pursuit'  )
        {
-        gameConfig ={"font":document.getElementById("font1").value,"speed":val,"number":document.getElementById("number1").value};
+        check_bird()
+        check_font()
+      check_paddle()
+      sessionStorage.setItem('font',font);
+        gameConfig ={"font":font,"speed":val,"number":document.getElementById("number1").value};
         sessionStorage.setItem('number',document.getElementById("number1").value);
 
 
        }
        else
        {
-        gameConfig ={"font":document.getElementById("font1").value,"speed":val};
+        check_bird()
+        check_font()
+      check_paddle()
+      sessionStorage.setItem('font',font);
+        gameConfig ={"font":font,"speed":val};
 
        }
     }
     else if (chart_name == 'Saccade')
     {
-      sessionStorage.setItem('font',document.getElementById("font1").value);
-      gameConfig ={"font":document.getElementById("font1").value,"number":document.getElementById("number1").value};
+      check_bird()
+      check_font()
+      check_paddle()
+      sessionStorage.setItem('font',font);
+      gameConfig ={"font":font,"number":document.getElementById("number1").value};
         sessionStorage.setItem('number',document.getElementById("number1").value);
 
     }
     else
     {
-      console.log(chart_name)
-       gameConfig ={"font":document.getElementById("font1").value};
-       console.log(gameConfig)
-       sessionStorage.setItem('font',document.getElementById("font1").value);
+      check_bird()
+      check_font()
+      check_paddle()
+       gameConfig ={"font":font};
+       sessionStorage.setItem('font',font);
 
     }
   let selectedGame = sessionStorage.getItem('key');
-  // console.log(document.getElementById("width_paddle1").value)
-  // console.log(document.getElementById("number1").value)
-  // console.log(document.getElementById("font1").value)
-
-  // if (document.getElementById("width_paddle1").value == 'not_defined' || document.getElementById("speed1") == 'not_defined' || document.getElementById("number1") == 'not_defined' || document.getElementById("font1") == 'not_defined')
-  // {
-  //   console.log('ho')
-  // }
-  // else
-  // {
     sessionStorage.setItem("gameConfig", JSON.stringify(gameConfig));
-    //console.log(gameConfig)
     var lis1 = []
     for( x in gameConfig)
     {
@@ -259,14 +378,8 @@ option.style.float = "right";
     var check = lis1.includes("not_defined");
     if (check != true)
     {
-      //console.log(selectedGame)
       location.href = `./${selectedGame}.html`;
     }
-  // location.href = `./${selectedGame}.html`;
-  // }
-  // let gameConfig = json[chart_name][level];
-  // console.log((gameConfig))
-  // ,"font":document.getElementById("font1").value
 
 }
   
@@ -275,21 +388,3 @@ $("#themeBack").on("click", function(){
 });
 </script>
 </html>
-<!-- 
-
-<html>
-  <body>
-    <label for="cars">Choose a car:</label>
-      <select name="cars" id="cars">
-        <option value="volvo">Cars</option>
-        <option value="saab">Saab</option>
-        <option value="opel">Opel</option>
-        <option value="audi">Audi</option>
-      </select>
-  </body>
-
-  <script>
-    var e = document.getElementById("cars");
-    console.log(e.value);
-  </script>
-</html> -->
