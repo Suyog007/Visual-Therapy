@@ -1,6 +1,6 @@
 stringToSum = (naam) => [...naam||"A"].reduce((a, x) => a += x.codePointAt(0), 0);
 function validatePassword(username, password){
-    return true;
+    
     let isCorrect = false;
     if(isNaN(password)){
         return false;
