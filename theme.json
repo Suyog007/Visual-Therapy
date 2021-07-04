@@ -191,7 +191,7 @@
             "BG": "#000000"
         },
         "FlipTheLetter": {
-            "FG": "Blue",
+            "FG": ["Blue","Red"],
             "BG": "#000000"
         },
         "PingPong": {
