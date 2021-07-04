@@ -59,57 +59,52 @@ function check_font()
 if (element != null)
 {
   str = element.value
-  if (str == "6/120")
+  if (str == "6/60")
   {
     // font = "96pt";
     font = getFontSize(14.5); //here the size is in mm
   }
-  else if (str == "6/60")
+  else if (str == "6/48")
   {
     // font = "48pt"
     font = getFontSize(7.25);
   }
-  else if (str == "6/48")
+  else if (str == "6/36")
   {
     // font = "38.5pt"
     font = getFontSize(5.8);
   }
-  else if (str == "6/36")
+  else if (str == "6/30")
   {
     // font = "29.2pt"
     font = getFontSize(4.35);
   }
-  else if (str == "6/30")
+  else if (str == "6/24")
   {
     // font = "24.1pt"
     font = getFontSize(3.625);
   }
-  else if (str == "6/24")
+  else if (str == "6/18")
   {
     // font = "19.2pt"
     font = getFontSize(2.9);
 
   }
-  else if (str == "6/18")
+  else if (str == "6/12")
   {
     // font = "14.5pt"
     font = getFontSize(2.175);
 
   }
-  else if (str == "6/12")
+  else if (str == "6/9")
   {
     // font = "10.5pt"
     font = getFontSize(1.45);
 
-  }else if (str == "6/9")
+  }else if (str == "6/6")
   {
     // font = "8.5pt"
     font = getFontSize(1.088);
-
-  }else 
-  {
-    // font = "3.5pt"
-    font = getFontSize(0.725);
 
   }
 }
@@ -239,15 +234,15 @@ option.style.float = "right";
     else if (chart_name == 'FruitCatch'){
       if (document.getElementById("speed1").value == "Slow")
       {
-        val = 2
+        val = 12000
       }
       else if(document.getElementById("speed1").value == "Medium")
       {
-        val = 3;
+        val = 9000;
       }
       else
       {
-        val = 5;
+        val = 6000;
       }
       check_bird()
       check_font()
