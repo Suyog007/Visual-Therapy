@@ -1,10 +1,13 @@
 {
-  "name": "visualapp",
-  "version": "1.0.0",
-  "description": "Visual App for Eye",
+  "name": "amblyo",
+  "version": "0.1.0",
+  "description": "Visual thrapy App for Eye",
   "main": "main.js",
   "scripts": {
-    "start": "electron ."
+    "start": "electron .",
+    "version": "electron --version",
+    "package": "electron-packager \"./\" --platform=win32 --arch=ia32 AmblyoGames --out=\"./build/\" --overwrite",
+    "build": "node build.js"
   },
   "author": "FivePandav",
   "license": "MIT",
@@ -12,7 +15,12 @@
     "bootstrap": "^4.6.0",
     "electron": "^11.2.2",
     "electron-reload": "^1.5.0",
+    "electron-squirrel-startup": "^1.0.0",
     "jquery": "^3.6.0",
     "sweetalert": "^2.1.2"
+  },
+  "devDependencies": {
+    "electron-builder-squirrel-windows": "^22.11.8",
+    "electron-winstaller": "^5.0.0"
   }
 }

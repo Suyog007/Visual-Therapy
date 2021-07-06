@@ -112,6 +112,7 @@
             });
         });
         document.getElementById("Continue").addEventListener('click', function(e){
+            console.log("here")
             var colors = document.getElementsByClassName("colordiv");
             var arr = [];
             Array.from(colors).forEach(function(elem){
@@ -123,6 +124,7 @@
                 sessionStorage.setItem(colorName, colorValue);
             });
             fs.writeFileSync('colordata', JSON.stringify(arr), "utf-8");
+            window.location = "../index.html";
         });
     </script>
 </body>
