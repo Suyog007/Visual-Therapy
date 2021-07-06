@@ -33,15 +33,31 @@
         <script src="../js/utilities.js"></script>
         <script>
             let font = sessionStorage.getItem('font')
+            console.log(font)
             let windowWidth = window.innerWidth;
             let windowHeight = window.innerHeight;
             let x1 = Math.ceil(font.split("px")[0]);
             let numRows = Math.floor(windowHeight/x1)-1;
             let numCols = Math.floor(windowWidth/x1)-1;
             let swal = require('sweetalert');
+            if ((numCols * numRows) > 50)
+            {
+                letter_count = 39;
+            }
+            else
+            {
+                letter_count = 18;
+            }
             selectedRowCol = {
                 "row": numRows,
                 "col": numCols
+            }
+            if (numRows >20 || numCols>20)
+            {
+                selectedRowCol = {
+                "row": 30,
+                "col": 30
+                }
             }
 
             var chartss = document.getElementById("letter");
@@ -56,16 +72,33 @@
         let to_click = randLetter();
         let count =0;
         let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
-        console.log(themeDetails)
         document.body.style.backgroundColor = getColor(themeDetails.BG);
 
         // document.body.style.fontC = getColor(themeDetails.FG);
         swal('Please press the '+to_click);
-        
+        click_list =[]
+        for (i = 0 ; i<=letter_count; i++)
+        {
+            var x = Math.floor((Math.random() * (selectedRowCol.row*selectedRowCol.col)) + 1);
+        while (click_list.includes(x))
+        {
+        var x = Math.floor((Math.random() * ((selectedRowCol.row*selectedRowCol.col)-1)) + 1);
+        }
+        click_list.push(x)
+        }
             for (i = 1; i<=(selectedRowCol.row*selectedRowCol.col);i++)
                     {
                         value = randLetter()
+                                while (value == to_click)
+                                {
+                                    value = randLetter()
+                                }
+                            
                         if (i == ((selectedRowCol.row*selectedRowCol.col)))
+                        {
+                            value = to_click;
+                        }
+                        if (click_list.includes(i))
                         {
                             value = to_click;
                         }
@@ -100,9 +133,11 @@ document.addEventListener('keypress',spaceKeyPress);
                             var snd = new Audio("click.wav");
                             snd.play();
                         count = count - 1;
+                        time = 300
                         var element = document. getElementById(clicked_id).style.visibility = 'hidden';;
                         if (count == 0){
-                            swal('Game over')
+                            swal('Game over. You won in '+ String(time - parseInt(document.getElementById("countdown").innerHTML.slice(0,-17))) + ' seconds.')
+
                             .then((value) => {
                                 window.location = './select_level.html';
                                 });

@@ -4,10 +4,6 @@
             "FG": "#000000",
             "BG": "#FFFFFF"
         },
-        "FollowTheLetters": {
-            "FG": "#000000",
-            "BG": "#FFFFFF"
-        },
         "FruitCatch": {
             "Fruit": "#000000",
             "BG": "#FFFFFF"
@@ -26,7 +22,7 @@
         },
         "PingPong": {
             "Ball": "#000000",
-            "Paddle": "Red",
+            "Paddle": ["#1f39ca","#db4416"],
             "BG": "#FFFFFF"
         },
         "BrickBreaker": {
@@ -62,10 +58,6 @@
     "MFBF":{
         "Left":{
             "FindTheTarget": {
-                "FG": "Blue",
-                "BG": "#000000"
-            },
-            "FollowTheLetters": {
                 "FG": "Blue",
                 "BG": "#000000"
             },
@@ -122,10 +114,6 @@
         },
         "Right":{
             "FindTheTarget": {
-                "FG": "Red",
-                "BG": "#000000"
-            },
-            "FollowTheLetters": {
                 "FG": "Red",
                 "BG": "#000000"
             },
@@ -188,10 +176,6 @@
             "FG": ["Blue","Red"],
             "BG": "#000000"
         },
-        "FollowTheLetters": {
-            "FG": ["Blue","Red"],
-            "BG": "#000000"
-        },
         "FruitCatch": {
             "Fruit": "Red",
             "BG": "#000000"
@@ -207,7 +191,7 @@
             "BG": "#000000"
         },
         "FlipTheLetter": {
-            "FG": "Blue",
+            "FG": ["Blue","Red"],
             "BG": "#000000"
         },
         "PingPong": {
