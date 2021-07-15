@@ -34,9 +34,10 @@
         let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
         var el = document.getElementById('letter');
         font = gameConfig.font;
-        el.style.fontSize = font;
+        var numb = parseInt(font,10);
+        el.style.fontSize = Math.floor(numb)+"px"
     function randLetter() {
-        console.log(sessionStorage.getItem('key'))
+        
         if (sessionStorage.getItem('key') == "letter"){
 
         var letters = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z","1","2",
@@ -88,7 +89,8 @@
                                 document.write(`<p style='font-size:`+ currentFont()+`'>`)
                             }
                             // classIndex = document.getElementsByClassName("letter_chart");
-                            ea = `<span style='height:${radius}px;position:absolute;transform:rotate(${origin}deg);transform-origin:0 100%'><span style="position:absolute; transform-origin: center;transform: rotate(${-origin}deg)">${randLetter()}</span></span>`;
+                            var texttoshow = randLetter();
+                            ea = `<span style='height:${radius}px;position:absolute;transform:rotate(${origin}deg);transform-origin:0 100%'><span style="position:absolute; transform-origin: center;transform: rotate(${-origin}deg)">${texttoshow}</span></span>`;
                             document.write(ea)
                             // classIndex.innerHTML += ea;
                             origin += deg;
