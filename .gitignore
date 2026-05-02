@@ -74,7 +74,10 @@ patches/mtime-cache.json
 
 
 
-#own
+# App-generated data files
 visualdata
 inchData
 colordata
+
+# macOS
+.DS_Store
