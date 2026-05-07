@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-    <link rel="stylesheet" href="../css/swan.css"></link>
+    <link rel="stylesheet" href="../css/swan.css"/>
     <style>
         .letter_chart {
 		display: grid;
@@ -30,6 +30,7 @@
 
 
     <div id = "letter" class="letter_chart">
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert@2.1.2/dist/sweetalert.min.js"></script>
         <script src="../js/utilities.js"></script>
         <script>
             let font = sessionStorage.getItem('font')
@@ -39,7 +40,8 @@
             let x1 = Math.ceil(font.split("px")[0]);
             let numRows = Math.floor(windowHeight/x1)-1;
             let numCols = Math.floor(windowWidth/x1)-1;
-            let swal = require('sweetalert');
+
+
             if ((numCols * numRows) > 50)
             {
                 letter_count = 39;

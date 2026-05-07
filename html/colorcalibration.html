@@ -64,53 +64,61 @@
 
     </div>
     <script>
-        var colorJson = require('./colors.json');
-        var colorsElem = document.getElementById("colors");
-        colorJson.forEach(element => {
-           var colorName = element.name;
-           var colorArr = element.colors;
-           var tempHtml = `<div class="color">${colorName}<div id="color-${colorName}" data-colorname="${colorName}" class="colordiv" data-color="${colorArr[0]}" style="background-color:${colorArr[0]};"></div>`;
-           tempHtml += `<div class="colorSelections">`
-            colorArr.forEach(col => {
-                tempHtml += `<div class="colorSelection" data-color="${col}" data-parent="color-${colorName}" style="background-color: ${col}"></div>`;
+        var colorJson = null;
+
+        function init() {
+            fetch('./colors.json')
+                .then(function(response) { return response.json(); })
+                .then(function(data) {
+                    colorJson = data;
+                    renderColors();
+                    checkExistingData();
+                });
+        }
+
+        function renderColors() {
+            var colorsElem = document.getElementById("colors");
+            colorJson.forEach(function(element) {
+               var colorName = element.name;
+               var colorArr = element.colors;
+               var tempHtml = '<div class="color">' + colorName + '<div id="color-' + colorName + '" data-colorname="' + colorName + '" class="colordiv" data-color="' + colorArr[0] + '" style="background-color:' + colorArr[0] + ';"></div>';
+               tempHtml += '<div class="colorSelections">';
+                colorArr.forEach(function(col) {
+                    tempHtml += '<div class="colorSelection" data-color="' + col + '" data-parent="color-' + colorName + '" style="background-color: ' + col + '"></div>';
+                });
+                tempHtml += '</div></div>';
+               colorsElem.innerHTML = colorsElem.innerHTML + tempHtml;
             });
-            tempHtml += `</div></div>`; 
-           colorsElem.innerHTML = colorsElem.innerHTML + tempHtml;
-        });
+
+            var buttons = document.getElementsByClassName("colorSelection");
+            Array.from(buttons).forEach(function(elem){
+                elem.addEventListener('click', buttonClickEvent);
+            });
+        }
+
+        function checkExistingData() {
+            var data = localStorage.getItem("colordata");
+            if(data){
+                try{
+                    var detail = JSON.parse(data);
+                    detail.forEach(function(elem){
+                        sessionStorage.setItem(Object.keys(elem)[0], elem[Object.keys(elem)[0]]);
+                    });
+                    window.location = "../index.html";
+                }
+                catch(err){
+                    console.log(err);
+                }
+            }
+        }
 
         var buttonClickEvent = function(){
             var parentId = this.getAttribute("data-parent");
             var color = this.getAttribute("data-color");
-            document.getElementById(`${parentId}`).style.background = color;
-            document.getElementById(`${parentId}`).setAttribute("data-color", color);
+            document.getElementById(parentId).style.background = color;
+            document.getElementById(parentId).setAttribute("data-color", color);
         }
 
-        var buttons = document.getElementsByClassName("colorSelection");
-        Array.from(buttons).forEach(function(elem){
-            elem.addEventListener('click', buttonClickEvent);
-        });
-
-        const fs = require('fs');
-        document.addEventListener("DOMContentLoaded", function() {
-            const content = fs.readFile('colordata', {encoding:'utf8', flag:'r'},
-            function(err, data){
-                if(err){
-                    console.log(err);
-                }
-                else{
-                    try{
-                        var detail = JSON.parse(data);
-                        detail.forEach(function(elem){
-                            sessionStorage.setItem(Object.keys(elem)[0], elem[Object.keys(elem)[0]]);
-                        });
-                        window.location = "../index.html";
-                    }
-                    catch(err){
-                        console.log(err);
-                    }
-                }
-            });
-        });
         document.getElementById("Continue").addEventListener('click', function(e){
             console.log("here")
             var colors = document.getElementsByClassName("colordiv");
@@ -123,9 +131,11 @@
                 arr.push(myObj);
                 sessionStorage.setItem(colorName, colorValue);
             });
-            fs.writeFileSync('colordata', JSON.stringify(arr), "utf-8");
+            localStorage.setItem("colordata", JSON.stringify(arr));
             window.location = "../index.html";
         });
+
+        init();
     </script>
 </body>
 

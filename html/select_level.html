@@ -3,11 +3,11 @@
   <head>
     <meta charset="UTF-8">
     <title>Vision Therapy</title>
-    <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline';" />
-    <link rel="stylesheet" href="../css/themePage.css"></link>
-  <link rel="stylesheet" href="../css/dropDown.css"></link>
+    <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net;" />
+    <link rel="stylesheet" href="../css/themePage.css"/>
+  <link rel="stylesheet" href="../css/dropDown.css"/>
   </head>
-  
+
 <body style="background: rgb(255,255,255); font-size: large;" >
   <div class="title">
     <span class="headTitle">Vision Therapy</span>
@@ -21,11 +21,20 @@
 <div id ="bird_size"></div>
 </div>
 </body>
-<script>window.$ = window.jQuery = require('jquery');</script>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
 <script src="../js/utilities.js"></script>
 <script>
   let gameConfig ={}
-  var json = require('./levels.json');
+  var json = null;
+
+  fetch('./levels.json')
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+      json = data;
+      initLevelSelect();
+    });
+
+  function initLevelSelect() {
   chart_name = sessionStorage.getItem('key')
   levels = (json[chart_name].length);
   var keys = [];
@@ -35,7 +44,7 @@
   key = keys[j]
   var select_option = '<div class="box"><select id = ' + key+'1>';
     select_option += '<option value= not_defined >' + key + '</option>';
-  for(i = 0; i < levels; i++) { 
+  for(i = 0; i < levels; i++) {
     if (json[chart_name][i][key] != "")
 {
      select_option += '<option value=' + json[chart_name][i][key] + '>' + json[chart_name][i][key] + '</option>';
@@ -51,7 +60,16 @@
 select[0].options[0].text = 'Vision';
 
 }
- // e.innerHTML = "Vision";
+
+ var option = document.createElement("button");
+ option.addEventListener('click',check);
+ document.body.appendChild(option);
+ option.innerHTML = "Go To Game";
+ option.className = "button1 theme";
+ option.style.height = "auto;";
+ option.style.width = "auto;";
+option.style.float = "right";
+  }
 
 function check_font()
 {
@@ -61,49 +79,40 @@ if (element != null)
   str = element.value
   if (str == "6/60")
   {
-    // font = "96pt";
-    font = getFontSize(14.5); //here the size is in mm
+    font = getFontSize(14.5);
   }
   else if (str == "6/48")
   {
-    // font = "48pt"
     font = getFontSize(7.25);
   }
   else if (str == "6/36")
   {
-    // font = "38.5pt"
     font = getFontSize(5.8);
   }
   else if (str == "6/30")
   {
-    // font = "29.2pt"
     font = getFontSize(4.35);
   }
   else if (str == "6/24")
   {
-    // font = "24.1pt"
     font = getFontSize(3.625);
   }
   else if (str == "6/18")
   {
-    // font = "19.2pt"
     font = getFontSize(2.9);
 
   }
   else if (str == "6/12")
   {
-    // font = "14.5pt"
     font = getFontSize(2.175);
 
   }
   else if (str == "6/9")
   {
-    // font = "10.5pt"
     font = getFontSize(1.45);
 
   }else if (str == "6/6")
   {
-    // font = "8.5pt"
     font = getFontSize(1.088);
 
   }
@@ -150,7 +159,7 @@ if (element != null)
   }else if (str == "6/9")
   {
     width_paddle = "8px"
-  }else 
+  }else
   {
     width_paddle = "6px"
   }
@@ -179,15 +188,6 @@ if (element != null)
   }
 }
 }
- var option = document.createElement("button");
- option.addEventListener('click',check);
- document.body.appendChild(option);
- option.innerHTML = "Go To Game";
- option.className = "button1 theme";
- option.style.height = "auto;";
- option.style.width = "auto;";
-//  option.style.padding = "14px 40px";
-option.style.float = "right";
 
   function check(event) {
     if (chart_name == 'PingPong')
@@ -229,7 +229,7 @@ option.style.float = "right";
       check_paddle()
        gameConfig ={"speed":val};
        sessionStorage.setItem('speed',val);
- 
+
     }
     else if (chart_name == 'FruitCatch'){
       if (document.getElementById("speed1").value == "Slow")
@@ -249,7 +249,7 @@ option.style.float = "right";
       check_paddle()
        gameConfig ={"speed":val};
        sessionStorage.setItem('speed',val);
- 
+
     }
     else if(chart_name == 'FlappyBird')
     {
@@ -272,7 +272,7 @@ option.style.float = "right";
       console.log(size_bird)
        gameConfig ={"speed":speed,"bird_size":size_bird};
        sessionStorage.setItem('speed',speed);
- 
+
     }
     else if (chart_name == 'BrickBreaker')
     {
@@ -377,7 +377,7 @@ option.style.float = "right";
     }
 
 }
-  
+
 $("#themeBack").on("click", function(){
   location.href = "./themePage.html";
 });

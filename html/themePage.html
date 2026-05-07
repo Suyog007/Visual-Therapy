@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
 
     <title>Vision Therapy</title>
-    <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline';" />
+    <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net;" />
 </head>
-<link rel="stylesheet" href="../css/themePage.css"></link>
+<link rel="stylesheet" href="../css/themePage.css"/>
 <body style="background: rgb(255, 255, 255);">
     <!-- <div id="includedContent"></div> -->
     <div class="title">
@@ -19,23 +19,32 @@
         <button type="button" data-name="AntiSuppression" class="button1 theme">Anti Suppression</button>
         <button type="button" data-name="Charts" class="button1 theme">Charts</button>
     </div>
-    
+
     <div id="listContainer" class="container" style="display: none;">
     </div>
-    
+
     <div id="eyeContainer" class="container" style="display: none;">
     </div>
 </body>
-<script>window.$ = window.jQuery = require('jquery');</script>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
 <script>
-
-var themeJson = require('../theme.json');
-var displayNameJson = require('../displayName.json');
+var themeJson = null;
+var displayNameJson = null;
 var themename = "";
 var eye = "";
 var themeSelected = false;
 var eyeSelected = false;
+
+Promise.all([
+    fetch('../theme.json').then(function(r) { return r.json(); }),
+    fetch('../displayName.json').then(function(r) { return r.json(); })
+]).then(function(results) {
+    themeJson = results[0];
+    displayNameJson = results[1];
+});
+
 $(".theme").on("click", function(){
+    if(!themeJson || !displayNameJson) return;
     themeSelected = true;
     $("#themeContainer").hide();
     themename = $(this).data("name");
@@ -101,9 +110,8 @@ $("#themeBack").on("click", function(){
         themeSelected = false;
     }
     else{
-        //do nothign 
+        //do nothign
     }
 });
 </script>
 </html>
-

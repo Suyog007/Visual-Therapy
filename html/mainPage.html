@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html>
-  <link rel="stylesheet" href="../css/swan.css"></link>
+  <link rel="stylesheet" href="../css/swan.css"/>
 
 <style>
 body, html {
@@ -86,16 +86,17 @@ hr {
 }
 </style>
 <body>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert@2.1.2/dist/sweetalert.min.js"></script>
 <script>
-          let swal = require('sweetalert');
-    swal("You can press ctrl+H to know about the game.")
+    swal("You can press Ctrl+H or click Help to know about the game.")
 </script>
 <div class="bgimg">
-  
+
   <div class="middle">
     <h1>WELCOME TO VISION THERAPY </h1>
 
     <button class="button" style="vertical-align:middle" onclick="location.href='./themePage.html';"><span>Continue</span></button>
+    <button class="button" style="vertical-align:middle" onclick="window.open('./helpPage.html', '_blank');"><span>Help</span></button>
   </div>
 </div>
 

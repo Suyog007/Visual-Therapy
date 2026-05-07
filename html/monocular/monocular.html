@@ -65,7 +65,7 @@
     left: 45%;
 }
     </style>
-    <link rel="stylesheet" href="../../css/themePage.css"></link>
+    <link rel="stylesheet" href="../../css/themePage.css"/>
 </head>
 <body style="background: rgb(39, 39, 37);">
     <div id="includedContent"></div>
@@ -74,13 +74,14 @@
     </div>
     <div class="container">
         <button id="btn0" class="button1">Find the target </button>
-        <!-- <!-- <button id="btn1" class="button">Saccadic Chart </button> -->
+        <!-- <button id="btn1" class="button">Saccadic Chart </button> -->
          <button id="btn2" class = "button1">Capture the target</button> 
         <button id="btn3" class = "button1">Follow the Letters</button> 
         <button id="btn4" class = "button1">Tachitoscope</button> 
     </div>
 </body>
-<script>window.$ = window.jQuery = require('jquery');
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
+<script>
 document.getElementById("btn0").onclick = function () {
     sessionStorage.setItem('key','find');
         location.href = "./monocular_font_selection.html";

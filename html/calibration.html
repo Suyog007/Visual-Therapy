@@ -60,19 +60,11 @@
     <canvas id="myCanvas" width="500" height="400" style="border:1px solid #000000;">
     </canvas>
     <script>
-        const fs = require('fs');
         document.addEventListener("DOMContentLoaded", function() {
-            const content = fs.readFile('inchData', {encoding:'utf8', flag:'r'},
-            function(err, data){
-                if(err){
-                    console.log(err);
-                }
-                else{
-                    console.log(data);
-                    localStorage.setItem("inchData", data);
-                    window.location = "./colorcalibration.html";
-                }
-            });
+            var existingData = localStorage.getItem("inchData");
+            if(existingData){
+                window.location = "./colorcalibration.html";
+            }
         });
 
         var slider = document.getElementById("myRange");
@@ -94,7 +86,6 @@
 
         document.getElementById("calibrate").onclick = function(){
             let inchPixel = slider.value * 2;
-            fs.writeFileSync('inchData', inchPixel, "utf-8");
             localStorage.setItem("inchData", inchPixel);
             window.location = "./colorcalibration.html";
         }

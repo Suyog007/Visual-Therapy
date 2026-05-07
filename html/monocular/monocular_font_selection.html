@@ -1,61 +1,60 @@
 <html>
 <body>
   <script>
-    var json = require('../chart/levels.json');
-    chart_name = sessionStorage.getItem('key')
-    levels = (json[chart_name].length);
-    top1 = 30
-    for(var i = 0; i < levels; i++){
-      var option = document.createElement("button");
-      option.addEventListener('click',check)
-      document.body.appendChild(option);
-      option.innerHTML = "level"+String(i+1);
-      option.id = "level"+String(i+1);
-      option.style.fontSize = "40px";
-      option.style.padding = "14px 40px";
-      option.style.width =  "10%";
-      option.style.borderRadius =  "18px";
-      option.style.position = "absolute";
-      option.style.left = "45%";
-      option.style.top = String(top1)+"%";
-      top1 = top1 + 10;
+    fetch('../levels.json')
+      .then(function(r) { return r.json(); })
+      .then(function(json) {
+        chart_name = sessionStorage.getItem('key')
+        levels = (json[chart_name].length);
+        top1 = 30
+        for(var i = 0; i < levels; i++){
+          var option = document.createElement("button");
+          option.addEventListener('click',check)
+          document.body.appendChild(option);
+          option.innerHTML = "level"+String(i+1);
+          option.id = "level"+String(i+1);
+          option.style.fontSize = "40px";
+          option.style.padding = "14px 40px";
+          option.style.width =  "10%";
+          option.style.borderRadius =  "18px";
+          option.style.position = "absolute";
+          option.style.left = "45%";
+          option.style.top = String(top1)+"%";
+          top1 = top1 + 10;
+        }
 
-    }
+        function check(event) {
+          level = event.target.id;
+          level = parseInt(level.slice(-1)) - 1
+          var selected_font = json[chart_name][level]["font"];
+          sessionStorage.setItem('font',selected_font);
+          sessionStorage.setItem('speed',json[chart_name][level]["speed"]);
+          if (sessionStorage.getItem('key') == 'find')
+          {
+            location.href = "./find the target/find_target.html";
+          }
 
-    function check(event) {
-    level = event.target.id;
-    level = parseInt(level.slice(-1)) - 1
-    var selected_font = json[chart_name][level]["font"];
-    sessionStorage.setItem('font',selected_font);
-    sessionStorage.setItem('speed',json[chart_name][level]["speed"]);
-    if (sessionStorage.getItem('key') == 'find')
-      {
-        location.href = "./find the target/find_target.html";
-      }
+          if (sessionStorage.getItem('key') == 'capture')
+          {
+            location.href = "./capture the target/capture_target.html";
+          }
 
-      if (sessionStorage.getItem('key') == 'capture')
-      {
-        location.href = "./capture the target/capture_target.html";
-      }
+          if (sessionStorage.getItem('key') == 'saccade')
+          {
+            location.href = "./tachitoscope/saccade/saccade.html";
+          }
 
-      if (sessionStorage.getItem('key') == 'saccade')
-      {
-        location.href = "./tachitoscope/saccade/saccade.html";
-      }
+          if (sessionStorage.getItem('key') == 'character')
+          {
+            location.href = "./follow the letters/follow_letters.html";
+          }
 
-      if (sessionStorage.getItem('key') == 'character')
-      {
-        location.href = "./follow the letters/follow_letters.html";
-      }
-
-      if (sessionStorage.getItem('key') == 'letter')
-      {
-        location.href = "./follow the letters/follow_letters.html";
-      }
-
-}
-    
-  
+          if (sessionStorage.getItem('key') == 'letter')
+          {
+            location.href = "./follow the letters/follow_letters.html";
+          }
+        }
+      });
   </script>
 </body>
 </html>

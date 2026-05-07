@@ -26,7 +26,7 @@
     border-radius: 18px;
 }
     </style>
-<link rel="stylesheet" href="../css/themePage.css"></link>
+<link rel="stylesheet" href="../css/themePage.css"/>
 
 </head>
 <body style="background: rgb(39, 39, 37);">
@@ -35,7 +35,8 @@
         <button id="btn1" class="button">Pursuits</button>
     </div>
 
-        <script>window.$ = window.jQuery = require('jquery');
+        <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
+        <script>
                 document.getElementById("btn0").onclick = function () {
                     sessionStorage.setItem('key', 'saccade');
                     location.href = "../monocular_font_selection.html";
