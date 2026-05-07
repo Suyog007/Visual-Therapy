@@ -797,17 +797,8 @@ setInterval(function () {
     }
 
 }, 1000);
-const Alert = require("electron-alert");
-
-let swalOptions = {
-	position: "top-end",
-	title: "Signed in successfully",
-	type: "success",
-	showConfirmButton: true,
-	timer: 3000
-};
-
-Alert.fireToast(swalOptions);
+// Toast notification (web-compatible replacement for electron-alert)
+console.log("Game loaded successfully");
 //function to draw the game
 function drawGame() {
     drawStars();

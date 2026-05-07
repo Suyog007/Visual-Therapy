@@ -5,7 +5,7 @@
       <title> Moving text </title>
       <meta charset = "utf-8" />
       <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
-      <link rel="stylesheet" href="../css/swan.css"></link>
+      <link rel="stylesheet" href="../css/swan.css"/>
       <style type = "text/css">
        button.a {
 width: 50px;
@@ -19,9 +19,10 @@ border: none;
    
     </head>
     <body>
+      <script src="https://cdn.jsdelivr.net/npm/sweetalert@2.1.2/dist/sweetalert.min.js"></script>
       <script src="../js/utilities.js"></script>
       <script>
-let swal = require('sweetalert');
+
 let win_count = 0;
 let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
         document.body.style.backgroundColor = getColor(themeDetails.BG);

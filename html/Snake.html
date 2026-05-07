@@ -3,7 +3,7 @@
 
 <head>
   <!-- <link rel="stylesheet" href="../css/alert.css"> -->
-  <link rel="stylesheet" href="../css/swan.css"></link>
+  <link rel="stylesheet" href="../css/swan.css"/>
   <script type="text/javascript" src="../css/script.js"></script>
   <title>Snake Game</title>
 </head>
@@ -41,9 +41,10 @@
   </style>
 </body>
 
+<script src="https://cdn.jsdelivr.net/npm/sweetalert@2.1.2/dist/sweetalert.min.js"></script>
 <script src="../js/utilities.js"></script>
 <script>
-  let swal = require('sweetalert');
+
   let gameConfig = JSON.parse(sessionStorage.getItem("gameConfig"));
   let themeDetails = JSON.parse(sessionStorage.getItem("themeDetails"));
 
